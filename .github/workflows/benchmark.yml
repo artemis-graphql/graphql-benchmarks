@@ -1,0 +1,81 @@
+name: Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      servers:
+        description: Comma-separated servers (empty for all)
+        required: false
+        default: ""
+      scenarios:
+        description: Comma-separated scenarios (empty for all)
+        required: false
+        default: ""
+      duration:
+        description: Measured window per scenario
+        required: false
+        default: 15s
+      vus:
+        description: Concurrent connections
+        required: false
+        default: "50"
+      publish:
+        description: Commit the results and report to this branch
+        type: boolean
+        default: false
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    name: Benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SERVERS: ${{ inputs.servers }}
+      SCENARIOS: ${{ inputs.scenarios }}
+      DURATION: ${{ inputs.duration }}
+      VUS: ${{ inputs.vus }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - uses: grafana/setup-k6-action@v1
+
+      - name: Run
+        id: run
+        continue-on-error: true
+        run: |
+          node bench/cli.ts run --duration "$DURATION" --vus "$VUS" \
+            ${SERVERS:+--server "$SERVERS"} ${SCENARIOS:+--scenario "$SCENARIOS"}
+
+      - name: Report
+        run: |
+          node bench/cli.ts report
+          cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-results
+          path: |
+            results/
+            REPORT.md
+
+      - name: Publish
+        if: inputs.publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/latest.json REPORT.md README.md
+          git commit -m "Update benchmark results"
+          git push
+
+      - name: Fail if any server failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

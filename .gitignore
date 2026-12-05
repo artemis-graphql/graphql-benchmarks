@@ -1,0 +1,8 @@
+node_modules/
+target/
+bin/
+obj/
+.venv/
+__pycache__/
+results/logs/
+.DS_Store
