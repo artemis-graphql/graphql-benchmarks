@@ -1,0 +1,15 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+async-graphql = { version = "7.2.1", features = ["dataloader"] }
+async-graphql-axum = "7.2.1"
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

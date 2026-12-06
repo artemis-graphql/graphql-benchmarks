@@ -1,0 +1,9 @@
+{
+  "displayName": "GraphQL Yoga",
+  "language": "JavaScript",
+  "http": "node:http",
+  "url": "https://github.com/graphql-hive/graphql-yoga",
+  "version": { "file": "package.json", "pattern": "\"graphql-yoga\": \"([^\"]+)\"" },
+  "native": { "build": "npm ci --omit=dev", "start": "env NODE_ENV=production node server.js" },
+  "notes": "Single process. Parse and validation caches on (Yoga default)."
+}

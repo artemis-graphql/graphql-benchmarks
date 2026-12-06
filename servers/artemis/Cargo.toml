@@ -1,0 +1,17 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Artemis is not on crates.io yet, so it is pinned to a commit.
+[dependencies]
+artemis-axum = { git = "https://github.com/artemis-graphql/graphql", rev = "bd12b5d7e16b33f59631f9274773439dfa06a4e6" }
+artemis-dataloader = { git = "https://github.com/artemis-graphql/graphql", rev = "bd12b5d7e16b33f59631f9274773439dfa06a4e6" }
+artemis-server = { git = "https://github.com/artemis-graphql/graphql", rev = "bd12b5d7e16b33f59631f9274773439dfa06a4e6" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

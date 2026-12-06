@@ -1,0 +1,12 @@
+{
+  "displayName": "Strawberry",
+  "language": "Python",
+  "http": "ASGI on uvicorn (uvloop, httptools)",
+  "url": "https://github.com/strawberry-graphql/strawberry",
+  "version": { "file": "requirements.txt", "pattern": "strawberry-graphql\\[asgi\\]==(\\S+)" },
+  "native": {
+    "build": "test -d .venv || python3 -m venv .venv; .venv/bin/python -m pip install -q -r requirements.txt",
+    "start": ".venv/bin/python server.py"
+  },
+  "notes": "Single process, one event loop."
+}

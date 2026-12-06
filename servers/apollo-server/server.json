@@ -1,0 +1,9 @@
+{
+  "displayName": "Apollo Server",
+  "language": "JavaScript",
+  "http": "standalone (node:http)",
+  "url": "https://github.com/apollographql/apollo-server",
+  "version": { "file": "package.json", "pattern": "\"@apollo/server\": \"([^\"]+)\"" },
+  "native": { "build": "npm ci --omit=dev", "start": "env NODE_ENV=production node server.js" },
+  "notes": "Single process. Parsed-document cache on (Apollo default)."
+}

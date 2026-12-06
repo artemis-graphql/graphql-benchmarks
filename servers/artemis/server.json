@@ -1,0 +1,9 @@
+{
+  "displayName": "Artemis",
+  "language": "Rust",
+  "http": "axum",
+  "url": "https://github.com/artemis-graphql/graphql",
+  "version": { "file": "Cargo.toml", "pattern": "artemis-server = \\{[^}]*rev = \"([0-9a-f]{7})" },
+  "native": { "build": "cargo build --release --locked", "start": "./target/release/server" },
+  "notes": "Unreleased; pinned to a git commit. Runtime resolver API. Maintained by the authors of this benchmark."
+}

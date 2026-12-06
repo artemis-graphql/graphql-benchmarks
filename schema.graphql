@@ -1,0 +1,53 @@
+# The schema every server in this repository implements.
+# Data is generated deterministically; see docs/SPEC.md.
+
+type Query {
+  "Constant string. Measures the fixed per-request overhead."
+  hello: String!
+  "Look up one book. Returns null when the id is unknown."
+  book(id: ID!): Book
+  "The first `first` books, ordered by id."
+  books(first: Int!): [Book!]!
+  "The first `first` authors, ordered by id."
+  authors(first: Int!): [Author!]!
+}
+
+type Mutation {
+  "Builds and returns a book from the input. Nothing is stored."
+  addBook(input: AddBookInput!): Book!
+}
+
+type Book {
+  id: ID!
+  title: String!
+  year: Int!
+  pages: Int!
+  rating: Float!
+  genre: Genre!
+  "Must be resolved through the framework's batching mechanism (DataLoader)."
+  author: Author!
+}
+
+type Author {
+  id: ID!
+  name: String!
+  "This author's books, ordered by id."
+  books: [Book!]!
+}
+
+enum Genre {
+  FICTION
+  MYSTERY
+  SCIENCE
+  HISTORY
+  FANTASY
+}
+
+input AddBookInput {
+  title: String!
+  year: Int!
+  pages: Int!
+  rating: Float!
+  genre: Genre!
+  authorId: ID!
+}

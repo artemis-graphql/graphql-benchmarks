@@ -1,0 +1,9 @@
+{
+  "displayName": "gqlgen",
+  "language": "Go",
+  "http": "net/http",
+  "url": "https://github.com/99designs/gqlgen",
+  "version": { "file": "go.mod", "pattern": "github.com/99designs/gqlgen v([^\\s]+)" },
+  "native": { "build": "go build -o bin/server .", "start": "./bin/server" },
+  "notes": "Query cache as in the `gqlgen init` template. dataloadgen with a 1 ms wait, one loader per request."
+}
