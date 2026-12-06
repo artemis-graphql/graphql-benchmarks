@@ -1,0 +1,1350 @@
+{
+  "meta": {
+    "date": "2026-12-06T14:59:22.386Z",
+    "commit": "74639c4",
+    "runtime": "docker",
+    "vus": 50,
+    "duration": "15s",
+    "warmup": "5s",
+    "cpus": "2",
+    "memory": "2g",
+    "k6": "v2.4.0",
+    "host": {
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memoryGb": 16
+    }
+  },
+  "scenarios": [
+    {
+      "name": "hello",
+      "title": "Hello",
+      "description": "One constant field. Measures the fixed cost of an HTTP request, parsing, validation and execution."
+    },
+    {
+      "name": "single-object",
+      "title": "Single object",
+      "description": "One book by id, passed as a variable, with every scalar field."
+    },
+    {
+      "name": "list-100",
+      "title": "List of 100",
+      "description": "100 objects with six scalar fields each (600 leaf values)."
+    },
+    {
+      "name": "list-1000",
+      "title": "List of 1,000",
+      "description": "1,000 objects with six scalar fields each (6,000 leaf values). Dominated by field execution and serialization."
+    },
+    {
+      "name": "nested",
+      "title": "Nested lists",
+      "description": "50 authors, each with their 10 books, resolved synchronously from memory."
+    },
+    {
+      "name": "dataloader",
+      "title": "DataLoader",
+      "description": "100 books, each resolving its author through the framework's batching mechanism."
+    },
+    {
+      "name": "fragments",
+      "title": "Fragments and directives",
+      "description": "Aliases, named and inline fragments, variables, @include and @skip. Heavier on parsing and validation."
+    },
+    {
+      "name": "mutation",
+      "title": "Mutation",
+      "description": "A mutation taking an input object as a variable. Measures input coercion; nothing is stored."
+    }
+  ],
+  "servers": [
+    {
+      "name": "apollo-server",
+      "displayName": "Apollo Server",
+      "language": "JavaScript",
+      "http": "standalone (node:http)",
+      "url": "https://github.com/apollographql/apollo-server",
+      "notes": "Single process. Parsed-document cache on (Apollo default).",
+      "version": "5.5.4",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 74742,
+          "rps": 4979.77,
+          "failRate": 0,
+          "latency": {
+            "avg": 9.94,
+            "p50": 9.67,
+            "p90": 10.6,
+            "p95": 11.45,
+            "p99": 19.39,
+            "max": 225.41
+          },
+          "memoryMb": 93
+        },
+        "single-object": {
+          "status": "invalid",
+          "error": "fetch failed"
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 18713,
+          "rps": 1244.29,
+          "failRate": 0,
+          "latency": {
+            "avg": 40.02,
+            "p50": 38.94,
+            "p90": 40.74,
+            "p95": 41.63,
+            "p99": 78.48,
+            "max": 983.43
+          },
+          "memoryMb": 157
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 2635,
+          "rps": 172.43,
+          "failRate": 0,
+          "latency": {
+            "avg": 287.08,
+            "p50": 280.2,
+            "p90": 285.06,
+            "p95": 286.26,
+            "p99": 1553.41,
+            "max": 7152.41
+          },
+          "memoryMb": 157
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 6617,
+          "rps": 437.87,
+          "failRate": 0,
+          "latency": {
+            "avg": 113.6,
+            "p50": 112.09,
+            "p90": 115.01,
+            "p95": 115.98,
+            "p99": 225.19,
+            "max": 2812.83
+          },
+          "memoryMb": 158
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 15863,
+          "rps": 1054.32,
+          "failRate": 0,
+          "latency": {
+            "avg": 47.24,
+            "p50": 46.18,
+            "p90": 48.56,
+            "p95": 49.25,
+            "p99": 92.26,
+            "max": 1121.48
+          },
+          "memoryMb": 158
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 24536,
+          "rps": 1632.73,
+          "failRate": 0,
+          "latency": {
+            "avg": 30.5,
+            "p50": 29.43,
+            "p90": 31.56,
+            "p95": 33.56,
+            "p99": 59.24,
+            "max": 747.66
+          },
+          "memoryMb": 159
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 62970,
+          "rps": 4194.91,
+          "failRate": 0,
+          "latency": {
+            "avg": 11.84,
+            "p50": 11.48,
+            "p90": 12.43,
+            "p95": 12.7,
+            "p99": 22.86,
+            "max": 39.73
+          },
+          "memoryMb": 160
+        }
+      },
+      "startupMs": 601
+    },
+    {
+      "name": "artemis",
+      "displayName": "Artemis",
+      "language": "Rust",
+      "http": "axum",
+      "url": "https://github.com/artemis-graphql/graphql",
+      "notes": "Unreleased; pinned to a git commit. Runtime resolver API. Maintained by the authors of this benchmark.",
+      "version": "bd12b5d",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 342168,
+          "rps": 22809.69,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.1,
+            "p50": 1.69,
+            "p90": 4.27,
+            "p95": 5.46,
+            "p99": 8.4,
+            "max": 20.01
+          },
+          "memoryMb": 5
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 313043,
+          "rps": 20863.36,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.3,
+            "p50": 1.87,
+            "p90": 4.39,
+            "p95": 5.7,
+            "p99": 8.59,
+            "max": 22.89
+          },
+          "memoryMb": 5
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 128584,
+          "rps": 8569.22,
+          "failRate": 0,
+          "latency": {
+            "avg": 5.65,
+            "p50": 5.36,
+            "p90": 8.51,
+            "p95": 9.91,
+            "p99": 18.36,
+            "max": 35.74
+          },
+          "memoryMb": 5
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 22416,
+          "rps": 1491.35,
+          "failRate": 0,
+          "latency": {
+            "avg": 33.3,
+            "p50": 32.83,
+            "p90": 47.74,
+            "p95": 50.32,
+            "p99": 56.1,
+            "max": 73.09
+          },
+          "memoryMb": 6
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 38208,
+          "rps": 2543.26,
+          "failRate": 0,
+          "latency": {
+            "avg": 19.51,
+            "p50": 19.21,
+            "p90": 28.06,
+            "p95": 29.92,
+            "p99": 33.51,
+            "max": 43.15
+          },
+          "memoryMb": 6
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 70423,
+          "rps": 4691.23,
+          "failRate": 0,
+          "latency": {
+            "avg": 10.54,
+            "p50": 10.44,
+            "p90": 15.1,
+            "p95": 16.13,
+            "p99": 17.83,
+            "max": 29.45
+          },
+          "memoryMb": 6
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 113104,
+          "rps": 7538.86,
+          "failRate": 0,
+          "latency": {
+            "avg": 6.48,
+            "p50": 6.27,
+            "p90": 9.57,
+            "p95": 10.63,
+            "p99": 17.55,
+            "max": 32.43
+          },
+          "memoryMb": 6
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 273390,
+          "rps": 18223.85,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.62,
+            "p50": 2.18,
+            "p90": 4.87,
+            "p95": 6.1,
+            "p99": 9.39,
+            "max": 28.4
+          },
+          "memoryMb": 7
+        }
+      },
+      "startupMs": 153
+    },
+    {
+      "name": "async-graphql",
+      "displayName": "async-graphql",
+      "language": "Rust",
+      "http": "axum",
+      "url": "https://github.com/async-graphql/async-graphql",
+      "notes": "DataLoader with its default 1 ms batching delay.",
+      "version": "7.2.1",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 302064,
+          "rps": 20134.71,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.38,
+            "p50": 1.94,
+            "p90": 4.49,
+            "p95": 5.74,
+            "p99": 8.81,
+            "max": 23.05
+          },
+          "memoryMb": 3
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 239930,
+          "rps": 15990.64,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.99,
+            "p50": 2.53,
+            "p90": 5.46,
+            "p95": 6.92,
+            "p99": 10.62,
+            "max": 32.37
+          },
+          "memoryMb": 3
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 61022,
+          "rps": 4064.91,
+          "failRate": 0,
+          "latency": {
+            "avg": 12.19,
+            "p50": 11.92,
+            "p90": 17.25,
+            "p95": 18.9,
+            "p99": 21.32,
+            "max": 33.2
+          },
+          "memoryMb": 4
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 8517,
+          "rps": 564.33,
+          "failRate": 0,
+          "latency": {
+            "avg": 88.11,
+            "p50": 87.62,
+            "p90": 125.17,
+            "p95": 133.65,
+            "p99": 145.2,
+            "max": 170.92
+          },
+          "memoryMb": 7
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 28768,
+          "rps": 1914.76,
+          "failRate": 0,
+          "latency": {
+            "avg": 25.95,
+            "p50": 25.5,
+            "p90": 36.63,
+            "p95": 39.09,
+            "p99": 45.94,
+            "max": 60.01
+          },
+          "memoryMb": 7
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 39985,
+          "rps": 2663.13,
+          "failRate": 0,
+          "latency": {
+            "avg": 18.66,
+            "p50": 19.24,
+            "p90": 26.21,
+            "p95": 27.74,
+            "p99": 30.29,
+            "max": 38.51
+          },
+          "memoryMb": 19
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 70276,
+          "rps": 4682.66,
+          "failRate": 0,
+          "latency": {
+            "avg": 10.57,
+            "p50": 10.49,
+            "p90": 14.2,
+            "p95": 15.34,
+            "p99": 17.62,
+            "max": 26.66
+          },
+          "memoryMb": 17
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 209236,
+          "rps": 13945.09,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.46,
+            "p50": 3.2,
+            "p90": 5.22,
+            "p95": 6.22,
+            "p99": 9.53,
+            "max": 24.14
+          },
+          "memoryMb": 16
+        }
+      },
+      "startupMs": 145
+    },
+    {
+      "name": "gqlgen",
+      "displayName": "gqlgen",
+      "language": "Go",
+      "http": "net/http",
+      "url": "https://github.com/99designs/gqlgen",
+      "notes": "Query cache as in the `gqlgen init` template. dataloadgen with a 1 ms wait, one loader per request.",
+      "version": "0.17.98",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 259660,
+          "rps": 17309.14,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.77,
+            "p50": 2.23,
+            "p90": 5.6,
+            "p95": 6.88,
+            "p99": 10.32,
+            "max": 27.12
+          },
+          "memoryMb": 8
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 222051,
+          "rps": 14801.98,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.25,
+            "p50": 2.73,
+            "p90": 6.33,
+            "p95": 7.72,
+            "p99": 11.47,
+            "max": 29.57
+          },
+          "memoryMb": 9
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 23655,
+          "rps": 1574.86,
+          "failRate": 0,
+          "latency": {
+            "avg": 31.61,
+            "p50": 26.04,
+            "p90": 63.43,
+            "p95": 76.75,
+            "p99": 108.43,
+            "max": 184.36
+          },
+          "memoryMb": 13
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 3071,
+          "rps": 202.32,
+          "failRate": 0,
+          "latency": {
+            "avg": 245.48,
+            "p50": 184.81,
+            "p90": 486.42,
+            "p95": 650.16,
+            "p99": 1051.85,
+            "max": 1868.61
+          },
+          "memoryMb": 78
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 7093,
+          "rps": 470.51,
+          "failRate": 0,
+          "latency": {
+            "avg": 105.88,
+            "p50": 101.64,
+            "p90": 161.33,
+            "p95": 181.48,
+            "p99": 221.55,
+            "max": 314.98
+          },
+          "memoryMb": 61
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 17517,
+          "rps": 1165.62,
+          "failRate": 0,
+          "latency": {
+            "avg": 42.72,
+            "p50": 35.23,
+            "p90": 84.19,
+            "p95": 104.43,
+            "p99": 147.01,
+            "max": 305.06
+          },
+          "memoryMb": 45
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 35409,
+          "rps": 2358.15,
+          "failRate": 0,
+          "latency": {
+            "avg": 21.07,
+            "p50": 20.83,
+            "p90": 35.42,
+            "p95": 41.2,
+            "p99": 58.2,
+            "max": 119.65
+          },
+          "memoryMb": 43
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 188166,
+          "rps": 12537.59,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.84,
+            "p50": 3.16,
+            "p90": 6.87,
+            "p95": 8.6,
+            "p99": 12.5,
+            "max": 29.09
+          },
+          "memoryMb": 41
+        }
+      },
+      "startupMs": 169
+    },
+    {
+      "name": "graphql-java",
+      "displayName": "GraphQL Java",
+      "language": "Java",
+      "http": "Javalin (Jetty, virtual threads)",
+      "url": "https://github.com/graphql-java/graphql-java",
+      "notes": "No parsed-document cache (graphql-java default).",
+      "version": "26.2",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 143480,
+          "rps": 9563.43,
+          "failRate": 0,
+          "latency": {
+            "avg": 5.07,
+            "p50": 3.44,
+            "p90": 10.01,
+            "p95": 15.24,
+            "p99": 32.16,
+            "max": 57.83
+          },
+          "memoryMb": 246
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 151475,
+          "rps": 10092.51,
+          "failRate": 0,
+          "latency": {
+            "avg": 4.78,
+            "p50": 4.14,
+            "p90": 8.01,
+            "p95": 10.78,
+            "p99": 24.08,
+            "max": 49.48
+          },
+          "memoryMb": 271
+        },
+        "list-100": {
+          "status": "invalid",
+          "error": "fetch failed"
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 12110,
+          "rps": 804.4,
+          "failRate": 0,
+          "latency": {
+            "avg": 61.81,
+            "p50": 64.5,
+            "p90": 102.43,
+            "p95": 113.5,
+            "p99": 145.52,
+            "max": 299.99
+          },
+          "memoryMb": 304
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 27176,
+          "rps": 1808.92,
+          "failRate": 0,
+          "latency": {
+            "avg": 27.47,
+            "p50": 29.02,
+            "p90": 44.96,
+            "p95": 49.17,
+            "p99": 58.66,
+            "max": 83.28
+          },
+          "memoryMb": 305
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 53338,
+          "rps": 3553.16,
+          "failRate": 0,
+          "latency": {
+            "avg": 13.94,
+            "p50": 15.03,
+            "p90": 22.99,
+            "p95": 24.98,
+            "p99": 28.98,
+            "max": 40.02
+          },
+          "memoryMb": 307
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 45502,
+          "rps": 3030.96,
+          "failRate": 0,
+          "latency": {
+            "avg": 16.36,
+            "p50": 14.96,
+            "p90": 29.01,
+            "p95": 48.13,
+            "p99": 62.86,
+            "max": 87.4
+          },
+          "memoryMb": 311
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 147164,
+          "rps": 9808.27,
+          "failRate": 0,
+          "latency": {
+            "avg": 4.94,
+            "p50": 4.83,
+            "p90": 8.22,
+            "p95": 9.42,
+            "p99": 14.77,
+            "max": 35.19
+          },
+          "memoryMb": 289
+        }
+      },
+      "startupMs": 1206
+    },
+    {
+      "name": "graphql-yoga",
+      "displayName": "GraphQL Yoga",
+      "language": "JavaScript",
+      "http": "node:http",
+      "url": "https://github.com/graphql-hive/graphql-yoga",
+      "notes": "Single process. Parse and validation caches on (Yoga default).",
+      "version": "6.1.1",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 69672,
+          "rps": 4641.83,
+          "failRate": 0,
+          "latency": {
+            "avg": 10.69,
+            "p50": 10.04,
+            "p90": 12.32,
+            "p95": 14.66,
+            "p99": 20.05,
+            "max": 240.73
+          },
+          "memoryMb": 140
+        },
+        "single-object": {
+          "status": "invalid",
+          "error": "fetch failed"
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 36963,
+          "rps": 2461.13,
+          "failRate": 0,
+          "latency": {
+            "avg": 20.22,
+            "p50": 19.5,
+            "p90": 21.5,
+            "p95": 25.71,
+            "p99": 38.9,
+            "max": 489.3
+          },
+          "memoryMb": 150
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 8686,
+          "rps": 575.86,
+          "failRate": 0,
+          "latency": {
+            "avg": 86.41,
+            "p50": 84.27,
+            "p90": 87.81,
+            "p95": 91.64,
+            "p99": 169.15,
+            "max": 2133.76
+          },
+          "memoryMb": 149
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 16741,
+          "rps": 1112.95,
+          "failRate": 0,
+          "latency": {
+            "avg": 44.74,
+            "p50": 42.99,
+            "p90": 45.94,
+            "p95": 51.24,
+            "p99": 87.08,
+            "max": 1070.56
+          },
+          "memoryMb": 150
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 28804,
+          "rps": 1917.27,
+          "failRate": 0,
+          "latency": {
+            "avg": 25.96,
+            "p50": 24.75,
+            "p90": 27.28,
+            "p95": 31.54,
+            "p99": 49.97,
+            "max": 623.41
+          },
+          "memoryMb": 168
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 36662,
+          "rps": 2441,
+          "failRate": 0,
+          "latency": {
+            "avg": 20.39,
+            "p50": 19.23,
+            "p90": 22.27,
+            "p95": 31.47,
+            "p99": 38.44,
+            "max": 485.1
+          },
+          "memoryMb": 169
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 58718,
+          "rps": 3911.45,
+          "failRate": 0,
+          "latency": {
+            "avg": 12.71,
+            "p50": 11.95,
+            "p90": 14.33,
+            "p95": 16.78,
+            "p99": 23.88,
+            "max": 308.61
+          },
+          "memoryMb": 169
+        }
+      },
+      "startupMs": 493
+    },
+    {
+      "name": "hot-chocolate",
+      "displayName": "Hot Chocolate",
+      "language": "C#",
+      "http": "ASP.NET Core (Kestrel)",
+      "url": "https://github.com/ChilliCream/graphql-platform",
+      "notes": "Document and operation caches on (Hot Chocolate default). Cost limits not enforced.",
+      "version": "16.8.0",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 237637,
+          "rps": 15841.53,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.02,
+            "p50": 2.33,
+            "p90": 6.19,
+            "p95": 7.98,
+            "p99": 12.87,
+            "max": 38.38
+          },
+          "memoryMb": 60
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 224954,
+          "rps": 14990.82,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.2,
+            "p50": 2.58,
+            "p90": 6.39,
+            "p95": 8.3,
+            "p99": 12.82,
+            "max": 37.91
+          },
+          "memoryMb": 63
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 110058,
+          "rps": 7335.42,
+          "failRate": 0,
+          "latency": {
+            "avg": 6.65,
+            "p50": 6.11,
+            "p90": 9.86,
+            "p95": 13.12,
+            "p99": 20.2,
+            "max": 35.63
+          },
+          "memoryMb": 63
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 19883,
+          "rps": 1322.9,
+          "failRate": 0,
+          "latency": {
+            "avg": 37.53,
+            "p50": 36.01,
+            "p90": 53.66,
+            "p95": 61.77,
+            "p99": 71.13,
+            "max": 100.08
+          },
+          "memoryMb": 115
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 45794,
+          "rps": 3049,
+          "failRate": 0,
+          "latency": {
+            "avg": 16.22,
+            "p50": 14.72,
+            "p90": 20.85,
+            "p95": 28.53,
+            "p99": 40.4,
+            "max": 60.93
+          },
+          "memoryMb": 109
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 32991,
+          "rps": 2197.75,
+          "failRate": 0,
+          "latency": {
+            "avg": 22.6,
+            "p50": 19.71,
+            "p90": 38.41,
+            "p95": 44.75,
+            "p99": 53.49,
+            "max": 68.11
+          },
+          "memoryMb": 174
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 73718,
+          "rps": 4911.46,
+          "failRate": 0,
+          "latency": {
+            "avg": 10.02,
+            "p50": 8.5,
+            "p90": 15.05,
+            "p95": 24.05,
+            "p99": 33.87,
+            "max": 50.75
+          },
+          "memoryMb": 171
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 165497,
+          "rps": 11032.1,
+          "failRate": 0,
+          "latency": {
+            "avg": 4.36,
+            "p50": 3.7,
+            "p90": 7.58,
+            "p95": 9.84,
+            "p99": 16.42,
+            "max": 46.86
+          },
+          "memoryMb": 131
+        }
+      },
+      "startupMs": 1533
+    },
+    {
+      "name": "juniper",
+      "displayName": "Juniper",
+      "language": "Rust",
+      "http": "axum",
+      "url": "https://github.com/graphql-rust/juniper",
+      "notes": "Batching with the dataloader crate, one loader per request.",
+      "version": "0.18.0",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 325456,
+          "rps": 21695.83,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.21,
+            "p50": 1.78,
+            "p90": 4.25,
+            "p95": 5.53,
+            "p99": 8.67,
+            "max": 27.5
+          },
+          "memoryMb": 3
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 270275,
+          "rps": 18015.56,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.66,
+            "p50": 2.24,
+            "p90": 4.86,
+            "p95": 6.06,
+            "p99": 9.24,
+            "max": 24.3
+          },
+          "memoryMb": 3
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 55826,
+          "rps": 3718.8,
+          "failRate": 0,
+          "latency": {
+            "avg": 13.33,
+            "p50": 13.14,
+            "p90": 19.05,
+            "p95": 20.31,
+            "p99": 22.77,
+            "max": 35.27
+          },
+          "memoryMb": 3
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 8049,
+          "rps": 533.45,
+          "failRate": 0,
+          "latency": {
+            "avg": 93.23,
+            "p50": 92.65,
+            "p90": 130.73,
+            "p95": 137.73,
+            "p99": 148.09,
+            "max": 174.95
+          },
+          "memoryMb": 6
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 19084,
+          "rps": 1269.15,
+          "failRate": 0,
+          "latency": {
+            "avg": 39.2,
+            "p50": 38.89,
+            "p90": 55.43,
+            "p95": 58.33,
+            "p99": 64.24,
+            "max": 91.79
+          },
+          "memoryMb": 5
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 23852,
+          "rps": 1587.93,
+          "failRate": 0,
+          "latency": {
+            "avg": 31.35,
+            "p50": 32.72,
+            "p90": 48.34,
+            "p95": 53.11,
+            "p99": 61.19,
+            "max": 68.93
+          },
+          "memoryMb": 30
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 38391,
+          "rps": 2557.65,
+          "failRate": 0,
+          "latency": {
+            "avg": 19.43,
+            "p50": 20.09,
+            "p90": 28.33,
+            "p95": 29.8,
+            "p99": 32.93,
+            "max": 37.72
+          },
+          "memoryMb": 27
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 226413,
+          "rps": 15092.87,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.19,
+            "p50": 2.9,
+            "p90": 5.33,
+            "p95": 6.61,
+            "p99": 9.95,
+            "max": 26.32
+          },
+          "memoryMb": 25
+        }
+      },
+      "startupMs": 145
+    },
+    {
+      "name": "spring-graphql",
+      "displayName": "Spring for GraphQL",
+      "language": "Java",
+      "http": "Spring MVC (Tomcat, virtual threads)",
+      "url": "https://github.com/spring-projects/spring-graphql",
+      "notes": "Spring Boot 4.2. No parsed-document cache (Spring default).",
+      "version": "2.1.0",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 46785,
+          "rps": 3117.48,
+          "failRate": 0,
+          "latency": {
+            "avg": 15.83,
+            "p50": 11.62,
+            "p90": 38.48,
+            "p95": 43.6,
+            "p99": 52.49,
+            "max": 86.98
+          },
+          "memoryMb": 236
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 74507,
+          "rps": 4965.82,
+          "failRate": 0,
+          "latency": {
+            "avg": 9.89,
+            "p50": 7.36,
+            "p90": 18.79,
+            "p95": 32.88,
+            "p99": 41.25,
+            "max": 69.22
+          },
+          "memoryMb": 262
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 53524,
+          "rps": 3566.18,
+          "failRate": 0,
+          "latency": {
+            "avg": 13.86,
+            "p50": 12.82,
+            "p90": 19.27,
+            "p95": 22.1,
+            "p99": 43.49,
+            "max": 64.81
+          },
+          "memoryMb": 350
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 9476,
+          "rps": 629.45,
+          "failRate": 0,
+          "latency": {
+            "avg": 79.11,
+            "p50": 78.24,
+            "p90": 118.04,
+            "p95": 128.26,
+            "p99": 146.21,
+            "max": 166.07
+          },
+          "memoryMb": 662
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 18176,
+          "rps": 1208.69,
+          "failRate": 0,
+          "latency": {
+            "avg": 41.16,
+            "p50": 41.73,
+            "p90": 61.45,
+            "p95": 66.84,
+            "p99": 78.59,
+            "max": 105.35
+          },
+          "memoryMb": 665
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 38221,
+          "rps": 2547.03,
+          "failRate": 0,
+          "latency": {
+            "avg": 19.48,
+            "p50": 18.77,
+            "p90": 28.59,
+            "p95": 31.48,
+            "p99": 38.92,
+            "max": 68.11
+          },
+          "memoryMb": 670
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 36027,
+          "rps": 2400.49,
+          "failRate": 0,
+          "latency": {
+            "avg": 20.65,
+            "p50": 16.92,
+            "p90": 44.21,
+            "p95": 53.57,
+            "p99": 64.33,
+            "max": 79.31
+          },
+          "memoryMb": 674
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 114052,
+          "rps": 7601.69,
+          "failRate": 0,
+          "latency": {
+            "avg": 6.43,
+            "p50": 6.17,
+            "p90": 8.93,
+            "p95": 10.26,
+            "p99": 15.41,
+            "max": 32.1
+          },
+          "memoryMb": 675
+        }
+      },
+      "startupMs": 3239
+    },
+    {
+      "name": "strawberry",
+      "displayName": "Strawberry",
+      "language": "Python",
+      "http": "ASGI on uvicorn (uvloop, httptools)",
+      "url": "https://github.com/strawberry-graphql/strawberry",
+      "notes": "Single process, one event loop.",
+      "version": "0.345.0",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 14133,
+          "rps": 939.09,
+          "failRate": 0,
+          "latency": {
+            "avg": 53.07,
+            "p50": 50.69,
+            "p90": 55.64,
+            "p95": 65.94,
+            "p99": 102.53,
+            "max": 1205.14
+          },
+          "memoryMb": 44
+        },
+        "single-object": {
+          "status": "invalid",
+          "error": "fetch failed"
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 3292,
+          "rps": 216.24,
+          "failRate": 0,
+          "latency": {
+            "avg": 229.37,
+            "p50": 222.91,
+            "p90": 237.51,
+            "p95": 241.29,
+            "p99": 472.97,
+            "max": 5488.53
+          },
+          "memoryMb": 44
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 546,
+          "rps": 33.1,
+          "failRate": 0,
+          "latency": {
+            "avg": 1442.26,
+            "p50": 713.97,
+            "p90": 1100.96,
+            "p95": 7554.19,
+            "p99": 16323.36,
+            "max": 16485.48
+          },
+          "memoryMb": 44
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 1153,
+          "rps": 73.5,
+          "failRate": 0,
+          "latency": {
+            "avg": 665.25,
+            "p50": 474.79,
+            "p90": 627.48,
+            "p95": 741.12,
+            "p99": 9521.35,
+            "max": 15677.48
+          },
+          "memoryMb": 44
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 2103,
+          "rps": 139.05,
+          "failRate": 0,
+          "latency": {
+            "avg": 358.44,
+            "p50": 365.36,
+            "p90": 372.09,
+            "p95": 375.1,
+            "p99": 642.95,
+            "max": 1598.16
+          },
+          "memoryMb": 62
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 1956,
+          "rps": 129.5,
+          "failRate": 0,
+          "latency": {
+            "avg": 385.47,
+            "p50": 400.96,
+            "p90": 409.41,
+            "p95": 410.67,
+            "p99": 672.77,
+            "max": 1278.76
+          },
+          "memoryMb": 62
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 6195,
+          "rps": 411.4,
+          "failRate": 0,
+          "latency": {
+            "avg": 121.32,
+            "p50": 114.73,
+            "p90": 148.63,
+            "p95": 149.92,
+            "p99": 151.19,
+            "max": 605.27
+          },
+          "memoryMb": 63
+        }
+      },
+      "startupMs": 1124
+    }
+  ]
+}

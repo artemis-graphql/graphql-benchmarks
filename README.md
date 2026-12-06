@@ -8,7 +8,22 @@ Inspired by the [Federation Gateway Audit](https://github.com/graphql-hive/feder
 
 <!-- results:start -->
 
-No results have been published yet. Run the **Benchmark** workflow, or `node bench/cli.ts run` locally.
+| Server | Language | Hello | Single object | List of 100 | List of 1,000 | Nested lists | DataLoader | Fragments and directives | Mutation |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
+| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 22,810 | 20,863 | 8,569 | 1,491 | 2,543 | 4,691 | 7,539 | 18,224 |
+| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 15,842 | 14,991 | 7,335 | 1,323 | 3,049 | 2,198 | 4,911 | 11,032 |
+| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 20,135 | 15,991 | 4,065 | 564 | 1,915 | 2,663 | 4,683 | 13,945 |
+| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 21,696 | 18,016 | 3,719 | 533 | 1,269 | 1,588 | 2,558 | 15,093 |
+| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 3,117 | 4,966 | 3,566 | 629 | 1,209 | 2,547 | 2,400 | 7,602 |
+| [gqlgen](https://github.com/99designs/gqlgen) | Go | 17,309 | 14,802 | 1,575 | 202 | 471 | 1,166 | 2,358 | 12,538 |
+| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 4,980 | invalid | 1,244 | 172 | 438 | 1,054 | 1,633 | 4,195 |
+| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 9,563 | 10,093 | invalid | 804 | 1,809 | 3,553 | 3,031 | 9,808 |
+| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 4,642 | invalid | 2,461 | 576 | 1,113 | 1,917 | 2,441 | 3,911 |
+| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 939 | invalid | 216 | 33 | 74 | 139 | 130 | 411 |
+
+Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Measured 2026-12-06 on AMD EPYC 7763 64-Core Processor (4 cores, 16 GB, linux/x64) at commit `74639c4`.
+
+[Full report with latency and memory](./REPORT.md)
 
 <!-- results:end -->
 
