@@ -25,6 +25,11 @@ Options:
   --warmup <time>     Discarded warm-up before each measurement (default 5s)
   --server-warmup <time>  Discarded load on every scenario right after a server
                       starts, before anything is measured (default 5s, 0 to skip)
+  --startup-runs <n>  Cold starts timed per server (default 10, 0 to skip)
+  --warm-runs <n>     Fresh processes put under load per server to see how
+                      long each takes to reach full speed (default 3, 0 to skip)
+  --warm-duration <time>  Load in each of those runs (default 30s, at least 10s)
+  --cold-scenario <name>  Scenario both of them send (default list-100)
   --cpus <n>          CPU limit per server, docker only (default 2)
   --memory <size>     Memory limit per server, docker only (default 2g)
   --port <n>          Port the server listens on (default 8000)
@@ -42,6 +47,10 @@ const { positionals, values } = parseArgs({
     duration: { type: "string", default: "15s" },
     warmup: { type: "string", default: "5s" },
     "server-warmup": { type: "string", default: "5s" },
+    "startup-runs": { type: "string", default: "10" },
+    "warm-runs": { type: "string", default: "3" },
+    "warm-duration": { type: "string", default: "30s" },
+    "cold-scenario": { type: "string", default: "list-100" },
     cpus: { type: "string", default: "2" },
     memory: { type: "string", default: "2g" },
     port: { type: "string", default: "8000" },
@@ -58,6 +67,19 @@ function pick<T extends { name: string }>(all: T[], filter: string | undefined, 
     if (!found) throw new Error(`unknown ${kind} "${name}"; available: ${all.map((item) => item.name).join(", ")}`);
     return found;
   });
+}
+
+function count(value: string, flag: string): number {
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 0) throw new Error(`${flag} must be a whole number, 0 or more`);
+  return n;
+}
+
+/** Whole seconds in a duration such as "30s", "2m" or "45". */
+function seconds(value: string, flag: string): number {
+  const match = /^(\d+)(s|m)?$/.exec(value);
+  if (!match) throw new Error(`${flag} must be a number of seconds or minutes, such as 30s or 2m`);
+  return Number(match[1]) * (match[2] === "m" ? 60 : 1);
 }
 
 /** SDL-first servers keep a copy of the schema; this makes sure none has drifted. */
@@ -109,6 +131,8 @@ async function main(): Promise<number> {
 
   if (command === "validate" || command === "run") {
     if (values.runtime !== "docker" && values.runtime !== "native") throw new Error("--runtime must be docker or native");
+    const warmSeconds = seconds(values["warm-duration"], "--warm-duration");
+    if (warmSeconds < 10) throw new Error("--warm-duration must be at least 10s");
     const results = await bench(
       pick(loadServers(), values.server, "server"),
       pick(allScenarios, values.scenario, "scenario"),
@@ -121,6 +145,10 @@ async function main(): Promise<number> {
         duration: values.duration,
         warmup: values.warmup,
         serverWarmup: values["server-warmup"],
+        startupRuns: count(values["startup-runs"], "--startup-runs"),
+        warmRuns: count(values["warm-runs"], "--warm-runs"),
+        warmSeconds,
+        coldScenario: pick(allScenarios, values["cold-scenario"], "scenario")[0],
         validateOnly: command === "validate",
       },
     );

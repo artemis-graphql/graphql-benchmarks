@@ -1,9 +1,10 @@
 import { spawnSync } from "node:child_process";
 import { cpus, totalmem } from "node:os";
-import { isDeepStrictEqual } from "node:util";
+import { benchStartup, benchWarm, type Failed, type StartupResult, type WarmResult } from "./cold.ts";
 import { k6Version, runLoad, type LoadResult } from "./k6.ts";
 import type { Scenario } from "./scenarios.ts";
-import { build, postJson, ROOT, serverVersion, start, type RunOptions, type ServerDef } from "./servers.ts";
+import { build, ROOT, serverVersion, start, type RunOptions, type ServerDef } from "./servers.ts";
+import { validate, type Validated } from "./validate.ts";
 
 export interface BenchOptions extends RunOptions {
   vus: number;
@@ -11,6 +12,14 @@ export interface BenchOptions extends RunOptions {
   warmup: string;
   /** Load put on every scenario after the server starts, before any measurement. "0" skips it. */
   serverWarmup: string;
+  /** Cold starts timed per server by the startup benchmark. 0 skips it. */
+  startupRuns: number;
+  /** Fresh processes the warm-up benchmark puts under load per server. 0 skips it. */
+  warmRuns: number;
+  /** Seconds of load in each of those runs. */
+  warmSeconds: number;
+  /** The scenario both of them send. */
+  coldScenario: Scenario;
   /** Validate responses only; skip the load test. */
   validateOnly: boolean;
 }
@@ -32,7 +41,10 @@ export interface ServerResult {
   notes?: string;
   status: "ok" | "build-failed" | "start-failed";
   error?: string;
+  /** How long the process that ran the scenarios took to start. One sample; `startup` has the benchmark. */
   startupMs?: number;
+  startup?: StartupResult | Failed;
+  warm?: WarmResult | Failed;
   scenarios: Record<string, ScenarioResult>;
 }
 
@@ -45,6 +57,11 @@ export interface Results {
     duration: string;
     warmup: string;
     serverWarmup?: string;
+    /** The scenario the startup and warm-up benchmarks send. */
+    coldScenario?: string;
+    startupRuns?: number;
+    warmRuns?: number;
+    warmSeconds?: number;
     cpus: string;
     memory: string;
     k6?: string;
@@ -52,29 +69,6 @@ export interface Results {
   };
   scenarios: { name: string; title: string; description: string }[];
   servers: ServerResult[];
-}
-
-interface Validated {
-  body: string;
-  expectedLength: number;
-}
-
-/** Sends the scenario once and compares the response with the expected data. */
-async function validate(url: string, scenario: Scenario): Promise<Validated> {
-  const body = JSON.stringify({ query: scenario.query, variables: scenario.variables });
-  const { status, text } = await postJson(url, body, 10_000);
-  if (status !== 200) throw new Error(`HTTP ${status}: ${text.slice(0, 300)}`);
-  let json: { data?: unknown; errors?: unknown };
-  try {
-    json = JSON.parse(text);
-  } catch {
-    throw new Error(`response is not JSON: ${text.slice(0, 300)}`);
-  }
-  if (json.errors) throw new Error(`GraphQL errors: ${JSON.stringify(json.errors).slice(0, 300)}`);
-  if (!isDeepStrictEqual(json.data, scenario.expected())) {
-    throw new Error(`unexpected data: ${JSON.stringify(json.data).slice(0, 300)}`);
-  }
-  return { body, expectedLength: text.length };
 }
 
 function round(result: LoadResult): LoadResult {
@@ -86,6 +80,33 @@ function round(result: LoadResult): LoadResult {
     failRate: Math.round(result.failRate * 1e6) / 1e6,
     latency: { avg: r(avg), p50: r(p50), p90: r(p90), p95: r(p95), p99: r(p99), max: r(max) },
   };
+}
+
+/** Runs the startup and warm-up benchmarks, each on processes of its own. */
+async function benchCold(server: ServerDef, result: ServerResult, options: BenchOptions): Promise<void> {
+  const int = (n: number) => Math.round(n).toLocaleString("en-US");
+  if (options.startupRuns > 0) {
+    process.stdout.write("  startup ... ");
+    const startup = await benchStartup(server, options.coldScenario, options, options.startupRuns);
+    result.startup = startup;
+    console.log(
+      "error" in startup
+        ? `ERROR  ${startup.error}`
+        : `ready in ${int(startup.readyMs.median)} ms, first ${options.coldScenario.name} in ${int(startup.firstQueryMs.median)} ms (median of ${startup.runs})`,
+    );
+  }
+  if (options.warmRuns > 0) {
+    process.stdout.write("  warming ... ");
+    const warm = await benchWarm(server, options.coldScenario, options, options.warmRuns, options.warmSeconds);
+    result.warm = warm;
+    if ("error" in warm) console.log(`ERROR  ${warm.error}`);
+    else {
+      const reached = warm.warmSeconds === null ? "not reached" : `after ${warm.warmSeconds} s`;
+      console.log(
+        `${Math.round(warm.firstSecondShare * 100)}% of ${int(warm.steadyRps)} req/s in the first second, 90% ${reached}`,
+      );
+    }
+  }
 }
 
 async function benchServer(server: ServerDef, scenarios: Scenario[], options: BenchOptions): Promise<ServerResult> {
@@ -104,6 +125,8 @@ async function benchServer(server: ServerDef, scenarios: Scenario[], options: Be
     return { ...result, status: "build-failed" };
   }
   console.log("ok");
+
+  if (!options.validateOnly) await benchCold(server, result, options);
 
   let running;
   try {
@@ -180,6 +203,10 @@ export async function bench(servers: ServerDef[], scenarios: Scenario[], options
       duration: options.duration,
       warmup: options.warmup,
       serverWarmup: options.serverWarmup,
+      coldScenario: options.coldScenario.name,
+      startupRuns: options.startupRuns,
+      warmRuns: options.warmRuns,
+      warmSeconds: options.warmSeconds,
       cpus: options.cpus,
       memory: options.memory,
       k6: k6Version(),
@@ -203,6 +230,8 @@ export function allPassed(results: Results): boolean {
   return results.servers.every(
     (server) =>
       server.status === "ok" &&
+      !(server.startup && "error" in server.startup) &&
+      !(server.warm && ("error" in server.warm || server.warm.failRate)) &&
       Object.values(server.scenarios).every((scenario) => scenario.status === "ok" && !scenario.failRate),
   );
 }

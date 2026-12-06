@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { WARM_SHARE, type Spread, type StartupResult, type WarmResult } from "./cold.ts";
 import type { Results, ScenarioResult, ServerResult } from "./run.ts";
 import { ROOT } from "./servers.ts";
 
@@ -52,7 +53,146 @@ function settings(results: Results): string {
 }
 
 export function readmeBlock(results: Results): string {
-  return `${summaryTable(results)}\n\n${settings(results)}\n\n[Full report with latency and memory](./REPORT.md)`;
+  const cold = results.servers.some((server) => server.startup || server.warm) ? ", startup and warm-up" : " and memory";
+  return `${summaryTable(results)}\n\n${settings(results)}\n\n[Full report with latency${cold === " and memory" ? cold : `, memory${cold}`}](./REPORT.md)`;
+}
+
+const measured = <T extends object>(value: T | { error: string } | undefined): T | undefined =>
+  value && !("error" in value) ? value : undefined;
+
+function serversTable(results: Results): string {
+  // Results written before the startup benchmark existed only have the one sample.
+  const legacy = !results.servers.some((server) => server.startup);
+  const rows = results.servers.map((server) => [
+    link(server),
+    server.version ?? "",
+    server.language,
+    server.http,
+    ...(legacy ? [server.status === "ok" && server.startupMs !== undefined ? `${int(server.startupMs)} ms` : server.status] : []),
+    server.notes ?? "",
+  ]);
+  const text = table(
+    ["Server", "Version", "Language", "HTTP stack", ...(legacy ? ["Startup"] : []), "Notes"],
+    rows,
+    [":--", ":--", ":--", ":--", ...(legacy ? ["--:"] : []), ":--"],
+  );
+  if (!legacy) return text;
+  const docker = results.meta.runtime === "docker" ? ", including container start" : "";
+  return `${text}\n\nStartup is the time from launching the server until it answers its first GraphQL request${docker}.`;
+}
+
+/** Servers that were not measured by one of the cold benchmarks, as list items. */
+function unmeasured(results: Results, key: "startup" | "warm"): string[] {
+  return results.servers
+    .filter((server) => !measured<object>(server[key]))
+    .map((server) => {
+      const value = server[key];
+      const reason = server.status !== "ok" ? server.status : value && "error" in value ? value.error : "not run";
+      return `- ${server.displayName}: not measured (${reason.replaceAll("\n", " ").slice(0, 200)})`;
+    });
+}
+
+function startupSection(results: Results): string[] {
+  const { meta } = results;
+  const rows = results.servers
+    .flatMap((server) => {
+      const startup = measured<StartupResult>(server.startup);
+      return startup ? [{ server, startup }] : [];
+    })
+    .sort((a, b) => a.startup.readyMs.median - b.startup.readyMs.median);
+  if (!results.servers.some((server) => server.startup)) return [];
+
+  const docker = rows.some(({ startup }) => startup.launchMs);
+  const range = ({ min, max }: Spread) => `${int(min)}–${int(max)} ms`;
+  const out = ["", "## Startup", ""];
+  if (rows.length) {
+    out.push(
+      table(
+        ["Server", "Ready", "Range", `First \`${meta.coldScenario}\``, ...(docker ? ["Container launch"] : []), "Memory"],
+        rows.map(({ server, startup }) => [
+          link(server),
+          `${int(startup.readyMs.median)} ms`,
+          range(startup.readyMs),
+          `${int(startup.firstQueryMs.median)} ms`,
+          ...(docker ? [startup.launchMs ? `${int(startup.launchMs.median)} ms` : ""] : []),
+          startup.idleMemoryMb === undefined ? "" : `${int(startup.idleMemoryMb)} MiB`,
+        ]),
+        [":--", "--:", "--:", "--:", ...(docker ? ["--:"] : []), "--:"],
+      ),
+      "",
+    );
+  }
+  out.push(
+    `Lower is better. Each server is started from scratch ${meta.startupRuns} times; the table shows the median, and the range from the fastest start to the slowest. ` +
+      "**Ready** is the time from launching the server until it answers `{ __typename }`. " +
+      `**First \`${meta.coldScenario}\`** is the time from launch until it has also returned a correct response to that scenario, which includes whatever a server puts off until its first real query. ` +
+      (docker
+        ? "**Container launch** is the part of both that `docker run` takes to create and start the container, before the server's process exists. "
+        : "") +
+      "**Memory** is the server's memory right after that first query, before any load.",
+  );
+  const skipped = unmeasured(results, "startup");
+  if (skipped.length) out.push("", ...skipped);
+  return out;
+}
+
+const BARS = "▁▂▃▄▅▆▇█";
+
+/** One character per second, scaled to the highest second of the curve. */
+function sparkline(curve: number[]): string {
+  const top = Math.max(...curve, 1);
+  return curve.map((value) => BARS[Math.min(BARS.length - 1, Math.floor((value / top) * BARS.length))]).join("");
+}
+
+function warmSection(results: Results): string[] {
+  const { meta } = results;
+  if (!results.servers.some((server) => server.warm)) return [];
+  const rows = results.servers
+    .flatMap((server) => {
+      const warm = measured<WarmResult>(server.warm);
+      return warm ? [{ server, warm }] : [];
+    })
+    .sort(
+      (a, b) =>
+        (a.warm.warmSeconds ?? Infinity) - (b.warm.warmSeconds ?? Infinity) ||
+        b.warm.firstSecondShare - a.warm.firstSecondShare,
+    );
+
+  const share = `${Math.round(WARM_SHARE * 100)}%`;
+  const reached = (seconds: number | null) => (seconds === null ? "never" : seconds === 0 ? "< 1 s" : `${seconds} s`);
+  const out = ["", "## Warm-up", ""];
+  if (rows.length) {
+    out.push(
+      table(
+        ["Server", `Time to ${share}`, "Per run", "First second", "Full speed", `Throughput, second by second`],
+        rows.map(({ server, warm }) => [
+          link(server),
+          reached(warm.warmSeconds),
+          warm.warmSecondsPerRun.map(reached).join(", "),
+          `${Math.round(warm.firstSecondShare * 100)}%`,
+          `${int(warm.steadyRps)} req/s` + (warm.failRate ? " ⚠️" : ""),
+          `\`${sparkline(warm.curve)}\``,
+        ]),
+        [":--", "--:", "--:", "--:", "--:", ":--"],
+      ),
+      "",
+    );
+  }
+  const limits = meta.runtime === "docker" ? `, limited to ${meta.cpus} CPUs` : "";
+  out.push(
+    `How long a freshly started server takes to reach its full speed. Each server is started from scratch ${meta.warmRuns} times and put under load at once: ` +
+      `${meta.vus} concurrent connections sending \`${meta.coldScenario}\` for ${meta.warmSeconds} seconds${limits}. The numbers come from the median of the runs, second by second.`,
+    "",
+    `- **Full speed** is the median throughput over the last third of the run. Compare it with the scenario's own table below: a server that is much slower here was still warming up when the run ended.`,
+    `- **Time to ${share}** is how long the load has run when throughput reaches ${share} of full speed and stays there for three seconds. **Per run** is the same for each run on its own, to show how much it varies.`,
+    "- **First second** is the throughput of the first second of load, as a share of full speed.",
+    "- The last column draws one bar per second, scaled to that server's own best second.",
+    "",
+    "Runtimes that compile at run time warm up by handling requests, so these times belong to this load and this CPU limit. A server that receives less traffic takes longer to warm up, and one with more cores to spare for its compiler takes less.",
+  );
+  const skipped = unmeasured(results, "warm");
+  if (skipped.length) out.push("", ...skipped);
+  return out;
 }
 
 export function renderReport(results: Results): string {
@@ -72,21 +212,9 @@ export function renderReport(results: Results): string {
     "",
     "## Servers",
     "",
-    table(
-      ["Server", "Version", "Language", "HTTP stack", "Startup", "Notes"],
-      results.servers.map((server) => [
-        link(server),
-        server.version ?? "",
-        server.language,
-        server.http,
-        server.status === "ok" && server.startupMs !== undefined ? `${int(server.startupMs)} ms` : server.status,
-        server.notes ?? "",
-      ]),
-      [":--", ":--", ":--", ":--", "--:", ":--"],
-    ),
-    "",
-    "Startup is the time from launching the server until it answers its first GraphQL request" +
-      (results.meta.runtime === "docker" ? ", including container start." : "."),
+    serversTable(results),
+    ...startupSection(results),
+    ...warmSection(results),
     "",
     "## Scenarios",
   ];
