@@ -1,0 +1,9 @@
+{
+  "displayName": "async-graphql",
+  "language": "Rust",
+  "http": "axum",
+  "url": "https://github.com/async-graphql/async-graphql",
+  "version": { "file": "Cargo.lock", "pattern": "name = \"async-graphql\"\\nversion = \"([^\"]+)\"" },
+  "native": { "build": "cargo build --release --locked", "start": "./target/release/server" },
+  "notes": "DataLoader with its default 1 ms batching delay."
+}

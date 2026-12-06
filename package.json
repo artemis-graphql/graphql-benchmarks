@@ -1,0 +1,13 @@
+{
+  "name": "graphql-benchmarks",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "list": "node bench/cli.ts list",
+    "validate": "node bench/cli.ts validate",
+    "bench": "node bench/cli.ts run",
+    "report": "node bench/cli.ts report",
+    "schema": "node bench/cli.ts schema"
+  }
+}

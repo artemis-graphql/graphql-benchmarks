@@ -1,0 +1,9 @@
+{
+  "displayName": "Juniper",
+  "language": "Rust",
+  "http": "axum",
+  "url": "https://github.com/graphql-rust/juniper",
+  "version": { "file": "Cargo.lock", "pattern": "name = \"juniper\"\\nversion = \"([^\"]+)\"" },
+  "native": { "build": "cargo build --release --locked", "start": "./target/release/server" },
+  "notes": "Batching with the dataloader crate, one loader per request."
+}

@@ -1,0 +1,68 @@
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { ROOT } from "./servers.ts";
+
+export interface LoadResult {
+  requests: number;
+  /** Requests per second over the measured window. */
+  rps: number;
+  /** Share of requests that did not return the expected response, 0..1. */
+  failRate: number;
+  /** Milliseconds. */
+  latency: { avg: number; p50: number; p90: number; p95: number; p99: number; max: number };
+}
+
+export interface LoadOptions {
+  url: string;
+  body: string;
+  expectedLength: number;
+  vus: number;
+  duration: string;
+}
+
+export function k6Version(): string | undefined {
+  const result = spawnSync("k6", ["version"], { encoding: "utf8" });
+  return result.status === 0 ? /v[\d.]+/.exec(result.stdout)?.[0] : undefined;
+}
+
+export function runLoad(options: LoadOptions): LoadResult {
+  const dir = mkdtempSync(join(tmpdir(), "graphql-benchmarks-"));
+  const summary = join(dir, "summary.json");
+  try {
+    const result = spawnSync("k6", ["run", "--quiet", "--no-usage-report", "--log-output=none", join(ROOT, "k6", "bench.js")], {
+      env: {
+        ...process.env,
+        BENCH_URL: options.url,
+        BENCH_BODY: options.body,
+        BENCH_EXPECTED_LENGTH: String(options.expectedLength),
+        BENCH_VUS: String(options.vus),
+        BENCH_DURATION: options.duration,
+        BENCH_SUMMARY: summary,
+      },
+      encoding: "utf8",
+      stdio: ["ignore", "ignore", "pipe"],
+    });
+    if (result.error) throw new Error(`could not run k6: ${result.error.message}`);
+    if (result.status !== 0) throw new Error(`k6 exited with ${result.status}: ${result.stderr.trim().slice(-500)}`);
+
+    const { metrics } = JSON.parse(readFileSync(summary, "utf8"));
+    const duration = metrics.http_req_duration.values;
+    return {
+      requests: metrics.http_reqs.values.count,
+      rps: metrics.http_reqs.values.rate,
+      failRate: 1 - metrics.checks.values.rate,
+      latency: {
+        avg: duration.avg,
+        p50: duration.med,
+        p90: duration["p(90)"],
+        p95: duration["p(95)"],
+        p99: duration["p(99)"],
+        max: duration.max,
+      },
+    };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}

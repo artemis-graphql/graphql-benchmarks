@@ -1,0 +1,9 @@
+{
+  "displayName": "Spring for GraphQL",
+  "language": "Java",
+  "http": "Spring MVC (Tomcat, virtual threads)",
+  "url": "https://github.com/spring-projects/spring-graphql",
+  "version": { "file": "pom.xml", "pattern": "<spring-graphql.version>([^<]+)<" },
+  "native": { "build": "mvn -q -B package", "start": "java -jar target/server.jar" },
+  "notes": "Spring Boot 4.2. No parsed-document cache (Spring default)."
+}

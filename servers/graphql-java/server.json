@@ -1,0 +1,9 @@
+{
+  "displayName": "GraphQL Java",
+  "language": "Java",
+  "http": "Javalin (Jetty, virtual threads)",
+  "url": "https://github.com/graphql-java/graphql-java",
+  "version": { "file": "pom.xml", "pattern": "<graphql-java.version>([^<]+)<" },
+  "native": { "build": "mvn -q -B package", "start": "java -jar target/server.jar" },
+  "notes": "No parsed-document cache (graphql-java default)."
+}
