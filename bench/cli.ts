@@ -23,6 +23,8 @@ Options:
   --vus <n>           Concurrent connections (default 50)
   --duration <time>   Measured window per scenario (default 15s)
   --warmup <time>     Discarded warm-up before each measurement (default 5s)
+  --server-warmup <time>  Discarded load on every scenario right after a server
+                      starts, before anything is measured (default 5s, 0 to skip)
   --cpus <n>          CPU limit per server, docker only (default 2)
   --memory <size>     Memory limit per server, docker only (default 2g)
   --port <n>          Port the server listens on (default 8000)
@@ -39,6 +41,7 @@ const { positionals, values } = parseArgs({
     vus: { type: "string", default: "50" },
     duration: { type: "string", default: "15s" },
     warmup: { type: "string", default: "5s" },
+    "server-warmup": { type: "string", default: "5s" },
     cpus: { type: "string", default: "2" },
     memory: { type: "string", default: "2g" },
     port: { type: "string", default: "8000" },
@@ -117,6 +120,7 @@ async function main(): Promise<number> {
         vus: Number(values.vus),
         duration: values.duration,
         warmup: values.warmup,
+        serverWarmup: values["server-warmup"],
         validateOnly: command === "validate",
       },
     );

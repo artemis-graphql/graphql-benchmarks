@@ -9,6 +9,8 @@ export interface BenchOptions extends RunOptions {
   vus: number;
   duration: string;
   warmup: string;
+  /** Load put on every scenario after the server starts, before any measurement. "0" skips it. */
+  serverWarmup: string;
   /** Validate responses only; skip the load test. */
   validateOnly: boolean;
 }
@@ -42,6 +44,7 @@ export interface Results {
     vus: number;
     duration: string;
     warmup: string;
+    serverWarmup?: string;
     cpus: string;
     memory: string;
     k6?: string;
@@ -113,6 +116,21 @@ async function benchServer(server: ServerDef, scenarios: Scenario[], options: Be
   console.log(`  ready in ${running.startupMs} ms`);
 
   try {
+    // Runtimes with a JIT are far from steady state when they first answer.
+    // Exercising every scenario up front keeps the first measured scenario
+    // from paying for that, which the per-scenario warm-up alone does not.
+    if (!options.validateOnly && !/^0+[a-z]*$/.test(options.serverWarmup)) {
+      process.stdout.write("  warm-up ... ");
+      for (const scenario of scenarios) {
+        try {
+          const validated = await validate(running.url, scenario);
+          runLoad({ url: running.url, vus: options.vus, ...validated, duration: options.serverWarmup });
+        } catch {
+          // The measured pass below reports the problem.
+        }
+      }
+      console.log("done");
+    }
     for (const scenario of scenarios) {
       process.stdout.write(`  ${scenario.name.padEnd(14)} `);
       let validated: Validated;
@@ -161,6 +179,7 @@ export async function bench(servers: ServerDef[], scenarios: Scenario[], options
       vus: options.vus,
       duration: options.duration,
       warmup: options.warmup,
+      serverWarmup: options.serverWarmup,
       cpus: options.cpus,
       memory: options.memory,
       k6: k6Version(),

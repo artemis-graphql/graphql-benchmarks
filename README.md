@@ -67,8 +67,9 @@ For every server, the runner:
 
 1. Builds it and starts it, in Docker by default, limited to 2 CPUs and 2 GB of memory.
 2. Sends each scenario once and compares the response with the expected data. A server that returns anything else is reported as `invalid` and is not measured for that scenario.
-3. Warms the scenario up for 5 seconds, then measures it for 15 seconds with [k6](https://k6.io) using 50 concurrent connections that send requests back to back. Every response is checked during the run.
-4. Records requests per second, latency percentiles, the share of failed requests, and the server's memory use.
+3. Puts 5 seconds of discarded load on every scenario, so that runtimes with a JIT compiler reach a steady state before anything is measured.
+4. Warms each scenario up for another 5 seconds, then measures it for 15 seconds with [k6](https://k6.io) using 50 concurrent connections that send requests back to back. Every response is checked during the run.
+5. Records requests per second, latency percentiles, the share of failed requests, and the server's memory use.
 
 Things to keep in mind when reading the numbers:
 
@@ -90,7 +91,7 @@ node bench/cli.ts run                            # the full benchmark, writes re
 node bench/cli.ts report                         # regenerate REPORT.md and the table above
 ```
 
-Narrow a run with `--server` and `--scenario`, and tune it with `--vus`, `--duration`, `--warmup`, `--cpus` and `--memory`:
+Narrow a run with `--server` and `--scenario`, and tune it with `--vus`, `--duration`, `--warmup`, `--server-warmup`, `--cpus` and `--memory`:
 
 ```bash
 node bench/cli.ts run --server async-graphql,juniper --scenario hello,list-1000 --duration 30s
