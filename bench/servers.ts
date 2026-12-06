@@ -1,5 +1,6 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readdirSync, readFileSync } from "node:fs";
+import { request } from "node:http";
 import { connect } from "node:net";
 import { join, resolve } from "node:path";
 
@@ -100,15 +101,49 @@ async function waitForPort(port: number, open: boolean, timeoutMs: number): Prom
   return false;
 }
 
+export interface PostResult {
+  status: number;
+  text: string;
+}
+
+/**
+ * Posts a JSON body on a fresh connection.
+ *
+ * The load test blocks the event loop for its whole duration, so a pooled
+ * keep-alive connection (as `fetch` uses) would sit idle past the server's
+ * keep-alive timeout and fail when reused for the next request.
+ */
+export function postJson(url: string, body: string, timeoutMs: number): Promise<PostResult> {
+  return new Promise((done, fail) => {
+    const req = request(
+      url,
+      {
+        method: "POST",
+        agent: false,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "Content-Length": Buffer.byteLength(body),
+          Connection: "close",
+        },
+        timeout: timeoutMs,
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (chunk: Buffer) => chunks.push(chunk));
+        res.on("end", () => done({ status: res.statusCode ?? 0, text: Buffer.concat(chunks).toString("utf8") }));
+        res.on("error", fail);
+      },
+    );
+    req.on("timeout", () => req.destroy(new Error(`no response within ${timeoutMs} ms`)));
+    req.on("error", fail);
+    req.end(body);
+  });
+}
+
 async function ready(url: string): Promise<boolean> {
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ query: "{ __typename }" }),
-      signal: AbortSignal.timeout(2000),
-    });
-    await res.arrayBuffer();
+    const res = await postJson(url, JSON.stringify({ query: "{ __typename }" }), 2000);
     return res.status === 200;
   } catch {
     return false;

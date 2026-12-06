@@ -3,7 +3,7 @@ import { cpus, totalmem } from "node:os";
 import { isDeepStrictEqual } from "node:util";
 import { k6Version, runLoad, type LoadResult } from "./k6.ts";
 import type { Scenario } from "./scenarios.ts";
-import { build, ROOT, serverVersion, start, type RunOptions, type ServerDef } from "./servers.ts";
+import { build, postJson, ROOT, serverVersion, start, type RunOptions, type ServerDef } from "./servers.ts";
 
 export interface BenchOptions extends RunOptions {
   vus: number;
@@ -59,14 +59,8 @@ interface Validated {
 /** Sends the scenario once and compares the response with the expected data. */
 async function validate(url: string, scenario: Scenario): Promise<Validated> {
   const body = JSON.stringify({ query: scenario.query, variables: scenario.variables });
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body,
-    signal: AbortSignal.timeout(10_000),
-  });
-  const text = await res.text();
-  if (res.status !== 200) throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
+  const { status, text } = await postJson(url, body, 10_000);
+  if (status !== 200) throw new Error(`HTTP ${status}: ${text.slice(0, 300)}`);
   let json: { data?: unknown; errors?: unknown };
   try {
     json = JSON.parse(text);
