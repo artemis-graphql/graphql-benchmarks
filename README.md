@@ -17,6 +17,7 @@ No results have been published yet. Run the **Benchmark** workflow, or `node ben
 | Server | Language | HTTP stack |
 | :-- | :-- | :-- |
 | [Apollo Server](./servers/apollo-server) | JavaScript | standalone (node:http) |
+| [Artemis](./servers/artemis) | Rust | axum |
 | [async-graphql](./servers/async-graphql) | Rust | axum |
 | [gqlgen](./servers/gqlgen) | Go | net/http |
 | [GraphQL Java](./servers/graphql-java) | Java | Javalin (Jetty, virtual threads) |
@@ -25,6 +26,8 @@ No results have been published yet. Run the **Benchmark** workflow, or `node ben
 | [Juniper](./servers/juniper) | Rust | axum |
 | [Spring for GraphQL](./servers/spring-graphql) | Java | Spring MVC (Tomcat, virtual threads) |
 | [Strawberry](./servers/strawberry) | Python | ASGI on uvicorn |
+
+[Artemis](https://github.com/artemis-graphql/graphql) is developed by the maintainers of this repository. It is unreleased and pinned to a git commit, and it follows the same rules as every other server.
 
 A benchmark of a GraphQL library is also a benchmark of the HTTP stack it is served with, so the stack is always listed next to the result.
 

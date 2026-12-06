@@ -60,6 +60,7 @@ function pick<T extends { name: string }>(all: T[], filter: string | undefined, 
 /** SDL-first servers keep a copy of the schema; this makes sure none has drifted. */
 const SCHEMA_COPIES = [
   "servers/apollo-server/schema.graphql",
+  "servers/artemis/schema.graphql",
   "servers/graphql-yoga/schema.graphql",
   "servers/gqlgen/graph/schema.graphqls",
   "servers/graphql-java/src/main/resources/schema.graphqls",
