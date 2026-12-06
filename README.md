@@ -65,11 +65,13 @@ The queries and the expected responses live in [`bench/scenarios.ts`](./bench/sc
 
 For every server, the runner:
 
-1. Builds it and starts it, in Docker by default, limited to 2 CPUs and 2 GB of memory.
-2. Sends each scenario once and compares the response with the expected data. A server that returns anything else is reported as `invalid` and is not measured for that scenario.
-3. Puts 5 seconds of discarded load on every scenario, so that runtimes with a JIT compiler reach a steady state before anything is measured.
-4. Warms each scenario up for another 5 seconds, then measures it for 15 seconds with [k6](https://k6.io) using 50 concurrent connections that send requests back to back. Every response is checked during the run.
-5. Records requests per second, latency percentiles, the share of failed requests, and the server's memory use.
+1. Builds it, in Docker by default, limited to 2 CPUs and 2 GB of memory.
+2. Times its startup: starts it from scratch 10 times and records how long it takes to answer its first request, and its first `list-100` query.
+3. Measures how it warms up: starts it from scratch 3 more times, puts 30 seconds of `list-100` load on it at once, and records the throughput second by second.
+4. Starts it once more for the scenarios. Sends each scenario once and compares the response with the expected data. A server that returns anything else is reported as `invalid` and is not measured for that scenario.
+5. Puts 5 seconds of discarded load on every scenario, so that runtimes with a JIT compiler reach a steady state before anything is measured.
+6. Warms each scenario up for another 5 seconds, then measures it for 15 seconds with [k6](https://k6.io) using 50 concurrent connections that send requests back to back. Every response is checked during the run.
+7. Records requests per second, latency percentiles, the share of failed requests, and the server's memory use.
 
 Things to keep in mind when reading the numbers:
 
@@ -95,6 +97,12 @@ Narrow a run with `--server` and `--scenario`, and tune it with `--vus`, `--dura
 
 ```bash
 node bench/cli.ts run --server async-graphql,juniper --scenario hello,list-1000 --duration 30s
+```
+
+The startup and warm-up benchmarks have their own settings: `--startup-runs`, `--warm-runs`, `--warm-duration` and `--cold-scenario`. Setting a number of runs to 0 skips that benchmark, which is useful when you only want the scenarios:
+
+```bash
+node bench/cli.ts run --startup-runs 0 --warm-runs 0
 ```
 
 To run without Docker, pass `--runtime native`. Each server is then built and started with the commands in its `server.json`, which needs that server's toolchain installed.

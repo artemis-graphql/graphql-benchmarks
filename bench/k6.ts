@@ -19,7 +19,6 @@ export interface LoadOptions {
   body: string;
   expectedLength: number;
   vus: number;
-  duration: string;
 }
 
 export function k6Version(): string | undefined {
@@ -27,42 +26,63 @@ export function k6Version(): string | undefined {
   return result.status === 0 ? /v[\d.]+/.exec(result.stdout)?.[0] : undefined;
 }
 
-export function runLoad(options: LoadOptions): LoadResult {
+/** Runs a k6 script with the given environment and returns the metrics of its summary. */
+function runK6(script: string, options: LoadOptions, env: Record<string, string>): any {
   const dir = mkdtempSync(join(tmpdir(), "graphql-benchmarks-"));
   const summary = join(dir, "summary.json");
   try {
-    const result = spawnSync("k6", ["run", "--quiet", "--no-usage-report", "--log-output=none", join(ROOT, "k6", "bench.js")], {
+    const result = spawnSync("k6", ["run", "--quiet", "--no-usage-report", "--log-output=none", join(ROOT, "k6", script)], {
       env: {
         ...process.env,
         BENCH_URL: options.url,
         BENCH_BODY: options.body,
         BENCH_EXPECTED_LENGTH: String(options.expectedLength),
         BENCH_VUS: String(options.vus),
-        BENCH_DURATION: options.duration,
         BENCH_SUMMARY: summary,
+        ...env,
       },
       encoding: "utf8",
       stdio: ["ignore", "ignore", "pipe"],
     });
     if (result.error) throw new Error(`could not run k6: ${result.error.message}`);
     if (result.status !== 0) throw new Error(`k6 exited with ${result.status}: ${result.stderr.trim().slice(-500)}`);
-
-    const { metrics } = JSON.parse(readFileSync(summary, "utf8"));
-    const duration = metrics.http_req_duration.values;
-    return {
-      requests: metrics.http_reqs.values.count,
-      rps: metrics.http_reqs.values.rate,
-      failRate: 1 - metrics.checks.values.rate,
-      latency: {
-        avg: duration.avg,
-        p50: duration.med,
-        p90: duration["p(90)"],
-        p95: duration["p(95)"],
-        p99: duration["p(99)"],
-        max: duration.max,
-      },
-    };
+    return JSON.parse(readFileSync(summary, "utf8")).metrics;
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+}
+
+export function runLoad(options: LoadOptions & { duration: string }): LoadResult {
+  const metrics = runK6("bench.js", options, { BENCH_DURATION: options.duration });
+  const duration = metrics.http_req_duration.values;
+  return {
+    requests: metrics.http_reqs.values.count,
+    rps: metrics.http_reqs.values.rate,
+    failRate: 1 - metrics.checks.values.rate,
+    latency: {
+      avg: duration.avg,
+      p50: duration.med,
+      p90: duration["p(90)"],
+      p95: duration["p(95)"],
+      p99: duration["p(99)"],
+      max: duration.max,
+    },
+  };
+}
+
+export interface CurveResult {
+  /** Correct responses received in each second of the run. */
+  perSecond: number[];
+  /** Share of requests that did not return the expected response, 0..1. */
+  failRate: number;
+}
+
+/** Puts load on the server for a number of seconds and reports throughput second by second. */
+export function runCurve(options: LoadOptions & { seconds: number }): CurveResult {
+  const metrics = runK6("curve.js", options, { BENCH_SECONDS: String(options.seconds) });
+  const perSecond: number[] = [];
+  for (let second = 0; second < options.seconds; second++) {
+    perSecond.push(metrics[`bench_completed{second:${second}}`]?.values.count ?? 0);
+  }
+  return { perSecond, failRate: 1 - metrics.checks.values.rate };
 }

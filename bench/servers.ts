@@ -76,7 +76,12 @@ export function build(server: ServerDef, runtime: Runtime): boolean {
 
 export interface RunningServer {
   url: string;
+  /** Time from launching the server until it answered its first GraphQL request. */
   startupMs: number;
+  /** When the server was launched, as a `Date.now()` timestamp. */
+  startedAt: number;
+  /** The part of the startup spent in `docker run` creating and starting the container. Docker only. */
+  launchMs?: number;
   /** Resident memory of the server in MiB, or undefined when it cannot be measured. */
   memoryMb(): number | undefined;
   stop(): Promise<void>;
@@ -158,6 +163,9 @@ function parseMemory(text: string): number | undefined {
   return Number(match[1]) * scale[match[2]];
 }
 
+/** Pause between readiness probes. It bounds how precisely startup can be timed. */
+const READY_POLL_MS = 10;
+
 /** Starts a built server and waits until it answers GraphQL requests. */
 export async function start(server: ServerDef, options: RunOptions, startTimeoutMs = 120_000): Promise<RunningServer> {
   const { port, runtime } = options;
@@ -165,11 +173,14 @@ export async function start(server: ServerDef, options: RunOptions, startTimeout
 
   const url = `http://127.0.0.1:${port}/graphql`;
   const log = logFile(server, "run");
-  const startedAt = Date.now();
   let child: ChildProcess | undefined;
+  let launchMs: number | undefined;
+
+  // Removing a leftover container is not part of the server's startup.
+  if (runtime === "docker") spawnSync("docker", ["rm", "-f", container(server)], { stdio: "ignore" });
+  const startedAt = Date.now();
 
   if (runtime === "docker") {
-    spawnSync("docker", ["rm", "-f", container(server)], { stdio: "ignore" });
     // Host networking keeps Docker's userland proxy out of the request path.
     // It is only reliable on Linux, so other platforms publish the port.
     const network =
@@ -181,6 +192,7 @@ export async function start(server: ServerDef, options: RunOptions, startTimeout
     ];
     const result = spawnSync("docker", args, { stdio: ["ignore", log, log] });
     if (result.status !== 0) throw new Error("docker run failed");
+    launchMs = Date.now() - startedAt;
   } else {
     child = spawn("sh", ["-c", `exec ${server.native.start}`], {
       cwd: server.dir,
@@ -223,9 +235,9 @@ export async function start(server: ServerDef, options: RunOptions, startTimeout
 
   const deadline = Date.now() + startTimeoutMs;
   while (Date.now() < deadline) {
-    if (await ready(url)) return { url, startupMs: Date.now() - startedAt, memoryMb, stop };
+    if (await ready(url)) return { url, startupMs: Date.now() - startedAt, startedAt, launchMs, memoryMb, stop };
     if (child && child.exitCode !== null) break;
-    await sleep(50);
+    await sleep(READY_POLL_MS);
   }
   await stop();
   throw new Error(`did not become ready; see results/logs/${server.name}.run.log`);
