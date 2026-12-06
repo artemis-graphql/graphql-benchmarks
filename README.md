@@ -112,7 +112,7 @@ Build and server logs are written to `results/logs/`.
 ### In CI
 
 - **CI** runs on every pull request. It builds each server in Docker and validates its responses.
-- **Benchmark** is started by hand from the Actions tab. It runs the suite, attaches the results as an artifact, and can commit the updated report.
+- **Benchmark** runs on every pull request that changes a server, the runner or the schema. It runs the whole suite and commits the updated results, report and table above to the pull request's branch, so the new numbers are reviewed with the change. Pull requests that only touch documentation do not start it, nor do pull requests with the `skip-benchmark` label, and pull requests from forks get the results as an artifact instead of a commit. It can also be started by hand from the Actions tab, for example to try a few servers or scenarios.
 
 ## Adding a server
 
