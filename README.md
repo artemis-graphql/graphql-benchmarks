@@ -10,18 +10,21 @@ Inspired by the [Federation Gateway Audit](https://github.com/graphql-hive/feder
 
 | Server | Language | Hello | Single object | List of 100 | List of 1,000 | Nested lists | DataLoader | Fragments and directives | Mutation |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
-| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 34,626 | 33,215 | 11,665 | 1,937 | 3,326 | 6,568 | 10,736 | 28,382 |
-| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 23,852 | 22,005 | 10,015 | 1,474 | 3,899 | 2,928 | 6,495 | 15,779 |
-| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 31,446 | 24,376 | 6,467 | 787 | 2,477 | 2,864 | 6,123 | 20,965 |
-| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 21,281 | 15,492 | 5,505 | 944 | 2,082 | 4,373 | 5,387 | 13,308 |
-| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 33,170 | 27,040 | 4,666 | 634 | 1,555 | 2,005 | 3,271 | 22,875 |
-| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 16,414 | 13,565 | 5,127 | 793 | 1,585 | 3,400 | 4,011 | 10,808 |
-| [gqlgen](https://github.com/99designs/gqlgen) | Go | 26,743 | 21,677 | 2,254 | 236 | 536 | 1,447 | 3,089 | 17,673 |
-| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 6,343 | 5,967 | 3,324 | 754 | 1,539 | 2,573 | 2,982 | 5,105 |
-| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 7,221 | 6,284 | 1,649 | 212 | 555 | 1,404 | 2,190 | 5,758 |
-| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 1,271 | 640 | 299 | 45 | 105 | 166 | 165 | 495 |
+| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 48,307 | 44,651 | 14,662 | 2,135 | 3,770 | 7,854 | 14,007 | 42,685 |
+| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 33,933 | 32,175 | 13,739 | 2,123 | 5,056 | 3,115 | 7,188 | 22,029 |
+| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 30,007 | 22,266 | 6,887 | 1,011 | 2,473 | 5,332 | 6,073 | 18,780 |
+| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 44,262 | 32,729 | 4,534 | 381 | 2,045 | 2,783 | 6,177 | 25,868 |
+| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 22,498 | 17,610 | 6,636 | 955 | 1,851 | 4,040 | 5,241 | 14,353 |
+| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 45,630 | 38,487 | 4,531 | 546 | 1,326 | 1,702 | 2,925 | 28,765 |
+| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 19,582 | 13,686 | 4,034 | 681 | 1,500 | 3,145 | 3,747 | 11,066 |
+| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 11,363 | 10,244 | 4,750 | 993 | 2,107 | 3,297 | 4,215 | 8,597 |
+| [gqlgen](https://github.com/99designs/gqlgen) | Go | 37,499 | 31,255 | 2,509 | 247 | 585 | 1,629 | 3,539 | 20,748 |
+| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 9,953 | 8,903 | 4,031 | 788 | 1,697 | 3,082 | 3,794 | 7,368 |
+| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 17,757 | 13,899 | 1,924 | 256 | 656 | 1,866 | 2,979 | 10,923 |
+| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 14,459 | 10,833 | 1,970 | 265 | 675 | 1,632 | 2,639 | 8,926 |
+| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 1,350 | 676 | 326 | 52 | 117 | 163 | 167 | 548 |
 
-Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Each server first takes 5s of discarded load on every scenario. Measured 2026-12-06 on AMD EPYC 9V74 80-Core Processor (4 cores, 16 GB, linux/x64) at commit `8899bb5`.
+Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Each server first takes 5s of discarded load on every scenario. Measured 2026-12-07 on Intel(R) Xeon(R) 6975P-C (4 cores, 15 GB, linux/x64) at commit `ec95863`.
 
 [Full report with latency, memory, startup and warm-up](./REPORT.md)
 
