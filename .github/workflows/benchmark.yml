@@ -1,6 +1,19 @@
 name: Benchmark
 
 on:
+  # Every pull request that changes something the numbers depend on. Pull
+  # requests that only touch documentation or other workflows are left alone.
+  # `labeled` is only here so that adding `skip-benchmark` stops a run that
+  # has already started; no other label does anything.
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - servers/**
+      - bench/**
+      - k6/**
+      - schema.graphql
+      - .node-version
+      - .github/workflows/benchmark.yml
   workflow_dispatch:
     inputs:
       servers:
@@ -20,13 +33,9 @@ on:
         required: false
         default: "50"
       publish:
-        description: Commit the results and report to this branch
+        description: Commit the results and report to this branch (full runs only)
         type: boolean
         default: false
-
-concurrency:
-  group: benchmark
-  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -34,15 +43,29 @@ permissions:
 jobs:
   benchmark:
     name: Benchmark
+    # The `skip-benchmark` label keeps a pull request from being measured.
+    if: ${{ github.event.action != 'labeled' && !contains(github.event.pull_request.labels.*.name, 'skip-benchmark') }}
+    # One run per pull request: a new push replaces the run of the previous one.
+    # A `labeled` event never runs this job, and gets a group of its own so
+    # that it cannot cancel one either.
+    concurrency:
+      group: ${{ github.event.action == 'labeled' && format('benchmark-unused-{0}', github.run_id) || format('benchmark-{0}', github.event.pull_request.number || github.ref) }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
       SERVERS: ${{ inputs.servers }}
       SCENARIOS: ${{ inputs.scenarios }}
-      DURATION: ${{ inputs.duration }}
-      VUS: ${{ inputs.vus }}
+      DURATION: ${{ inputs.duration || '15s' }}
+      VUS: ${{ inputs.vus || '50' }}
+      # The branch the results are committed to.
+      BRANCH: ${{ github.head_ref || github.ref_name }}
     steps:
+      # A pull request is measured at its own head rather than merged with the
+      # base, so the results can be committed back to its branch.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
@@ -67,15 +90,37 @@ jobs:
             results/
             REPORT.md
 
+      # Pull requests publish on their own, unless they come from a fork, whose
+      # branch this workflow cannot push to. A run narrowed to some servers or
+      # scenarios never publishes: its results would replace the full table.
       - name: Publish
-        if: inputs.publish
+        if: >-
+          !inputs.servers && !inputs.scenarios &&
+          (inputs.publish || (github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository))
         run: |
+          if [ "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" != "$(git rev-parse HEAD)" ]; then
+            echo "::warning::$BRANCH has moved since this run started, so its results were not committed."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/latest.json REPORT.md README.md
           git commit -m "Update benchmark results"
-          git push
+          git push origin "HEAD:refs/heads/$BRANCH"
 
       - name: Fail if any server failed
         if: steps.run.outcome == 'failure'
         run: exit 1
+
+  # Adding `skip-benchmark` to a pull request whose benchmark is already
+  # running takes that run's place in the concurrency group, which cancels it.
+  skip:
+    name: Skip
+    if: ${{ github.event.action == 'labeled' && github.event.label.name == 'skip-benchmark' }}
+    concurrency:
+      group: ${{ github.event.label.name == 'skip-benchmark' && format('benchmark-{0}', github.event.pull_request.number) || format('benchmark-unused-{0}', github.run_id) }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The skip-benchmark label is set, so this pull request is not benchmarked."
