@@ -1,7 +1,7 @@
 {
   "meta": {
-    "date": "2026-12-07T16:45:25.809Z",
-    "commit": "ff50063",
+    "date": "2026-12-07T01:47:12.074Z",
+    "commit": "ec95863",
     "runtime": "docker",
     "vus": 50,
     "duration": "15s",
@@ -17,9 +17,9 @@
     "host": {
       "platform": "linux",
       "arch": "x64",
-      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
       "cores": 4,
-      "memoryGb": 16
+      "memoryGb": 15
     }
   },
   "scenarios": [
@@ -77,121 +77,121 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 110005,
-          "rps": 7330.42,
+          "requests": 216948,
+          "rps": 14458.84,
           "failRate": 0,
           "latency": {
-            "avg": 6.77,
-            "p50": 6.58,
-            "p90": 7.14,
-            "p95": 7.49,
-            "p99": 13.16,
-            "max": 143.12
+            "avg": 3.41,
+            "p50": 3.25,
+            "p90": 4.45,
+            "p95": 5.1,
+            "p99": 7.21,
+            "max": 34.96
           },
-          "memoryMb": 183
+          "memoryMb": 176
         },
         "single-object": {
           "status": "ok",
-          "requests": 93713,
-          "rps": 6244.44,
+          "requests": 162550,
+          "rps": 10833.31,
           "failRate": 0,
           "latency": {
-            "avg": 7.95,
-            "p50": 7.67,
-            "p90": 8.55,
-            "p95": 8.92,
-            "p99": 15.34,
-            "max": 196.2
+            "avg": 4.57,
+            "p50": 4.33,
+            "p90": 5.87,
+            "p95": 6.49,
+            "p99": 8.85,
+            "max": 98.83
           },
-          "memoryMb": 183
+          "memoryMb": 176
         },
         "list-100": {
           "status": "ok",
-          "requests": 24856,
-          "rps": 1653.94,
+          "requests": 29604,
+          "rps": 1970.35,
           "failRate": 0,
           "latency": {
-            "avg": 30.12,
-            "p50": 29.39,
-            "p90": 30.65,
-            "p95": 31.22,
-            "p99": 58.71,
-            "max": 736.78
+            "avg": 25.29,
+            "p50": 24.71,
+            "p90": 25.95,
+            "p95": 26.62,
+            "p99": 49.38,
+            "max": 510.1
           },
-          "memoryMb": 184
+          "memoryMb": 191
         },
         "list-1000": {
           "status": "ok",
-          "requests": 3309,
-          "rps": 217.45,
+          "requests": 4025,
+          "rps": 264.98,
           "failRate": 0,
           "latency": {
-            "avg": 228.1,
-            "p50": 220.6,
-            "p90": 227.63,
-            "p95": 240.18,
-            "p99": 621.88,
-            "max": 5698.92
-          },
-          "memoryMb": 184
-        },
-        "nested": {
-          "status": "ok",
-          "requests": 8475,
-          "rps": 561.78,
-          "failRate": 0,
-          "latency": {
-            "avg": 88.64,
-            "p50": 86.64,
-            "p90": 89.35,
-            "p95": 91.5,
-            "p99": 173.59,
-            "max": 2041.15
-          },
-          "memoryMb": 189
-        },
-        "dataloader": {
-          "status": "ok",
-          "requests": 20941,
-          "rps": 1392.97,
-          "failRate": 0,
-          "latency": {
-            "avg": 35.78,
-            "p50": 34.74,
-            "p90": 36.89,
-            "p95": 38.11,
-            "p99": 69.97,
-            "max": 440.1
+            "avg": 187.36,
+            "p50": 183.83,
+            "p90": 186.81,
+            "p95": 188.68,
+            "p99": 373.36,
+            "max": 4621.05
           },
           "memoryMb": 190
         },
-        "fragments": {
+        "nested": {
           "status": "ok",
-          "requests": 33057,
-          "rps": 2200.56,
+          "requests": 10171,
+          "rps": 674.81,
           "failRate": 0,
           "latency": {
-            "avg": 22.64,
-            "p50": 21.91,
-            "p90": 23.06,
-            "p95": 24.11,
-            "p99": 44.1,
-            "max": 468.73
+            "avg": 73.82,
+            "p50": 72.37,
+            "p90": 74.78,
+            "p95": 75.73,
+            "p99": 145.49,
+            "max": 1747.45
+          },
+          "memoryMb": 190
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 24534,
+          "rps": 1632.42,
+          "failRate": 0,
+          "latency": {
+            "avg": 30.54,
+            "p50": 29.72,
+            "p90": 31.09,
+            "p95": 31.86,
+            "p99": 59.93,
+            "max": 747.72
+          },
+          "memoryMb": 191
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 39636,
+          "rps": 2639.15,
+          "failRate": 0,
+          "latency": {
+            "avg": 18.88,
+            "p50": 18.28,
+            "p90": 19.6,
+            "p95": 20.24,
+            "p99": 37,
+            "max": 239.22
           },
           "memoryMb": 190
         },
         "mutation": {
           "status": "ok",
-          "requests": 86288,
-          "rps": 5749.36,
+          "requests": 133932,
+          "rps": 8925.76,
           "failRate": 0,
           "latency": {
-            "avg": 8.64,
-            "p50": 8.33,
-            "p90": 9.26,
-            "p95": 9.63,
-            "p99": 16.62,
-            "max": 198.4
+            "avg": 5.55,
+            "p50": 5.29,
+            "p90": 6.75,
+            "p95": 7.23,
+            "p99": 10.68,
+            "max": 15.49
           },
           "memoryMb": 190
         }
@@ -199,58 +199,58 @@
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 357,
-          "min": 321,
-          "max": 834
+          "median": 276,
+          "min": 270,
+          "max": 683
         },
         "firstQueryMs": {
-          "median": 366,
-          "min": 329,
-          "max": 845
+          "median": 286,
+          "min": 277,
+          "max": 690
         },
         "launchMs": {
-          "median": 133,
-          "min": 108,
-          "max": 617
+          "median": 90,
+          "min": 84,
+          "max": 489
         },
-        "idleMemoryMb": 38
+        "idleMemoryMb": 39
       },
       "warm": {
         "runs": 3,
         "curve": [
-          1287,
-          1622,
-          1642,
-          1595,
-          1652,
-          1607,
-          1574,
-          1684,
-          1698,
-          1713,
-          1711,
-          1695,
-          1723,
-          1701,
-          1722,
-          1730,
-          1718,
-          1727,
-          1679,
-          1727,
-          1734,
-          1661,
-          1731,
-          1700,
-          1720,
-          1731,
-          1690,
-          1723,
-          1735,
-          1732
+          1435,
+          1874,
+          1916,
+          1920,
+          1920,
+          1853,
+          1982,
+          2018,
+          2037,
+          2049,
+          2047,
+          2033,
+          2054,
+          2061,
+          2063,
+          1953,
+          2028,
+          2046,
+          2052,
+          2070,
+          2057,
+          2045,
+          2061,
+          2076,
+          2065,
+          2063,
+          2068,
+          2056,
+          2054,
+          2056
         ],
-        "steadyRps": 1727,
-        "firstSecondShare": 0.745,
+        "steadyRps": 2059,
+        "firstSecondShare": 0.697,
         "warmSeconds": 1,
         "warmSecondsPerRun": [
           3,
@@ -259,7 +259,203 @@
         ],
         "failRate": 0
       },
-      "startupMs": 434
+      "startupMs": 278
+    },
+    {
+      "name": "apollo-server-bun",
+      "displayName": "Apollo Server (Bun)",
+      "language": "JavaScript",
+      "http": "standalone (Bun's node:http)",
+      "url": "https://github.com/apollographql/apollo-server",
+      "notes": "The Apollo Server code unchanged, on Bun instead of Node.js: Apollo has no Bun integration, so it runs on Bun's node:http compatibility layer. Single process. Parsed-document cache on (Apollo default).",
+      "version": "5.5.4",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 266411,
+          "rps": 17757.46,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.77,
+            "p50": 2.53,
+            "p90": 4,
+            "p95": 4.63,
+            "p99": 6.73,
+            "max": 16.59
+          },
+          "memoryMb": 64
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 208522,
+          "rps": 13898.7,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.55,
+            "p50": 3.2,
+            "p90": 4.88,
+            "p95": 5.54,
+            "p99": 7.9,
+            "max": 17.56
+          },
+          "memoryMb": 51
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 28912,
+          "rps": 1924,
+          "failRate": 0,
+          "latency": {
+            "avg": 25.91,
+            "p50": 25.45,
+            "p90": 26.87,
+            "p95": 27.56,
+            "p99": 51.09,
+            "max": 58.68
+          },
+          "memoryMb": 63
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 3889,
+          "rps": 256,
+          "failRate": 0,
+          "latency": {
+            "avg": 193.9,
+            "p50": 191.47,
+            "p90": 194.71,
+            "p95": 196,
+            "p99": 382.57,
+            "max": 391.65
+          },
+          "memoryMb": 59
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 9891,
+          "rps": 656.33,
+          "failRate": 0,
+          "latency": {
+            "avg": 75.91,
+            "p50": 75,
+            "p90": 79.58,
+            "p95": 81.98,
+            "p99": 149.35,
+            "max": 163.89
+          },
+          "memoryMb": 59
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 28037,
+          "rps": 1865.74,
+          "failRate": 0,
+          "latency": {
+            "avg": 26.72,
+            "p50": 25.93,
+            "p90": 28.94,
+            "p95": 31.65,
+            "p99": 52.12,
+            "max": 60.92
+          },
+          "memoryMb": 62
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 44729,
+          "rps": 2978.77,
+          "failRate": 0,
+          "latency": {
+            "avg": 16.72,
+            "p50": 16.23,
+            "p90": 17.85,
+            "p95": 18.74,
+            "p99": 32.68,
+            "max": 40.62
+          },
+          "memoryMb": 63
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 163884,
+          "rps": 10922.87,
+          "failRate": 0,
+          "latency": {
+            "avg": 4.53,
+            "p50": 4.13,
+            "p90": 5.87,
+            "p95": 6.48,
+            "p99": 9.47,
+            "max": 17.53
+          },
+          "memoryMb": 57
+        }
+      },
+      "startup": {
+        "runs": 10,
+        "readyMs": {
+          "median": 245,
+          "min": 241,
+          "max": 281
+        },
+        "firstQueryMs": {
+          "median": 253,
+          "min": 249,
+          "max": 288
+        },
+        "launchMs": {
+          "median": 89,
+          "min": 85,
+          "max": 122
+        },
+        "idleMemoryMb": 28
+      },
+      "warm": {
+        "runs": 3,
+        "curve": [
+          1440,
+          1924,
+          2082,
+          2002,
+          2088,
+          2087,
+          2192,
+          2175,
+          2178,
+          2243,
+          2146,
+          2179,
+          2197,
+          2250,
+          2160,
+          2250,
+          2208,
+          2111,
+          2184,
+          2116,
+          2098,
+          2130,
+          2133,
+          2129,
+          2128,
+          2170,
+          2142,
+          2155,
+          2198,
+          2182
+        ],
+        "steadyRps": 2138,
+        "firstSecondShare": 0.674,
+        "warmSeconds": 1,
+        "warmSecondsPerRun": [
+          4,
+          1,
+          1
+        ],
+        "failRate": 0
+      },
+      "startupMs": 239
     },
     {
       "name": "artemis",
@@ -267,127 +463,127 @@
       "language": "Rust",
       "http": "axum",
       "url": "https://github.com/artemis-graphql/graphql",
-      "notes": "Unreleased; pinned to a git commit. Runtime resolver API. Parse and validation cache on (Artemis default). Maintained by the authors of this benchmark.",
-      "version": "5c1ae40",
+      "notes": "Unreleased; pinned to a git commit. Runtime resolver API. Maintained by the authors of this benchmark.",
+      "version": "bd12b5d",
       "status": "ok",
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 513924,
-          "rps": 34260.51,
+          "requests": 725121,
+          "rps": 48306.97,
           "failRate": 0,
           "latency": {
-            "avg": 1.41,
-            "p50": 1.17,
-            "p90": 2.73,
-            "p95": 3.49,
-            "p99": 5.61,
-            "max": 20.32
+            "avg": 0.99,
+            "p50": 0.74,
+            "p90": 2.04,
+            "p95": 2.71,
+            "p99": 4.76,
+            "max": 20.65
           },
-          "memoryMb": 6
+          "memoryMb": 7
         },
         "single-object": {
           "status": "ok",
-          "requests": 503483,
-          "rps": 33562.29,
+          "requests": 669794,
+          "rps": 44650.87,
           "failRate": 0,
           "latency": {
-            "avg": 1.43,
-            "p50": 1.17,
-            "p90": 2.82,
-            "p95": 3.65,
-            "p99": 5.79,
-            "max": 15.42
+            "avg": 1.08,
+            "p50": 0.86,
+            "p90": 2.1,
+            "p95": 2.78,
+            "p99": 4.86,
+            "max": 14.84
           },
-          "memoryMb": 5
+          "memoryMb": 6
         },
         "list-100": {
           "status": "ok",
-          "requests": 234078,
-          "rps": 15602.01,
+          "requests": 219965,
+          "rps": 14661.62,
           "failRate": 0,
           "latency": {
-            "avg": 3.1,
-            "p50": 2.85,
-            "p90": 4.8,
+            "avg": 3.33,
+            "p50": 3.14,
+            "p90": 5.01,
             "p95": 5.95,
-            "p99": 9.88,
-            "max": 29.15
+            "p99": 9.98,
+            "max": 22.73
           },
-          "memoryMb": 6
+          "memoryMb": 7
         },
         "list-1000": {
           "status": "ok",
-          "requests": 42528,
-          "rps": 2832.02,
+          "requests": 32079,
+          "rps": 2135.33,
           "failRate": 0,
           "latency": {
-            "avg": 17.5,
-            "p50": 17.06,
-            "p90": 25.01,
-            "p95": 26.97,
-            "p99": 32.29,
-            "max": 40.91
+            "avg": 23.28,
+            "p50": 22.99,
+            "p90": 33.11,
+            "p95": 34.98,
+            "p99": 39.44,
+            "max": 55.71
           },
-          "memoryMb": 6
+          "memoryMb": 7
         },
         "nested": {
           "status": "ok",
-          "requests": 74578,
-          "rps": 4969.04,
+          "requests": 56596,
+          "rps": 3769.96,
           "failRate": 0,
           "latency": {
-            "avg": 9.96,
-            "p50": 9.78,
-            "p90": 14.25,
-            "p95": 15.47,
-            "p99": 17.46,
-            "max": 23.41
+            "avg": 13.16,
+            "p50": 12.97,
+            "p90": 18.76,
+            "p95": 20.02,
+            "p99": 22.22,
+            "max": 29.73
           },
-          "memoryMb": 6
+          "memoryMb": 7
         },
         "dataloader": {
           "status": "ok",
-          "requests": 120148,
-          "rps": 8006.86,
+          "requests": 117852,
+          "rps": 7853.88,
           "failRate": 0,
           "latency": {
-            "avg": 6.16,
-            "p50": 6.07,
-            "p90": 8.84,
-            "p95": 9.55,
-            "p99": 11.51,
-            "max": 21.7
+            "avg": 6.3,
+            "p50": 6.16,
+            "p90": 9.06,
+            "p95": 9.86,
+            "p99": 11.87,
+            "max": 22.53
           },
-          "memoryMb": 6
+          "memoryMb": 7
         },
         "fragments": {
           "status": "ok",
-          "requests": 213653,
-          "rps": 14240.13,
+          "requests": 210149,
+          "rps": 14006.7,
           "failRate": 0,
           "latency": {
-            "avg": 3.41,
-            "p50": 3.22,
-            "p90": 5.16,
-            "p95": 6.08,
-            "p99": 10.15,
-            "max": 26.35
+            "avg": 3.49,
+            "p50": 3.34,
+            "p90": 5.22,
+            "p95": 5.95,
+            "p99": 10.06,
+            "max": 22.77
           },
           "memoryMb": 6
         },
         "mutation": {
           "status": "ok",
-          "requests": 472582,
-          "rps": 31503.9,
+          "requests": 640336,
+          "rps": 42684.61,
           "failRate": 0,
           "latency": {
-            "avg": 1.53,
-            "p50": 1.23,
-            "p90": 2.89,
-            "p95": 3.78,
-            "p99": 5.9,
-            "max": 17.87
+            "avg": 1.12,
+            "p50": 0.85,
+            "p90": 2.17,
+            "p95": 3.03,
+            "p99": 5.05,
+            "max": 15.15
           },
           "memoryMb": 6
         }
@@ -395,67 +591,67 @@
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 113,
-          "min": 104,
-          "max": 155
+          "median": 89,
+          "min": 85,
+          "max": 92
         },
         "firstQueryMs": {
-          "median": 114,
-          "min": 105,
-          "max": 156
+          "median": 90,
+          "min": 86,
+          "max": 93
         },
         "launchMs": {
-          "median": 111,
-          "min": 103,
-          "max": 154
+          "median": 88,
+          "min": 84,
+          "max": 91
         },
         "idleMemoryMb": 3
       },
       "warm": {
         "runs": 3,
         "curve": [
-          15164,
-          15349,
-          15215,
-          15675,
-          15583,
-          15660,
-          15770,
-          15961,
-          15960,
-          15978,
-          15836,
-          16010,
-          16056,
-          16093,
-          16126,
-          16228,
-          16033,
-          16043,
-          16453,
-          16334,
-          16443,
-          16387,
-          16495,
-          16572,
-          16489,
-          16629,
-          16393,
-          16493,
-          16565,
-          16320
+          14496,
+          14705,
+          14850,
+          14661,
+          14792,
+          14861,
+          14626,
+          14667,
+          14997,
+          14810,
+          14864,
+          15022,
+          14701,
+          15283,
+          14821,
+          15426,
+          15336,
+          15385,
+          15035,
+          15159,
+          15260,
+          15054,
+          15000,
+          15199,
+          15431,
+          15086,
+          15243,
+          15479,
+          15392,
+          15477
         ],
-        "steadyRps": 16491,
-        "firstSecondShare": 0.92,
+        "steadyRps": 15252,
+        "firstSecondShare": 0.95,
         "warmSeconds": 0,
         "warmSecondsPerRun": [
           0,
           0,
-          4
+          0
         ],
         "failRate": 0
       },
-      "startupMs": 409
+      "startupMs": 87
     },
     {
       "name": "async-graphql",
@@ -469,180 +665,180 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 476978,
-          "rps": 31787.59,
+          "requests": 663954,
+          "rps": 44261.83,
           "failRate": 0,
           "latency": {
-            "avg": 1.51,
-            "p50": 1.22,
-            "p90": 2.87,
-            "p95": 3.77,
-            "p99": 5.89,
-            "max": 16.69
+            "avg": 1.09,
+            "p50": 0.83,
+            "p90": 2.18,
+            "p95": 2.93,
+            "p99": 5.02,
+            "max": 22.56
           },
-          "memoryMb": 12
+          "memoryMb": 17
         },
         "single-object": {
           "status": "ok",
-          "requests": 360434,
-          "rps": 24025.79,
+          "requests": 490989,
+          "rps": 32729.43,
           "failRate": 0,
           "latency": {
-            "avg": 2,
-            "p50": 1.71,
-            "p90": 3.54,
-            "p95": 4.62,
-            "p99": 6.99,
-            "max": 27.63
+            "avg": 1.46,
+            "p50": 1.21,
+            "p90": 2.56,
+            "p95": 3.75,
+            "p99": 6.44,
+            "max": 20.54
           },
-          "memoryMb": 12
+          "memoryMb": 17
         },
         "list-100": {
           "status": "ok",
-          "requests": 69004,
-          "rps": 4597.18,
+          "requests": 68048,
+          "rps": 4534.11,
           "failRate": 0,
           "latency": {
-            "avg": 10.8,
-            "p50": 10.57,
-            "p90": 15.66,
-            "p95": 17.24,
-            "p99": 19.43,
-            "max": 26.95
+            "avg": 10.97,
+            "p50": 10.25,
+            "p90": 17.56,
+            "p95": 19.92,
+            "p99": 24.11,
+            "max": 35.15
           },
-          "memoryMb": 12
+          "memoryMb": 18
         },
         "list-1000": {
           "status": "ok",
-          "requests": 7730,
-          "rps": 511.95,
+          "requests": 5756,
+          "rps": 380.67,
           "failRate": 0,
           "latency": {
-            "avg": 97.17,
-            "p50": 95.07,
-            "p90": 143.78,
-            "p95": 153.38,
-            "p99": 165.54,
-            "max": 192.08
+            "avg": 130.68,
+            "p50": 130.13,
+            "p90": 195.55,
+            "p95": 211.14,
+            "p99": 231.3,
+            "max": 261.84
           },
-          "memoryMb": 12
+          "memoryMb": 17
         },
         "nested": {
           "status": "ok",
-          "requests": 32499,
-          "rps": 2163.06,
+          "requests": 30723,
+          "rps": 2044.8,
           "failRate": 0,
           "latency": {
-            "avg": 23,
-            "p50": 22.86,
-            "p90": 32.73,
-            "p95": 35.37,
-            "p99": 39.67,
-            "max": 49.43
+            "avg": 24.35,
+            "p50": 24.34,
+            "p90": 34.71,
+            "p95": 37.01,
+            "p99": 40.11,
+            "max": 48.45
           },
-          "memoryMb": 12
+          "memoryMb": 16
         },
         "dataloader": {
           "status": "ok",
-          "requests": 49626,
-          "rps": 3305.38,
+          "requests": 41793,
+          "rps": 2783.3,
           "failRate": 0,
           "latency": {
-            "avg": 15.04,
-            "p50": 15.45,
-            "p90": 21.29,
-            "p95": 22.66,
-            "p99": 25.05,
-            "max": 29.71
+            "avg": 17.88,
+            "p50": 18.4,
+            "p90": 25.54,
+            "p95": 27.18,
+            "p99": 30.02,
+            "max": 35.03
           },
-          "memoryMb": 19
+          "memoryMb": 20
         },
         "fragments": {
           "status": "ok",
-          "requests": 93999,
-          "rps": 6263.83,
+          "requests": 92698,
+          "rps": 6177.3,
           "failRate": 0,
           "latency": {
-            "avg": 7.91,
-            "p50": 7.89,
-            "p90": 10.51,
-            "p95": 11.29,
-            "p99": 12.8,
-            "max": 20.75
+            "avg": 8.04,
+            "p50": 7.95,
+            "p90": 10.85,
+            "p95": 11.68,
+            "p99": 13.27,
+            "max": 21.38
           },
-          "memoryMb": 17
+          "memoryMb": 20
         },
         "mutation": {
           "status": "ok",
-          "requests": 319269,
-          "rps": 21280.68,
+          "requests": 388062,
+          "rps": 25867.75,
           "failRate": 0,
           "latency": {
-            "avg": 2.28,
-            "p50": 2.12,
-            "p90": 3.45,
-            "p95": 4.1,
-            "p99": 6.13,
-            "max": 22.76
+            "avg": 1.88,
+            "p50": 1.78,
+            "p90": 2.78,
+            "p95": 3.36,
+            "p99": 5.44,
+            "max": 14.37
           },
-          "memoryMb": 17
+          "memoryMb": 20
         }
       },
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 130,
-          "min": 105,
-          "max": 271
+          "median": 87,
+          "min": 85,
+          "max": 97
         },
         "firstQueryMs": {
-          "median": 131,
-          "min": 106,
-          "max": 272
+          "median": 88,
+          "min": 86,
+          "max": 98
         },
         "launchMs": {
-          "median": 128,
-          "min": 104,
-          "max": 270
+          "median": 86,
+          "min": 84,
+          "max": 96
         },
         "idleMemoryMb": 1
       },
       "warm": {
         "runs": 3,
         "curve": [
-          6693,
-          6606,
-          6848,
-          6769,
-          6794,
-          6578,
-          6722,
-          6640,
-          6796,
-          6588,
-          6629,
-          6735,
-          6614,
-          6687,
-          6679,
-          6744,
-          6843,
-          6887,
-          6790,
-          6562,
-          6589,
-          6554,
-          6580,
-          6519,
-          6666,
-          6795,
-          6494,
-          6697,
-          6637,
-          6799
+          6206,
+          5900,
+          6112,
+          6021,
+          6304,
+          6288,
+          6210,
+          6304,
+          6376,
+          6183,
+          6142,
+          6291,
+          6329,
+          6186,
+          6457,
+          6251,
+          6362,
+          6396,
+          6234,
+          6361,
+          6423,
+          6338,
+          6307,
+          6341,
+          6142,
+          6367,
+          6290,
+          6374,
+          6326,
+          6487
         ],
-        "steadyRps": 6613,
-        "firstSecondShare": 1.012,
+        "steadyRps": 6340,
+        "firstSecondShare": 0.979,
         "warmSeconds": 0,
         "warmSecondsPerRun": [
           0,
@@ -651,7 +847,7 @@
         ],
         "failRate": 0
       },
-      "startupMs": 100
+      "startupMs": 87
     },
     {
       "name": "gqlgen",
@@ -665,121 +861,121 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 404272,
-          "rps": 26950.31,
+          "requests": 562587,
+          "rps": 37499.07,
           "failRate": 0,
           "latency": {
-            "avg": 1.79,
-            "p50": 1.39,
-            "p90": 3.68,
-            "p95": 4.58,
-            "p99": 6.73,
-            "max": 18.8
+            "avg": 1.28,
+            "p50": 0.87,
+            "p90": 2.89,
+            "p95": 3.93,
+            "p99": 6.41,
+            "max": 28.13
           },
-          "memoryMb": 27
+          "memoryMb": 47
         },
         "single-object": {
           "status": "ok",
-          "requests": 338095,
-          "rps": 22537.1,
+          "requests": 468850,
+          "rps": 31255.03,
           "failRate": 0,
           "latency": {
-            "avg": 2.14,
-            "p50": 1.71,
-            "p90": 4.41,
-            "p95": 5.46,
-            "p99": 7.82,
-            "max": 22.02
+            "avg": 1.55,
+            "p50": 1.09,
+            "p90": 3.35,
+            "p95": 4.58,
+            "p99": 7.38,
+            "max": 22.01
           },
-          "memoryMb": 27
+          "memoryMb": 48
         },
         "list-100": {
           "status": "ok",
-          "requests": 33853,
-          "rps": 2253.44,
+          "requests": 37676,
+          "rps": 2508.88,
           "failRate": 0,
           "latency": {
-            "avg": 22.08,
-            "p50": 20.09,
-            "p90": 40.28,
-            "p95": 48.16,
-            "p99": 67.28,
-            "max": 158.12
+            "avg": 19.83,
+            "p50": 18.54,
+            "p90": 35.87,
+            "p95": 42.27,
+            "p99": 58.04,
+            "max": 108.8
           },
-          "memoryMb": 33
+          "memoryMb": 55
         },
         "list-1000": {
           "status": "ok",
-          "requests": 3685,
-          "rps": 243.04,
+          "requests": 3746,
+          "rps": 247.26,
           "failRate": 0,
           "latency": {
-            "avg": 204.52,
-            "p50": 151.17,
-            "p90": 411.77,
-            "p95": 534.15,
-            "p99": 859.34,
-            "max": 1513.32
+            "avg": 201.2,
+            "p50": 154.81,
+            "p90": 410.77,
+            "p95": 520.13,
+            "p99": 767.97,
+            "max": 1436.55
           },
-          "memoryMb": 109
+          "memoryMb": 83
         },
         "nested": {
           "status": "ok",
-          "requests": 8561,
-          "rps": 568.1,
+          "requests": 8806,
+          "rps": 584.75,
           "failRate": 0,
           "latency": {
-            "avg": 87.7,
-            "p50": 83.32,
-            "p90": 134.15,
-            "p95": 152.44,
-            "p99": 193,
-            "max": 341.26
+            "avg": 85.22,
+            "p50": 80.38,
+            "p90": 132.12,
+            "p95": 151.97,
+            "p99": 193.13,
+            "max": 298.22
           },
-          "memoryMb": 63
+          "memoryMb": 67
         },
         "dataloader": {
           "status": "ok",
-          "requests": 21257,
-          "rps": 1414.54,
+          "requests": 24481,
+          "rps": 1629.2,
           "failRate": 0,
           "latency": {
-            "avg": 35.22,
-            "p50": 29.4,
-            "p90": 69.01,
-            "p95": 83.01,
-            "p99": 118.8,
-            "max": 230.46
+            "avg": 30.57,
+            "p50": 25.07,
+            "p90": 60.92,
+            "p95": 74.58,
+            "p99": 103.63,
+            "max": 220.84
           },
-          "memoryMb": 50
+          "memoryMb": 44
         },
         "fragments": {
           "status": "ok",
-          "requests": 47198,
-          "rps": 3143.73,
+          "requests": 53127,
+          "rps": 3538.56,
           "failRate": 0,
           "latency": {
-            "avg": 15.81,
-            "p50": 15.55,
-            "p90": 26.8,
-            "p95": 30.02,
-            "p99": 40.88,
-            "max": 77.87
+            "avg": 14.05,
+            "p50": 13.03,
+            "p90": 24.87,
+            "p95": 28.16,
+            "p99": 42.12,
+            "max": 77.49
           },
-          "memoryMb": 50
+          "memoryMb": 52
         },
         "mutation": {
           "status": "ok",
-          "requests": 274459,
-          "rps": 18294.97,
+          "requests": 311280,
+          "rps": 20748.04,
           "failRate": 0,
           "latency": {
-            "avg": 2.66,
-            "p50": 2.23,
-            "p90": 4.44,
-            "p95": 5.69,
-            "p99": 8.52,
-            "max": 21.92
+            "avg": 2.36,
+            "p50": 1.89,
+            "p90": 4.02,
+            "p95": 5.43,
+            "p99": 8.11,
+            "max": 17.93
           },
           "memoryMb": 47
         }
@@ -787,58 +983,58 @@
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 123,
-          "min": 110,
-          "max": 523
+          "median": 92,
+          "min": 89,
+          "max": 141
         },
         "firstQueryMs": {
-          "median": 125,
-          "min": 111,
-          "max": 525
+          "median": 94,
+          "min": 90,
+          "max": 142
         },
         "launchMs": {
-          "median": 121,
-          "min": 108,
-          "max": 522
+          "median": 90,
+          "min": 87,
+          "max": 139
         },
         "idleMemoryMb": 4
       },
       "warm": {
         "runs": 3,
         "curve": [
-          2010,
-          2104,
-          2063,
-          2037,
-          2069,
-          2145,
-          2102,
-          2024,
-          2161,
-          2163,
-          2158,
-          2123,
-          2118,
-          2155,
-          2114,
-          2095,
-          2185,
-          2194,
-          2142,
-          2153,
-          2199,
-          2134,
-          2124,
-          2116,
-          2119,
-          2183,
-          2187,
-          2190,
-          2091,
-          2142
+          2197,
+          2278,
+          2244,
+          2237,
+          2263,
+          2262,
+          2255,
+          2262,
+          2262,
+          2288,
+          2293,
+          2244,
+          2281,
+          2285,
+          2245,
+          2223,
+          2260,
+          2224,
+          2251,
+          2260,
+          2237,
+          2232,
+          2232,
+          2221,
+          2233,
+          2232,
+          2262,
+          2246,
+          2232,
+          2197
         ],
-        "steadyRps": 2138,
-        "firstSecondShare": 0.94,
+        "steadyRps": 2232,
+        "firstSecondShare": 0.984,
         "warmSeconds": 0,
         "warmSecondsPerRun": [
           0,
@@ -847,7 +1043,7 @@
         ],
         "failRate": 0
       },
-      "startupMs": 116
+      "startupMs": 89
     },
     {
       "name": "graphql-java",
@@ -861,189 +1057,385 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 312375,
-          "rps": 20823.28,
+          "requests": 450173,
+          "rps": 30007.33,
           "failRate": 0,
           "latency": {
-            "avg": 2.31,
-            "p50": 2.01,
-            "p90": 4.18,
-            "p95": 5.32,
-            "p99": 8.32,
-            "max": 23.93
+            "avg": 1.61,
+            "p50": 1.36,
+            "p90": 2.95,
+            "p95": 3.83,
+            "p99": 6.17,
+            "max": 19.37
           },
-          "memoryMb": 324
+          "memoryMb": 331
         },
         "single-object": {
           "status": "ok",
-          "requests": 232667,
-          "rps": 15506.79,
+          "requests": 334030,
+          "rps": 22265.64,
           "failRate": 0,
           "latency": {
-            "avg": 3.12,
-            "p50": 2.99,
-            "p90": 5.23,
-            "p95": 6.13,
-            "p99": 9.14,
-            "max": 26.49
+            "avg": 2.18,
+            "p50": 2.03,
+            "p90": 3.69,
+            "p95": 4.46,
+            "p99": 6.93,
+            "max": 22.39
           },
-          "memoryMb": 324
+          "memoryMb": 332
         },
         "list-100": {
           "status": "ok",
-          "requests": 83218,
-          "rps": 5544.93,
+          "requests": 103371,
+          "rps": 6887.49,
           "failRate": 0,
           "latency": {
-            "avg": 8.92,
-            "p50": 9.34,
-            "p90": 14.41,
-            "p95": 15.68,
-            "p99": 19.11,
-            "max": 34.35
+            "avg": 7.18,
+            "p50": 7.56,
+            "p90": 11.55,
+            "p95": 12.65,
+            "p99": 15.1,
+            "max": 26.81
           },
-          "memoryMb": 325
+          "memoryMb": 332
         },
         "list-1000": {
           "status": "ok",
-          "requests": 14769,
-          "rps": 980.49,
+          "requests": 15216,
+          "rps": 1010.91,
           "failRate": 0,
           "latency": {
-            "avg": 50.7,
-            "p50": 53.78,
-            "p90": 82.18,
-            "p95": 88.62,
-            "p99": 107.22,
-            "max": 142.67
+            "avg": 49.22,
+            "p50": 52.24,
+            "p90": 79.21,
+            "p95": 86.59,
+            "p99": 98.88,
+            "max": 134.34
           },
-          "memoryMb": 337
+          "memoryMb": 365
         },
         "nested": {
           "status": "ok",
-          "requests": 31477,
-          "rps": 2094.41,
+          "requests": 37140,
+          "rps": 2472.82,
           "failRate": 0,
           "latency": {
-            "avg": 23.73,
-            "p50": 25.29,
-            "p90": 38.92,
-            "p95": 43.04,
-            "p99": 50.95,
-            "max": 77.02
+            "avg": 20.11,
+            "p50": 21.49,
+            "p90": 32.14,
+            "p95": 34.76,
+            "p99": 40.79,
+            "max": 57.68
           },
-          "memoryMb": 310
+          "memoryMb": 365
         },
         "dataloader": {
           "status": "ok",
-          "requests": 66458,
-          "rps": 4427.86,
+          "requests": 80031,
+          "rps": 5331.9,
           "failRate": 0,
           "latency": {
-            "avg": 11.2,
-            "p50": 11.91,
-            "p90": 18.45,
-            "p95": 20.08,
-            "p99": 23.57,
-            "max": 37.52
+            "avg": 9.3,
+            "p50": 9.93,
+            "p90": 15.19,
+            "p95": 16.43,
+            "p99": 19.28,
+            "max": 32.52
           },
-          "memoryMb": 310
+          "memoryMb": 326
         },
         "fragments": {
           "status": "ok",
-          "requests": 79601,
-          "rps": 5303.77,
+          "requests": 91134,
+          "rps": 6072.72,
           "failRate": 0,
           "latency": {
-            "avg": 9.34,
-            "p50": 10.1,
-            "p90": 15.2,
-            "p95": 16.46,
-            "p99": 19.07,
-            "max": 26.02
+            "avg": 8.15,
+            "p50": 8.66,
+            "p90": 13.36,
+            "p95": 14.49,
+            "p99": 16.83,
+            "max": 24.52
           },
-          "memoryMb": 310
+          "memoryMb": 326
         },
         "mutation": {
           "status": "ok",
-          "requests": 197209,
-          "rps": 13139.81,
+          "requests": 281758,
+          "rps": 18780.33,
           "failRate": 0,
           "latency": {
-            "avg": 3.7,
-            "p50": 3.61,
-            "p90": 6.21,
-            "p95": 7.15,
-            "p99": 10.56,
-            "max": 31.6
+            "avg": 2.59,
+            "p50": 2.46,
+            "p90": 4.39,
+            "p95": 5.16,
+            "p99": 7.73,
+            "max": 23.91
           },
-          "memoryMb": 310
+          "memoryMb": 326
         }
       },
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 933,
-          "min": 882,
-          "max": 1011
+          "median": 839,
+          "min": 810,
+          "max": 883
         },
         "firstQueryMs": {
-          "median": 991,
-          "min": 923,
-          "max": 1046
+          "median": 884,
+          "min": 855,
+          "max": 919
         },
         "launchMs": {
-          "median": 116,
-          "min": 105,
-          "max": 191
+          "median": 87,
+          "min": 83,
+          "max": 94
         },
-        "idleMemoryMb": 87
+        "idleMemoryMb": 89
       },
       "warm": {
         "runs": 3,
         "curve": [
-          421,
-          828,
-          1321,
-          1793,
-          2079,
-          2208,
-          2506,
-          2566,
-          2906,
-          3107,
-          3199,
-          3364,
-          3920,
-          5623,
-          6084,
-          6020,
-          6382,
-          6339,
-          6278,
-          6308,
-          6463,
-          6398,
-          6404,
-          6416,
-          6239,
-          6319,
-          6307,
-          6322,
-          6197,
-          6546
+          385,
+          741,
+          1243,
+          1521,
+          1855,
+          2096,
+          2407,
+          2672,
+          3129,
+          3311,
+          4284,
+          6619,
+          7529,
+          7480,
+          7622,
+          7623,
+          7656,
+          7653,
+          7746,
+          7872,
+          7792,
+          7727,
+          7771,
+          7853,
+          7850,
+          7796,
+          7770,
+          7803,
+          7815,
+          7804
         ],
-        "steadyRps": 6360,
-        "firstSecondShare": 0.066,
-        "warmSeconds": 14,
+        "steadyRps": 7800,
+        "firstSecondShare": 0.049,
+        "warmSeconds": 12,
         "warmSecondsPerRun": [
-          14,
-          14,
-          13
+          11,
+          12,
+          12
         ],
         "failRate": 0
       },
-      "startupMs": 958
+      "startupMs": 864
+    },
+    {
+      "name": "graphql-java-native",
+      "displayName": "GraphQL Java (GraalVM native image)",
+      "language": "Java",
+      "http": "Javalin (Jetty, virtual threads)",
+      "url": "https://github.com/graphql-java/graphql-java",
+      "notes": "The GraphQL Java server compiled ahead of time with Oracle GraalVM native-image: no JIT, G1 GC, no profile-guided optimization. No parsed-document cache (graphql-java default).",
+      "version": "26.2",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 293782,
+          "rps": 19582.46,
+          "failRate": 0,
+          "latency": {
+            "avg": 2.48,
+            "p50": 2.35,
+            "p90": 4.2,
+            "p95": 4.96,
+            "p99": 7.36,
+            "max": 24.22
+          },
+          "memoryMb": 184
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 205336,
+          "rps": 13686.2,
+          "failRate": 0,
+          "latency": {
+            "avg": 3.58,
+            "p50": 3.52,
+            "p90": 6.07,
+            "p95": 6.91,
+            "p99": 9.7,
+            "max": 21.95
+          },
+          "memoryMb": 151
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 60556,
+          "rps": 4034.07,
+          "failRate": 0,
+          "latency": {
+            "avg": 12.3,
+            "p50": 13.22,
+            "p90": 19.64,
+            "p95": 21.19,
+            "p99": 24.62,
+            "max": 33.17
+          },
+          "memoryMb": 151
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 10264,
+          "rps": 681.07,
+          "failRate": 0,
+          "latency": {
+            "avg": 73.09,
+            "p50": 78.1,
+            "p90": 117.99,
+            "p95": 127.44,
+            "p99": 146.36,
+            "max": 191.65
+          },
+          "memoryMb": 181
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 22538,
+          "rps": 1499.52,
+          "failRate": 0,
+          "latency": {
+            "avg": 33.19,
+            "p50": 35.82,
+            "p90": 53.35,
+            "p95": 57.56,
+            "p99": 67.42,
+            "max": 97.88
+          },
+          "memoryMb": 182
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 47221,
+          "rps": 3145.03,
+          "failRate": 0,
+          "latency": {
+            "avg": 15.8,
+            "p50": 16.91,
+            "p90": 25.79,
+            "p95": 27.85,
+            "p99": 32.26,
+            "max": 45.83
+          },
+          "memoryMb": 182
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 56253,
+          "rps": 3747.12,
+          "failRate": 0,
+          "latency": {
+            "avg": 13.25,
+            "p50": 14.28,
+            "p90": 21.51,
+            "p95": 23.09,
+            "p99": 26.81,
+            "max": 36.39
+          },
+          "memoryMb": 131
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 166044,
+          "rps": 11066.16,
+          "failRate": 0,
+          "latency": {
+            "avg": 4.45,
+            "p50": 4.4,
+            "p90": 7.62,
+            "p95": 8.59,
+            "p99": 11.59,
+            "max": 28.68
+          },
+          "memoryMb": 132
+        }
+      },
+      "startup": {
+        "runs": 10,
+        "readyMs": {
+          "median": 103,
+          "min": 96,
+          "max": 126
+        },
+        "firstQueryMs": {
+          "median": 105,
+          "min": 98,
+          "max": 128
+        },
+        "launchMs": {
+          "median": 90,
+          "min": 84,
+          "max": 113
+        },
+        "idleMemoryMb": 10
+      },
+      "warm": {
+        "runs": 3,
+        "curve": [
+          3696,
+          3952,
+          3948,
+          3925,
+          3921,
+          3937,
+          3995,
+          3971,
+          3927,
+          3900,
+          3861,
+          3945,
+          3988,
+          3958,
+          3909,
+          3989,
+          3975,
+          3983,
+          3945,
+          3967,
+          4011,
+          3959,
+          3938,
+          3925,
+          3932,
+          3841,
+          3929,
+          3856,
+          3871,
+          3965
+        ],
+        "steadyRps": 3931,
+        "firstSecondShare": 0.94,
+        "warmSeconds": 0,
+        "warmSecondsPerRun": [
+          0,
+          0,
+          0
+        ],
+        "failRate": 0
+      },
+      "startupMs": 100
     },
     {
       "name": "graphql-yoga",
@@ -1057,180 +1449,180 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 94916,
-          "rps": 6324.7,
+          "requests": 149342,
+          "rps": 9953.26,
           "failRate": 0,
           "latency": {
-            "avg": 7.85,
-            "p50": 7.28,
-            "p90": 9.57,
-            "p95": 11.29,
-            "p99": 14.83,
-            "max": 63.61
+            "avg": 4.97,
+            "p50": 4.4,
+            "p90": 7.04,
+            "p95": 8.47,
+            "p99": 12.24,
+            "max": 94.37
           },
-          "memoryMb": 173
+          "memoryMb": 170
         },
         "single-object": {
           "status": "ok",
-          "requests": 88344,
-          "rps": 5886.64,
+          "requests": 133586,
+          "rps": 8903.21,
           "failRate": 0,
           "latency": {
-            "avg": 8.44,
-            "p50": 7.83,
-            "p90": 10.22,
-            "p95": 11.75,
-            "p99": 15.83,
-            "max": 198.6
+            "avg": 5.56,
+            "p50": 4.98,
+            "p90": 7.7,
+            "p95": 9.43,
+            "p99": 13.44,
+            "max": 31.44
           },
-          "memoryMb": 173
+          "memoryMb": 170
         },
         "list-100": {
           "status": "ok",
-          "requests": 49404,
-          "rps": 3290.38,
+          "requests": 60514,
+          "rps": 4031.27,
           "failRate": 0,
           "latency": {
-            "avg": 15.12,
-            "p50": 14.35,
-            "p90": 15.9,
-            "p95": 20.07,
-            "p99": 29.25,
-            "max": 355.01
+            "avg": 12.35,
+            "p50": 11.68,
+            "p90": 13.34,
+            "p95": 18.32,
+            "p99": 23.83,
+            "max": 214.79
           },
-          "memoryMb": 173
+          "memoryMb": 170
         },
         "list-1000": {
           "status": "ok",
-          "requests": 11043,
-          "rps": 732.9,
+          "requests": 11867,
+          "rps": 787.79,
           "failRate": 0,
           "latency": {
-            "avg": 67.93,
-            "p50": 66.37,
-            "p90": 68.92,
-            "p95": 72.85,
-            "p99": 133.23,
-            "max": 1673.85
+            "avg": 63.23,
+            "p50": 61.81,
+            "p90": 63.96,
+            "p95": 69.53,
+            "p99": 123.98,
+            "max": 1433.46
           },
-          "memoryMb": 173
+          "memoryMb": 170
         },
         "nested": {
           "status": "ok",
-          "requests": 23111,
-          "rps": 1537.58,
+          "requests": 25505,
+          "rps": 1697.21,
           "failRate": 0,
           "latency": {
-            "avg": 32.39,
-            "p50": 30.8,
-            "p90": 34.16,
-            "p95": 41.79,
-            "p99": 61.97,
-            "max": 771.56
+            "avg": 29.36,
+            "p50": 28.04,
+            "p90": 30.39,
+            "p95": 38.83,
+            "p99": 56.34,
+            "max": 718.67
           },
           "memoryMb": 175
         },
         "dataloader": {
           "status": "ok",
-          "requests": 38937,
-          "rps": 2592.71,
+          "requests": 46285,
+          "rps": 3082.44,
           "failRate": 0,
           "latency": {
-            "avg": 19.2,
-            "p50": 18.49,
-            "p90": 19.73,
-            "p95": 22.25,
-            "p99": 37.15,
-            "max": 481.36
+            "avg": 16.16,
+            "p50": 15.52,
+            "p90": 17.01,
+            "p95": 18.43,
+            "p99": 31.78,
+            "max": 360.35
           },
-          "memoryMb": 178
+          "memoryMb": 175
         },
         "fragments": {
           "status": "ok",
-          "requests": 47214,
-          "rps": 3144.43,
+          "requests": 56951,
+          "rps": 3793.98,
           "failRate": 0,
           "latency": {
-            "avg": 15.83,
-            "p50": 14.61,
-            "p90": 17.24,
-            "p95": 25.58,
-            "p99": 30.82,
-            "max": 364.36
+            "avg": 13.12,
+            "p50": 11.94,
+            "p90": 15.5,
+            "p95": 23.37,
+            "p99": 27.91,
+            "max": 222.52
           },
-          "memoryMb": 177
+          "memoryMb": 175
         },
         "mutation": {
           "status": "ok",
-          "requests": 79464,
-          "rps": 5292.7,
+          "requests": 110567,
+          "rps": 7368.42,
           "failRate": 0,
           "latency": {
-            "avg": 9.39,
-            "p50": 8.68,
-            "p90": 11.12,
-            "p95": 13.36,
-            "p99": 17.6,
-            "max": 197.37
+            "avg": 6.74,
+            "p50": 6.04,
+            "p90": 8.84,
+            "p95": 11.38,
+            "p99": 15.14,
+            "max": 147.26
           },
-          "memoryMb": 177
+          "memoryMb": 174
         }
       },
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 327,
-          "min": 322,
-          "max": 460
+          "median": 270,
+          "min": 263,
+          "max": 305
         },
         "firstQueryMs": {
-          "median": 335,
-          "min": 327,
-          "max": 468
+          "median": 277,
+          "min": 270,
+          "max": 310
         },
         "launchMs": {
-          "median": 110,
-          "min": 105,
-          "max": 242
+          "median": 88,
+          "min": 83,
+          "max": 122
         },
         "idleMemoryMb": 40
       },
       "warm": {
         "runs": 3,
         "curve": [
-          2427,
-          2917,
-          3060,
-          2815,
-          3280,
-          3241,
-          3266,
-          3263,
-          3269,
-          3302,
-          3238,
-          3294,
-          3322,
-          3317,
-          3298,
-          3262,
-          3332,
-          3293,
-          3308,
-          3313,
-          3225,
-          3317,
-          3308,
-          3316,
-          3281,
-          3314,
-          3285,
-          3275,
-          3316,
-          3277
+          2669,
+          3404,
+          3483,
+          3468,
+          4078,
+          4049,
+          4103,
+          4103,
+          4122,
+          4037,
+          4174,
+          4190,
+          4173,
+          4195,
+          4159,
+          4159,
+          4160,
+          4115,
+          4193,
+          4193,
+          4166,
+          4177,
+          4165,
+          4173,
+          4192,
+          4163,
+          4114,
+          4167,
+          4137,
+          4145
         ],
-        "steadyRps": 3297,
-        "firstSecondShare": 0.736,
+        "steadyRps": 4166,
+        "firstSecondShare": 0.641,
         "warmSeconds": 4,
         "warmSecondsPerRun": [
           4,
@@ -1239,7 +1631,203 @@
         ],
         "failRate": 0
       },
-      "startupMs": 338
+      "startupMs": 267
+    },
+    {
+      "name": "graphql-yoga-bun",
+      "displayName": "GraphQL Yoga (Bun)",
+      "language": "JavaScript",
+      "http": "Bun.serve",
+      "url": "https://github.com/graphql-hive/graphql-yoga",
+      "notes": "The GraphQL Yoga server on Bun instead of Node.js, served by Bun.serve as Yoga's Bun integration documents. Single process. Parse and validation caches on (Yoga default).",
+      "version": "6.1.1",
+      "status": "ok",
+      "scenarios": {
+        "hello": {
+          "status": "ok",
+          "requests": 170502,
+          "rps": 11363.24,
+          "failRate": 0,
+          "latency": {
+            "avg": 4.35,
+            "p50": 4.16,
+            "p90": 4.99,
+            "p95": 7.01,
+            "p99": 8.71,
+            "max": 15.95
+          },
+          "memoryMb": 31
+        },
+        "single-object": {
+          "status": "ok",
+          "requests": 153708,
+          "rps": 10244.01,
+          "failRate": 0,
+          "latency": {
+            "avg": 4.83,
+            "p50": 4.65,
+            "p90": 5.35,
+            "p95": 7.36,
+            "p99": 9.53,
+            "max": 16.38
+          },
+          "memoryMb": 31
+        },
+        "list-100": {
+          "status": "ok",
+          "requests": 71286,
+          "rps": 4749.52,
+          "failRate": 0,
+          "latency": {
+            "avg": 10.47,
+            "p50": 10.13,
+            "p90": 11.29,
+            "p95": 12.85,
+            "p99": 20.39,
+            "max": 25.75
+          },
+          "memoryMb": 30
+        },
+        "list-1000": {
+          "status": "ok",
+          "requests": 14944,
+          "rps": 992.95,
+          "failRate": 0,
+          "latency": {
+            "avg": 50.17,
+            "p50": 49.03,
+            "p90": 51.88,
+            "p95": 52.45,
+            "p99": 98.8,
+            "max": 106.17
+          },
+          "memoryMb": 33
+        },
+        "nested": {
+          "status": "ok",
+          "requests": 31656,
+          "rps": 2107.29,
+          "failRate": 0,
+          "latency": {
+            "avg": 23.64,
+            "p50": 22.89,
+            "p90": 25.37,
+            "p95": 26.29,
+            "p99": 46.17,
+            "max": 53.94
+          },
+          "memoryMb": 30
+        },
+        "dataloader": {
+          "status": "ok",
+          "requests": 49508,
+          "rps": 3297.49,
+          "failRate": 0,
+          "latency": {
+            "avg": 15.1,
+            "p50": 14.62,
+            "p90": 17.05,
+            "p95": 18.01,
+            "p99": 29.6,
+            "max": 35.98
+          },
+          "memoryMb": 32
+        },
+        "fragments": {
+          "status": "ok",
+          "requests": 63270,
+          "rps": 4214.9,
+          "failRate": 0,
+          "latency": {
+            "avg": 11.81,
+            "p50": 11.37,
+            "p90": 13.38,
+            "p95": 14.43,
+            "p99": 22.95,
+            "max": 32.6
+          },
+          "memoryMb": 34
+        },
+        "mutation": {
+          "status": "ok",
+          "requests": 129000,
+          "rps": 8597.23,
+          "failRate": 0,
+          "latency": {
+            "avg": 5.77,
+            "p50": 5.55,
+            "p90": 6.33,
+            "p95": 7.45,
+            "p99": 11.34,
+            "max": 18.12
+          },
+          "memoryMb": 30
+        }
+      },
+      "startup": {
+        "runs": 10,
+        "readyMs": {
+          "median": 173,
+          "min": 160,
+          "max": 200
+        },
+        "firstQueryMs": {
+          "median": 178,
+          "min": 165,
+          "max": 205
+        },
+        "launchMs": {
+          "median": 89,
+          "min": 85,
+          "max": 115
+        },
+        "idleMemoryMb": 18
+      },
+      "warm": {
+        "runs": 3,
+        "curve": [
+          4270,
+          4886,
+          5181,
+          5323,
+          5379,
+          5418,
+          5369,
+          5438,
+          5431,
+          5433,
+          5450,
+          5444,
+          5421,
+          5468,
+          5413,
+          5347,
+          5183,
+          5245,
+          5103,
+          5179,
+          5145,
+          5144,
+          5206,
+          5157,
+          5075,
+          5194,
+          5157,
+          5169,
+          5188,
+          5143
+        ],
+        "steadyRps": 5157,
+        "firstSecondShare": 0.828,
+        "warmSeconds": 1,
+        "warmSecondsPerRun": [
+          1,
+          1,
+          1
+        ],
+        "failRate": 0
+      },
+      "startupMs": 162
     },
     {
       "name": "hot-chocolate",
@@ -1253,189 +1841,189 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 351371,
-          "rps": 23422.05,
+          "requests": 509104,
+          "rps": 33933.13,
           "failRate": 0,
           "latency": {
-            "avg": 2.04,
-            "p50": 1.48,
-            "p90": 4.41,
-            "p95": 5.82,
-            "p99": 9.41,
-            "max": 38.78
+            "avg": 1.41,
+            "p50": 1.05,
+            "p90": 2.97,
+            "p95": 4.07,
+            "p99": 6.63,
+            "max": 31.43
           },
-          "memoryMb": 117
+          "memoryMb": 116
         },
         "single-object": {
           "status": "ok",
-          "requests": 327402,
-          "rps": 21825.27,
+          "requests": 482665,
+          "rps": 32175.47,
           "failRate": 0,
           "latency": {
-            "avg": 2.2,
-            "p50": 1.67,
-            "p90": 4.55,
-            "p95": 6.1,
-            "p99": 9.74,
-            "max": 25.35
+            "avg": 1.49,
+            "p50": 1.14,
+            "p90": 3.04,
+            "p95": 4.09,
+            "p99": 6.76,
+            "max": 22.19
           },
-          "memoryMb": 118
+          "memoryMb": 116
         },
         "list-100": {
           "status": "ok",
-          "requests": 154027,
-          "rps": 10267.22,
+          "requests": 206109,
+          "rps": 13738.64,
           "failRate": 0,
           "latency": {
-            "avg": 4.76,
-            "p50": 4.34,
-            "p90": 7.03,
-            "p95": 9.19,
-            "p99": 15.88,
-            "max": 31.1
+            "avg": 3.57,
+            "p50": 3.2,
+            "p90": 5.33,
+            "p95": 7.02,
+            "p99": 13.49,
+            "max": 24.57
           },
-          "memoryMb": 119
+          "memoryMb": 117
         },
         "list-1000": {
           "status": "ok",
-          "requests": 24032,
-          "rps": 1600.02,
+          "requests": 31878,
+          "rps": 2123.47,
           "failRate": 0,
           "latency": {
-            "avg": 31.04,
-            "p50": 29.09,
-            "p90": 47.47,
-            "p95": 54.4,
-            "p99": 64.46,
-            "max": 87.78
+            "avg": 23.4,
+            "p50": 22.41,
+            "p90": 31.11,
+            "p95": 35.81,
+            "p99": 50.5,
+            "max": 71.14
           },
-          "memoryMb": 124
+          "memoryMb": 126
         },
         "nested": {
           "status": "ok",
-          "requests": 59036,
-          "rps": 3933.71,
+          "requests": 75870,
+          "rps": 5055.96,
           "failRate": 0,
           "latency": {
-            "avg": 12.58,
-            "p50": 11.13,
-            "p90": 16.7,
-            "p95": 21.68,
-            "p99": 36.54,
-            "max": 48.61
+            "avg": 9.8,
+            "p50": 8.54,
+            "p90": 12.4,
+            "p95": 16.47,
+            "p99": 34.02,
+            "max": 53.95
           },
           "memoryMb": 121
         },
         "dataloader": {
           "status": "ok",
-          "requests": 43966,
-          "rps": 2925.97,
+          "requests": 46755,
+          "rps": 3115.36,
           "failRate": 0,
           "latency": {
-            "avg": 16.99,
-            "p50": 15.33,
-            "p90": 24.75,
-            "p95": 32.68,
-            "p99": 45.43,
-            "max": 61.42
+            "avg": 15.97,
+            "p50": 14.8,
+            "p90": 22.52,
+            "p95": 24.77,
+            "p99": 43.8,
+            "max": 59.74
           },
-          "memoryMb": 174
+          "memoryMb": 177
         },
         "fragments": {
           "status": "ok",
-          "requests": 104270,
-          "rps": 6949.8,
+          "requests": 107852,
+          "rps": 7188.11,
           "failRate": 0,
           "latency": {
-            "avg": 7.08,
-            "p50": 6.04,
-            "p90": 10.78,
-            "p95": 15.5,
-            "p99": 28.01,
-            "max": 49.76
+            "avg": 6.88,
+            "p50": 5.7,
+            "p90": 9.64,
+            "p95": 14.02,
+            "p99": 31.53,
+            "max": 42.31
           },
-          "memoryMb": 172
+          "memoryMb": 160
         },
         "mutation": {
           "status": "ok",
-          "requests": 239795,
-          "rps": 15985.43,
+          "requests": 330501,
+          "rps": 22028.74,
           "failRate": 0,
           "latency": {
-            "avg": 3.02,
-            "p50": 2.5,
-            "p90": 5.43,
-            "p95": 7.15,
-            "p99": 11.51,
-            "max": 38.02
+            "avg": 2.2,
+            "p50": 1.84,
+            "p90": 3.66,
+            "p95": 4.88,
+            "p99": 8.68,
+            "max": 32.82
           },
-          "memoryMb": 128
+          "memoryMb": 134
         }
       },
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 1270,
-          "min": 1252,
-          "max": 1383
+          "median": 1053,
+          "min": 1044,
+          "max": 1068
         },
         "firstQueryMs": {
-          "median": 1304,
-          "min": 1286,
-          "max": 1417
+          "median": 1084,
+          "min": 1073,
+          "max": 1098
         },
         "launchMs": {
-          "median": 117,
-          "min": 112,
-          "max": 228
+          "median": 89,
+          "min": 86,
+          "max": 97
         },
         "idleMemoryMb": 43
       },
       "warm": {
         "runs": 3,
         "curve": [
-          1863,
-          1400,
-          1369,
-          3254,
-          4919,
-          5569,
-          9796,
-          9677,
-          9933,
-          9873,
-          9811,
-          9997,
-          9895,
-          10104,
-          10228,
-          10191,
-          10169,
-          10228,
-          10346,
-          10231,
-          10232,
-          10208,
-          10093,
-          10206,
-          10182,
-          10322,
-          10308,
-          10462,
-          10218,
-          10318
+          1642,
+          1660,
+          1594,
+          3694,
+          6767,
+          7561,
+          12893,
+          13111,
+          13394,
+          13382,
+          13615,
+          13326,
+          13341,
+          13583,
+          13708,
+          13794,
+          14038,
+          13785,
+          13825,
+          13913,
+          13899,
+          14294,
+          14119,
+          14120,
+          14019,
+          13989,
+          14058,
+          14079,
+          14164,
+          13945
         ],
-        "steadyRps": 10225,
-        "firstSecondShare": 0.182,
+        "steadyRps": 14069,
+        "firstSecondShare": 0.117,
         "warmSeconds": 6,
         "warmSecondsPerRun": [
           6,
-          7,
+          6,
           6
         ],
         "failRate": 0
       },
-      "startupMs": 1378
+      "startupMs": 1039
     },
     {
       "name": "juniper",
@@ -1449,189 +2037,189 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 500406,
-          "rps": 33357.86,
+          "requests": 684475,
+          "rps": 45629.69,
           "failRate": 0,
           "latency": {
-            "avg": 1.44,
-            "p50": 1.17,
-            "p90": 2.85,
-            "p95": 3.7,
-            "p99": 5.81,
-            "max": 17.27
+            "avg": 1.05,
+            "p50": 0.85,
+            "p90": 2.04,
+            "p95": 2.69,
+            "p99": 4.8,
+            "max": 18.92
           },
-          "memoryMb": 30
+          "memoryMb": 27
         },
         "single-object": {
           "status": "ok",
-          "requests": 404139,
-          "rps": 26940.6,
+          "requests": 577473,
+          "rps": 38486.79,
           "failRate": 0,
           "latency": {
-            "avg": 1.79,
-            "p50": 1.5,
-            "p90": 3.26,
-            "p95": 4.04,
-            "p99": 6.2,
-            "max": 18.85
+            "avg": 1.25,
+            "p50": 1.01,
+            "p90": 2.27,
+            "p95": 3.16,
+            "p99": 5.33,
+            "max": 16.36
           },
-          "memoryMb": 30
+          "memoryMb": 27
         },
         "list-100": {
           "status": "ok",
-          "requests": 71714,
-          "rps": 4777.87,
+          "requests": 68007,
+          "rps": 4530.65,
           "failRate": 0,
           "latency": {
-            "avg": 10.38,
-            "p50": 10.24,
-            "p90": 14.87,
-            "p95": 15.76,
-            "p99": 17.53,
-            "max": 25.17
+            "avg": 10.98,
+            "p50": 10.9,
+            "p90": 15.66,
+            "p95": 16.52,
+            "p99": 18.06,
+            "max": 22.86
           },
-          "memoryMb": 30
+          "memoryMb": 27
         },
         "list-1000": {
           "status": "ok",
-          "requests": 9733,
-          "rps": 645.62,
+          "requests": 8242,
+          "rps": 546.01,
           "failRate": 0,
           "latency": {
-            "avg": 77.09,
-            "p50": 75.33,
-            "p90": 113.46,
-            "p95": 119.48,
-            "p99": 127.03,
-            "max": 147.76
+            "avg": 91.14,
+            "p50": 90.93,
+            "p90": 132.85,
+            "p95": 141.78,
+            "p99": 153.94,
+            "max": 180.33
           },
-          "memoryMb": 30
+          "memoryMb": 27
         },
         "nested": {
           "status": "ok",
-          "requests": 23837,
-          "rps": 1585.82,
+          "requests": 19937,
+          "rps": 1326.03,
           "failRate": 0,
           "latency": {
-            "avg": 31.39,
-            "p50": 30.98,
-            "p90": 44.8,
-            "p95": 47.15,
-            "p99": 51.44,
-            "max": 69.93
+            "avg": 37.57,
+            "p50": 37.95,
+            "p90": 54.16,
+            "p95": 57.37,
+            "p99": 61.69,
+            "max": 75.15
           },
-          "memoryMb": 30
+          "memoryMb": 27
         },
         "dataloader": {
           "status": "ok",
-          "requests": 26880,
-          "rps": 1789.83,
+          "requests": 25567,
+          "rps": 1702.35,
           "failRate": 0,
           "latency": {
-            "avg": 27.82,
-            "p50": 28.31,
-            "p90": 43.77,
-            "p95": 48.04,
-            "p99": 58.27,
-            "max": 70.09
+            "avg": 29.26,
+            "p50": 29.75,
+            "p90": 43.5,
+            "p95": 46.68,
+            "p99": 53.96,
+            "max": 64.71
           },
           "memoryMb": 30
         },
         "fragments": {
           "status": "ok",
-          "requests": 48015,
-          "rps": 3198.39,
+          "requests": 43900,
+          "rps": 2924.72,
           "failRate": 0,
           "latency": {
-            "avg": 15.55,
-            "p50": 16.12,
-            "p90": 23.31,
-            "p95": 24.95,
-            "p99": 28.02,
-            "max": 33.68
+            "avg": 17.01,
+            "p50": 17.37,
+            "p90": 26.3,
+            "p95": 28.17,
+            "p99": 31.2,
+            "max": 36.19
           },
-          "memoryMb": 29
+          "memoryMb": 28
         },
         "mutation": {
           "status": "ok",
-          "requests": 335353,
-          "rps": 22349.48,
+          "requests": 431513,
+          "rps": 28764.84,
           "failRate": 0,
           "latency": {
-            "avg": 2.16,
-            "p50": 1.91,
-            "p90": 3.85,
-            "p95": 4.91,
-            "p99": 7.58,
-            "max": 17.95
+            "avg": 1.68,
+            "p50": 1.5,
+            "p90": 2.69,
+            "p95": 3.5,
+            "p99": 5.79,
+            "max": 18.17
           },
-          "memoryMb": 29
+          "memoryMb": 28
         }
       },
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 109,
-          "min": 107,
-          "max": 232
+          "median": 87,
+          "min": 81,
+          "max": 90
         },
         "firstQueryMs": {
-          "median": 110,
-          "min": 108,
-          "max": 233
+          "median": 88,
+          "min": 82,
+          "max": 91
         },
         "launchMs": {
-          "median": 108,
-          "min": 106,
-          "max": 231
+          "median": 86,
+          "min": 80,
+          "max": 89
         },
         "idleMemoryMb": 1
       },
       "warm": {
         "runs": 3,
         "curve": [
-          4780,
-          4633,
-          4825,
-          4763,
-          4892,
-          4838,
-          4832,
-          4868,
-          4850,
-          4881,
-          4887,
-          4736,
-          4762,
-          4462,
-          4900,
-          4879,
-          4887,
-          4878,
-          4912,
-          4660,
-          4856,
-          4714,
-          4886,
-          4892,
-          4888,
-          4914,
-          4898,
-          4875,
-          4910,
-          4786
+          5164,
+          5481,
+          5317,
+          5436,
+          5429,
+          5377,
+          5459,
+          5444,
+          5443,
+          5395,
+          5388,
+          5503,
+          5462,
+          5458,
+          5485,
+          5472,
+          5412,
+          5465,
+          5512,
+          5275,
+          5461,
+          5504,
+          5383,
+          5481,
+          5405,
+          5420,
+          5475,
+          5474,
+          5403,
+          5499
         ],
-        "steadyRps": 4887,
-        "firstSecondShare": 0.978,
+        "steadyRps": 5468,
+        "firstSecondShare": 0.944,
         "warmSeconds": 0,
         "warmSecondsPerRun": [
           0,
-          2,
-          3
+          0,
+          0
         ],
         "failRate": 0
       },
-      "startupMs": 446
+      "startupMs": 82
     },
     {
       "name": "spring-graphql",
@@ -1645,189 +2233,189 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 266774,
-          "rps": 17783.27,
+          "requests": 337503,
+          "rps": 22497.71,
           "failRate": 0,
           "latency": {
-            "avg": 2.72,
-            "p50": 2.4,
-            "p90": 4.54,
-            "p95": 5.78,
-            "p99": 8.96,
-            "max": 23.19
+            "avg": 2.16,
+            "p50": 1.92,
+            "p90": 3.38,
+            "p95": 4.34,
+            "p99": 7.01,
+            "max": 18.66
           },
-          "memoryMb": 560
+          "memoryMb": 557
         },
         "single-object": {
           "status": "ok",
-          "requests": 215525,
-          "rps": 14364.82,
+          "requests": 264178,
+          "rps": 17610.43,
           "failRate": 0,
           "latency": {
-            "avg": 3.39,
-            "p50": 3.15,
-            "p90": 5.03,
-            "p95": 5.94,
-            "p99": 9,
-            "max": 24.65
+            "avg": 2.78,
+            "p50": 2.54,
+            "p90": 3.97,
+            "p95": 4.86,
+            "p99": 8.02,
+            "max": 34.57
           },
-          "memoryMb": 560
+          "memoryMb": 557
         },
         "list-100": {
           "status": "ok",
-          "requests": 77385,
-          "rps": 5156.52,
+          "requests": 99575,
+          "rps": 6635.71,
           "failRate": 0,
           "latency": {
-            "avg": 9.59,
-            "p50": 9.28,
-            "p90": 13.48,
-            "p95": 14.96,
-            "p99": 17.47,
-            "max": 29.68
+            "avg": 7.45,
+            "p50": 6.99,
+            "p90": 10.5,
+            "p95": 11.68,
+            "p99": 14.22,
+            "max": 28.06
           },
-          "memoryMb": 560
+          "memoryMb": 558
         },
         "list-1000": {
           "status": "ok",
-          "requests": 11722,
-          "rps": 778.91,
+          "requests": 14362,
+          "rps": 955.12,
           "failRate": 0,
           "latency": {
-            "avg": 63.95,
-            "p50": 60.33,
-            "p90": 98.03,
-            "p95": 105.64,
-            "p99": 123.36,
-            "max": 149.02
+            "avg": 52.15,
+            "p50": 49.9,
+            "p90": 80.61,
+            "p95": 85.44,
+            "p99": 96.63,
+            "max": 115.12
           },
-          "memoryMb": 683
+          "memoryMb": 678
         },
         "nested": {
           "status": "ok",
-          "requests": 22850,
-          "rps": 1520.5,
+          "requests": 27786,
+          "rps": 1850.7,
           "failRate": 0,
           "latency": {
-            "avg": 32.73,
-            "p50": 33.34,
-            "p90": 50.06,
-            "p95": 55.02,
-            "p99": 65.22,
-            "max": 83.14
+            "avg": 26.9,
+            "p50": 27.16,
+            "p90": 41.43,
+            "p95": 45.18,
+            "p99": 50.74,
+            "max": 67.23
           },
-          "memoryMb": 683
+          "memoryMb": 679
         },
         "dataloader": {
           "status": "ok",
-          "requests": 49061,
-          "rps": 3268.95,
+          "requests": 60617,
+          "rps": 4039.86,
           "failRate": 0,
           "latency": {
-            "avg": 15.19,
-            "p50": 14.88,
-            "p90": 22.35,
-            "p95": 25.13,
-            "p99": 30.62,
-            "max": 46.46
+            "avg": 12.3,
+            "p50": 11.93,
+            "p90": 17.63,
+            "p95": 20.04,
+            "p99": 24.67,
+            "max": 38.47
           },
-          "memoryMb": 683
+          "memoryMb": 679
         },
         "fragments": {
           "status": "ok",
-          "requests": 63814,
-          "rps": 4250.44,
+          "requests": 78639,
+          "rps": 5241.23,
           "failRate": 0,
           "latency": {
-            "avg": 11.65,
-            "p50": 11.19,
-            "p90": 17.26,
-            "p95": 19.06,
-            "p99": 22.48,
-            "max": 33.43
+            "avg": 9.46,
+            "p50": 8.79,
+            "p90": 13.4,
+            "p95": 15.1,
+            "p99": 18.13,
+            "max": 27.32
           },
-          "memoryMb": 684
+          "memoryMb": 680
         },
         "mutation": {
           "status": "ok",
-          "requests": 166797,
-          "rps": 11117.31,
+          "requests": 215330,
+          "rps": 14353.22,
           "failRate": 0,
           "latency": {
-            "avg": 4.4,
-            "p50": 4.17,
-            "p90": 6.31,
-            "p95": 7.3,
-            "p99": 10.34,
-            "max": 23.43
+            "avg": 3.42,
+            "p50": 3.21,
+            "p90": 4.71,
+            "p95": 5.57,
+            "p99": 8.44,
+            "max": 18.94
           },
-          "memoryMb": 684
+          "memoryMb": 680
         }
       },
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 2669,
-          "min": 2576,
-          "max": 3013
+          "median": 2405,
+          "min": 2361,
+          "max": 2477
         },
         "firstQueryMs": {
-          "median": 2707,
-          "min": 2616,
-          "max": 3051
+          "median": 2442,
+          "min": 2399,
+          "max": 2526
         },
         "launchMs": {
-          "median": 136,
-          "min": 111,
-          "max": 443
+          "median": 89,
+          "min": 86,
+          "max": 98
         },
-        "idleMemoryMb": 162
+        "idleMemoryMb": 157
       },
       "warm": {
         "runs": 3,
         "curve": [
-          204,
-          441,
-          671,
-          1016,
-          1095,
-          1420,
-          1559,
-          1531,
-          1624,
-          1698,
-          1821,
-          1765,
-          1791,
-          1895,
-          2220,
-          2209,
-          2237,
-          2472,
-          2656,
-          2763,
-          2713,
-          3223,
-          4943,
-          5172,
-          5056,
-          5112,
-          5167,
-          5087,
-          5182,
-          5397
+          200,
+          442,
+          623,
+          923,
+          1027,
+          1266,
+          1324,
+          1440,
+          1540,
+          1615,
+          1677,
+          1881,
+          1862,
+          2300,
+          2515,
+          2707,
+          2962,
+          3296,
+          3725,
+          4215,
+          6013,
+          6479,
+          6674,
+          6708,
+          6584,
+          6914,
+          6891,
+          6775,
+          6833,
+          6161
         ],
-        "steadyRps": 5100,
-        "firstSecondShare": 0.04,
-        "warmSeconds": 22,
+        "steadyRps": 6691,
+        "firstSecondShare": 0.03,
+        "warmSeconds": 21,
         "warmSecondsPerRun": [
-          24,
-          22,
+          20,
+          21,
           21
         ],
         "failRate": 0
       },
-      "startupMs": 2688
+      "startupMs": 2453
     },
     {
       "name": "strawberry",
@@ -1841,180 +2429,180 @@
       "scenarios": {
         "hello": {
           "status": "ok",
-          "requests": 18366,
-          "rps": 1221.3,
+          "requests": 20294,
+          "rps": 1349.79,
           "failRate": 0,
           "latency": {
-            "avg": 40.82,
-            "p50": 38.22,
-            "p90": 54.04,
-            "p95": 57.27,
-            "p99": 77.29,
-            "max": 988.75
+            "avg": 36.95,
+            "p50": 34.75,
+            "p90": 49.82,
+            "p95": 51.46,
+            "p99": 69.87,
+            "max": 792.13
           },
-          "memoryMb": 63
+          "memoryMb": 62
         },
         "single-object": {
           "status": "ok",
-          "requests": 9228,
-          "rps": 611.97,
+          "requests": 10187,
+          "rps": 675.9,
           "failRate": 0,
           "latency": {
-            "avg": 81.39,
-            "p50": 76.44,
-            "p90": 96.49,
-            "p95": 100.54,
-            "p99": 159.63,
-            "max": 1975.5
+            "avg": 73.72,
+            "p50": 69.63,
+            "p90": 87.11,
+            "p95": 88.2,
+            "p99": 141.37,
+            "max": 1817.52
           },
-          "memoryMb": 63
+          "memoryMb": 62
         },
         "list-100": {
           "status": "ok",
-          "requests": 4238,
-          "rps": 278.78,
+          "requests": 4943,
+          "rps": 326.29,
           "failRate": 0,
           "latency": {
-            "avg": 177.99,
-            "p50": 171.78,
-            "p90": 191.35,
-            "p95": 200.08,
-            "p99": 365.57,
-            "max": 4214.43
+            "avg": 152.39,
+            "p50": 147.82,
+            "p90": 163.31,
+            "p95": 165.8,
+            "p99": 311.46,
+            "max": 3763.15
           },
-          "memoryMb": 59
+          "memoryMb": 61
         },
         "list-1000": {
           "status": "ok",
-          "requests": 692,
-          "rps": 42.85,
+          "requests": 825,
+          "rps": 51.66,
           "failRate": 0,
           "latency": {
-            "avg": 1125.39,
-            "p50": 629.52,
-            "p90": 829.6,
-            "p95": 2163,
-            "p99": 15985.31,
-            "max": 16143.34
+            "avg": 938.27,
+            "p50": 617.47,
+            "p90": 790.84,
+            "p95": 1227.56,
+            "p99": 14450.42,
+            "max": 15964.65
           },
-          "memoryMb": 56
+          "memoryMb": 59
         },
         "nested": {
           "status": "ok",
-          "requests": 1534,
-          "rps": 99,
+          "requests": 1808,
+          "rps": 117.26,
           "failRate": 0,
           "latency": {
-            "avg": 496.87,
-            "p50": 404.18,
-            "p90": 491.64,
-            "p95": 494.84,
-            "p99": 5664.32,
-            "max": 12126.38
+            "avg": 420.46,
+            "p50": 365.86,
+            "p90": 417.46,
+            "p95": 433.86,
+            "p99": 4218.71,
+            "max": 10453.19
           },
-          "memoryMb": 56
+          "memoryMb": 59
         },
         "dataloader": {
           "status": "ok",
-          "requests": 2405,
-          "rps": 158.19,
+          "requests": 2450,
+          "rps": 162.69,
           "failRate": 0,
           "latency": {
-            "avg": 315.13,
-            "p50": 314.63,
-            "p90": 338.29,
-            "p95": 356.02,
-            "p99": 409.67,
-            "max": 1327.52
+            "avg": 306.66,
+            "p50": 311.73,
+            "p90": 326.03,
+            "p95": 330.23,
+            "p99": 337.8,
+            "max": 1149.5
           },
-          "memoryMb": 64
+          "memoryMb": 66
         },
         "fragments": {
           "status": "ok",
-          "requests": 2384,
-          "rps": 158.13,
+          "requests": 2518,
+          "rps": 167.06,
           "failRate": 0,
           "latency": {
-            "avg": 315.8,
-            "p50": 325.53,
-            "p90": 357.4,
-            "p95": 370.66,
-            "p99": 418.43,
-            "max": 975.27
+            "avg": 298.95,
+            "p50": 319.3,
+            "p90": 329.79,
+            "p95": 332.18,
+            "p99": 393.55,
+            "max": 936.52
           },
-          "memoryMb": 65
+          "memoryMb": 66
         },
         "mutation": {
           "status": "ok",
-          "requests": 7712,
-          "rps": 513.29,
+          "requests": 8238,
+          "rps": 547.75,
           "failRate": 0,
           "latency": {
-            "avg": 97.26,
-            "p50": 87.93,
-            "p90": 131.52,
-            "p95": 136.89,
-            "p99": 163.93,
-            "max": 664.74
+            "avg": 91.14,
+            "p50": 81.6,
+            "p90": 129.47,
+            "p95": 131.17,
+            "p99": 135.01,
+            "max": 680.45
           },
-          "memoryMb": 64
+          "memoryMb": 66
         }
       },
       "startup": {
         "runs": 10,
         "readyMs": {
-          "median": 838,
-          "min": 820,
-          "max": 1221
+          "median": 737,
+          "min": 720,
+          "max": 769
         },
         "firstQueryMs": {
-          "median": 843,
-          "min": 824,
-          "max": 1225
+          "median": 741,
+          "min": 724,
+          "max": 773
         },
         "launchMs": {
-          "median": 117,
-          "min": 108,
-          "max": 507
+          "median": 86,
+          "min": 80,
+          "max": 121
         },
         "idleMemoryMb": 42
       },
       "warm": {
         "runs": 3,
         "curve": [
-          292,
-          295,
-          295,
-          298,
-          294,
-          295,
-          293,
-          292,
-          298,
-          294,
-          298,
-          294,
-          289,
-          293,
-          294,
-          295,
-          295,
-          292,
-          298,
-          296,
-          293,
-          300,
-          298,
-          298,
-          294,
-          297,
-          298,
-          293,
-          294,
-          298
+          320,
+          323,
+          327,
+          321,
+          324,
+          322,
+          328,
+          325,
+          329,
+          321,
+          322,
+          323,
+          329,
+          322,
+          325,
+          329,
+          323,
+          329,
+          325,
+          323,
+          329,
+          325,
+          322,
+          322,
+          328,
+          324,
+          323,
+          322,
+          330,
+          324
         ],
-        "steadyRps": 298,
-        "firstSecondShare": 0.982,
+        "steadyRps": 324,
+        "firstSecondShare": 0.988,
         "warmSeconds": 0,
         "warmSecondsPerRun": [
           0,
@@ -2023,7 +2611,7 @@
         ],
         "failRate": 0
       },
-      "startupMs": 842
+      "startupMs": 739
     }
   ]
 }
