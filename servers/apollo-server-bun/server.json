@@ -1,0 +1,9 @@
+{
+  "displayName": "Apollo Server (Bun)",
+  "language": "JavaScript",
+  "http": "standalone (Bun's node:http)",
+  "url": "https://github.com/apollographql/apollo-server",
+  "version": { "file": "package.json", "pattern": "\"@apollo/server\": \"([^\"]+)\"" },
+  "native": { "build": "bun install --frozen-lockfile --production", "start": "env NODE_ENV=production bun server.js" },
+  "notes": "The Apollo Server code unchanged, on Bun instead of Node.js: Apollo has no Bun integration, so it runs on Bun's node:http compatibility layer. Single process. Parsed-document cache on (Apollo default)."
+}

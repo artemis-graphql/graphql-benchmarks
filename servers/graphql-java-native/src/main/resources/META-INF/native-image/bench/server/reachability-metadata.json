@@ -1,0 +1,6 @@
+{
+  "reflection": [
+    { "type": "bench.Server$Book", "allDeclaredMethods": true, "allPublicMethods": true, "allDeclaredFields": true },
+    { "type": "bench.Server$Author", "allDeclaredMethods": true, "allPublicMethods": true, "allDeclaredFields": true }
+  ]
+}
