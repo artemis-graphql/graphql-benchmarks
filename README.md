@@ -10,21 +10,21 @@ Inspired by the [Federation Gateway Audit](https://github.com/graphql-hive/feder
 
 | Server | Language | Hello | Single object | List of 100 | List of 1,000 | Nested lists | DataLoader | Fragments and directives | Mutation |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
-| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 48,307 | 44,651 | 14,662 | 2,135 | 3,770 | 7,854 | 14,007 | 42,685 |
-| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 33,933 | 32,175 | 13,739 | 2,123 | 5,056 | 3,115 | 7,188 | 22,029 |
-| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 30,007 | 22,266 | 6,887 | 1,011 | 2,473 | 5,332 | 6,073 | 18,780 |
-| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 44,262 | 32,729 | 4,534 | 381 | 2,045 | 2,783 | 6,177 | 25,868 |
-| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 22,498 | 17,610 | 6,636 | 955 | 1,851 | 4,040 | 5,241 | 14,353 |
-| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 45,630 | 38,487 | 4,531 | 546 | 1,326 | 1,702 | 2,925 | 28,765 |
-| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 19,582 | 13,686 | 4,034 | 681 | 1,500 | 3,145 | 3,747 | 11,066 |
-| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 11,363 | 10,244 | 4,750 | 993 | 2,107 | 3,297 | 4,215 | 8,597 |
-| [gqlgen](https://github.com/99designs/gqlgen) | Go | 37,499 | 31,255 | 2,509 | 247 | 585 | 1,629 | 3,539 | 20,748 |
-| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 9,953 | 8,903 | 4,031 | 788 | 1,697 | 3,082 | 3,794 | 7,368 |
-| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 17,757 | 13,899 | 1,924 | 256 | 656 | 1,866 | 2,979 | 10,923 |
-| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 14,459 | 10,833 | 1,970 | 265 | 675 | 1,632 | 2,639 | 8,926 |
-| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 1,350 | 676 | 326 | 52 | 117 | 163 | 167 | 548 |
+| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 31,970 | 30,989 | 15,413 | 2,699 | 4,873 | 7,818 | 13,898 | 29,852 |
+| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 22,241 | 20,698 | 10,318 | 1,623 | 3,806 | 2,714 | 6,508 | 15,613 |
+| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 30,212 | 23,108 | 6,366 | 547 | 2,385 | 3,046 | 5,963 | 20,137 |
+| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 18,975 | 14,610 | 5,069 | 906 | 2,129 | 4,326 | 5,043 | 12,854 |
+| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 32,730 | 26,051 | 4,608 | 641 | 1,549 | 1,528 | 2,744 | 21,977 |
+| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 15,380 | 12,397 | 4,684 | 764 | 1,438 | 2,911 | 3,785 | 10,163 |
+| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 13,182 | 10,366 | 3,528 | 637 | 1,399 | 2,823 | 3,713 | 8,933 |
+| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 7,138 | 6,563 | 3,559 | 897 | 1,759 | 2,870 | 3,345 | 5,572 |
+| [gqlgen](https://github.com/99designs/gqlgen) | Go | 24,999 | 21,055 | 1,981 | 217 | 504 | 1,245 | 2,744 | 16,448 |
+| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 6,081 | 5,825 | 3,240 | 766 | 1,495 | 2,513 | 3,045 | 5,113 |
+| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 7,008 | 6,062 | 1,636 | 200 | 551 | 1,379 | 2,133 | 5,443 |
+| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 7,017 | 6,272 | 1,423 | 182 | 469 | 1,327 | 2,096 | 5,719 |
+| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 1,243 | 616 | 294 | 45 | 102 | 151 | 152 | 509 |
 
-Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Each server first takes 5s of discarded load on every scenario. Measured 2026-12-07 on Intel(R) Xeon(R) 6975P-C (4 cores, 15 GB, linux/x64) at commit `ec95863`.
+Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Each server first takes 5s of discarded load on every scenario. Measured 2026-12-07 on AMD EPYC 9V74 80-Core Processor (4 cores, 16 GB, linux/x64) at commit `8d79f1e`.
 
 [Full report with latency, memory, startup and warm-up](./REPORT.md)
 
