@@ -85,10 +85,13 @@ function seconds(value: string, flag: string): number {
 /** SDL-first servers keep a copy of the schema; this makes sure none has drifted. */
 const SCHEMA_COPIES = [
   "servers/apollo-server/schema.graphql",
+  "servers/apollo-server-bun/schema.graphql",
   "servers/artemis/schema.graphql",
   "servers/graphql-yoga/schema.graphql",
+  "servers/graphql-yoga-bun/schema.graphql",
   "servers/gqlgen/graph/schema.graphqls",
   "servers/graphql-java/src/main/resources/schema.graphqls",
+  "servers/graphql-java-native/src/main/resources/schema.graphqls",
   "servers/spring-graphql/src/main/resources/graphql/schema.graphqls",
 ];
 
@@ -113,7 +116,7 @@ async function main(): Promise<number> {
   if (command === "list") {
     console.log("Servers:");
     for (const server of loadServers()) {
-      console.log(`  ${server.name.padEnd(16)} ${server.displayName} ${serverVersion(server) ?? ""} (${server.language}, ${server.http})`);
+      console.log(`  ${server.name.padEnd(20)} ${server.displayName} ${serverVersion(server) ?? ""} (${server.language}, ${server.http})`);
     }
     console.log("\nScenarios:");
     for (const scenario of allScenarios) console.log(`  ${scenario.name.padEnd(16)} ${scenario.description}`);

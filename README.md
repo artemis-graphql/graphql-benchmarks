@@ -32,17 +32,22 @@ Requests per second, higher is better. 50 concurrent connections for 15s after a
 | Server | Language | HTTP stack |
 | :-- | :-- | :-- |
 | [Apollo Server](./servers/apollo-server) | JavaScript | standalone (node:http) |
+| [Apollo Server (Bun)](./servers/apollo-server-bun) | JavaScript | standalone (Bun's node:http) |
 | [Artemis](./servers/artemis) | Rust | axum |
 | [async-graphql](./servers/async-graphql) | Rust | axum |
 | [gqlgen](./servers/gqlgen) | Go | net/http |
 | [GraphQL Java](./servers/graphql-java) | Java | Javalin (Jetty, virtual threads) |
+| [GraphQL Java (GraalVM native image)](./servers/graphql-java-native) | Java | Javalin (Jetty, virtual threads) |
 | [GraphQL Yoga](./servers/graphql-yoga) | JavaScript | node:http |
+| [GraphQL Yoga (Bun)](./servers/graphql-yoga-bun) | JavaScript | Bun.serve |
 | [Hot Chocolate](./servers/hot-chocolate) | C# | ASP.NET Core (Kestrel) |
 | [Juniper](./servers/juniper) | Rust | axum |
 | [Spring for GraphQL](./servers/spring-graphql) | Java | Spring MVC (Tomcat, virtual threads) |
 | [Strawberry](./servers/strawberry) | Python | ASGI on uvicorn |
 
 [Artemis](https://github.com/artemis-graphql/graphql) is developed by the maintainers of this repository. It is unreleased and pinned to a git commit, and it follows the same rules as every other server.
+
+Some servers are measured on a second runtime as well: Apollo Server and GraphQL Yoga on [Bun](https://bun.sh) next to Node.js, and GraphQL Java compiled ahead of time with [Oracle GraalVM](https://www.graalvm.org) native-image next to the JVM. Each variant is a server of its own with the same schema, data and resolvers as the original, so the two rows can be compared directly.
 
 A benchmark of a GraphQL library is also a benchmark of the HTTP stack it is served with, so the stack is always listed next to the result.
 
@@ -75,7 +80,7 @@ For every server, the runner:
 
 Things to keep in mind when reading the numbers:
 
-- Each server runs as one process with the configuration its documentation recommends. Node.js and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
+- Each server runs as one process with the configuration its documentation recommends. Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
 - Caches that a framework turns on by default, such as parsed-document caches, stay on. Response caching is not allowed. Each server's notes in the report say what applies.
 - The load generator runs on the same machine as the server. On a small machine the fastest servers can be limited by k6 rather than by themselves.
 - Hosted CI runners are noisy. Use them to compare servers within one run, not across runs.

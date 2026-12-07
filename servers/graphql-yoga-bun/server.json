@@ -1,0 +1,9 @@
+{
+  "displayName": "GraphQL Yoga (Bun)",
+  "language": "JavaScript",
+  "http": "Bun.serve",
+  "url": "https://github.com/graphql-hive/graphql-yoga",
+  "version": { "file": "package.json", "pattern": "\"graphql-yoga\": \"([^\"]+)\"" },
+  "native": { "build": "bun install --frozen-lockfile --production", "start": "env NODE_ENV=production bun server.js" },
+  "notes": "The GraphQL Yoga server on Bun instead of Node.js, served by Bun.serve as Yoga's Bun integration documents. Single process. Parse and validation caches on (Yoga default)."
+}
