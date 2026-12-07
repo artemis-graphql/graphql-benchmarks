@@ -5,6 +5,7 @@ import strawberry
 import uvicorn
 from strawberry.asgi import GraphQL
 from strawberry.dataloader import DataLoader
+from strawberry.extensions import ParserCache, ValidationCache
 
 AUTHOR_COUNT = 100
 BOOK_COUNT = 1000
@@ -122,7 +123,10 @@ class App(GraphQL):
         return {"request": request, "response": response, "author_loader": DataLoader(load_fn=load_authors)}
 
 
-app = App(strawberry.Schema(query=Query, mutation=Mutation), graphql_ide=None)
+app = App(
+    strawberry.Schema(query=Query, mutation=Mutation, extensions=[ParserCache, ValidationCache]),
+    graphql_ide=None,
+)
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "8000")), log_level="warning", access_log=False)

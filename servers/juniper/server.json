@@ -5,5 +5,5 @@
   "url": "https://github.com/graphql-rust/juniper",
   "version": { "file": "Cargo.lock", "pattern": "name = \"juniper\"\\nversion = \"([^\"]+)\"" },
   "native": { "build": "cargo build --release --locked", "start": "./target/release/server" },
-  "notes": "Batching with the dataloader crate, one loader per request."
+  "notes": "No built-in document cache. Per-request cached DataLoader (dataloader crate with runtime-tokio)."
 }

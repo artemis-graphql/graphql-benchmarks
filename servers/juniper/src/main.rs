@@ -7,7 +7,7 @@ use axum::{
     routing::post,
     Json, Router,
 };
-use dataloader::{non_cached::Loader, BatchFn};
+use dataloader::{cached::Loader, BatchFn};
 use juniper::{
     graphql_object, http::GraphQLRequest, EmptySubscription, FieldResult, GraphQLEnum,
     GraphQLInputObject, RootNode, ID,

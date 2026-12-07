@@ -9,6 +9,7 @@ builder.Services
     .AddQueryType<Query>()
     .AddMutationType<Mutation>()
     .AddDataLoader<AuthorByIdDataLoader>()
+    .ModifyServerOptions(options => options.Tool.Enable = false)
     // The cost analyzer rejects the larger list scenarios with its default limits.
     .ModifyCostOptions(options => options.EnforceCostLimits = false);
 

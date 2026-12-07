@@ -1,12 +1,12 @@
 use std::{collections::HashMap, sync::Arc};
 
 use async_graphql::{
-    dataloader::{DataLoader, Loader},
+    dataloader::{DataLoader, HashMapCache, Loader},
     ComplexObject, Context, EmptySubscription, Enum, InputObject, Object, Result, Schema,
     SimpleObject, ID,
 };
-use async_graphql_axum::GraphQL;
-use axum::{routing::post_service, Router};
+use async_graphql_axum::{GraphQLRequest, GraphQLResponse};
+use axum::{extract::State, routing::post, Router};
 
 const AUTHOR_COUNT: usize = 100;
 const BOOK_COUNT: usize = 1000;
@@ -40,10 +40,12 @@ struct Book {
     author_id: usize,
 }
 
+type AuthorDataLoader = DataLoader<AuthorLoader, HashMapCache>;
+
 #[ComplexObject]
 impl Book {
     async fn author(&self, ctx: &Context<'_>) -> Result<Author> {
-        let loader = ctx.data_unchecked::<DataLoader<AuthorLoader>>();
+        let loader = ctx.data_unchecked::<AuthorDataLoader>();
         Ok(loader.load_one(self.author_id).await?.expect("author exists"))
     }
 }
@@ -173,15 +175,33 @@ impl Mutation {
     }
 }
 
+type AppSchema = Schema<Query, Mutation, EmptySubscription>;
+
+#[derive(Clone)]
+struct AppState {
+    schema: AppSchema,
+    data: Arc<Data>,
+}
+
+async fn graphql(State(state): State<AppState>, req: GraphQLRequest) -> GraphQLResponse {
+    let loader = DataLoader::with_cache(
+        AuthorLoader(Arc::clone(&state.data)),
+        tokio::spawn,
+        HashMapCache::default(),
+    );
+    state.schema.execute(req.into_inner().data(loader)).await.into()
+}
+
 #[tokio::main]
 async fn main() {
     let data = Arc::new(Data::new());
     let schema = Schema::build(Query, Mutation, EmptySubscription)
-        .data(DataLoader::new(AuthorLoader(data.clone()), tokio::spawn))
-        .data(data)
+        .data(Arc::clone(&data))
         .finish();
 
-    let app = Router::new().route("/graphql", post_service(GraphQL::new(schema)));
+    let app = Router::new()
+        .route("/graphql", post(graphql))
+        .with_state(AppState { schema, data });
     let port = std::env::var("PORT").unwrap_or_else(|_| "8000".into());
     let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{port}"))
         .await

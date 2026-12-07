@@ -5,5 +5,5 @@
   "url": "https://github.com/spring-projects/spring-graphql",
   "version": { "file": "pom.xml", "pattern": "<spring-graphql.version>([^<]+)<" },
   "native": { "build": "mvn -q -B package", "start": "java -jar target/server.jar" },
-  "notes": "Spring Boot 4.2. No parsed-document cache (Spring default)."
+  "notes": "Spring Boot 4.2. Bounded parsed-document cache (Caffeine, 1,000 entries) via PreparsedDocumentProvider. @BatchMapping DataLoader per request."
 }

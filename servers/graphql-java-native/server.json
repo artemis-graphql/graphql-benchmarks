@@ -5,5 +5,5 @@
   "url": "https://github.com/graphql-java/graphql-java",
   "version": { "file": "pom.xml", "pattern": "<graphql-java.version>([^<]+)<" },
   "native": { "build": "mvn -q -B package", "start": "./target/server" },
-  "notes": "The GraphQL Java server compiled ahead of time with Oracle GraalVM native-image: no JIT, G1 GC, no profile-guided optimization. No parsed-document cache (graphql-java default)."
+  "notes": "The GraphQL Java server compiled ahead of time with Oracle GraalVM native-image: no JIT, G1 GC, no profile-guided optimization. Bounded parsed-document cache (Caffeine, 1,000 entries) via PreparsedDocumentProvider. One DataLoader registry per request."
 }

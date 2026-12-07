@@ -54,6 +54,37 @@ Some servers are measured on a second runtime as well: Apollo Server and GraphQL
 
 A benchmark of a GraphQL library is also a benchmark of the HTTP stack it is served with, so the stack is always listed next to the result.
 
+## Best practices
+
+These benchmarks compare each server assuming **production best practices** are followed, with implementations kept as equivalent as each framework allows. Measuring unconfigured defaults would penalize libraries whose production features are opt-in (such as GraphQL Java's `PreparsedDocumentProvider` or Strawberry's cache extensions) against libraries that turn them on automatically.
+
+**Enabled across servers where the framework supports or documents it:**
+
+- **Bounded document caching (parse & validation)**: Avoids re-parsing and re-validating repeated query documents while bounding memory for public endpoints. Enabled by default in Apollo Server, GraphQL Yoga, Artemis, and Hot Chocolate (which also caches compiled operations); explicitly configured in gqlgen, GraphQL Java, GraphQL Java (native), Spring for GraphQL, and Strawberry. Frameworks without a built-in general document cache (`async-graphql` and Juniper) run without one.
+- **Per-request DataLoader with in-request caching**: Every server creates a fresh DataLoader per request with within-request key deduplication enabled (never shared across requests), using each framework's documented batching strategy.
+- **Production builds and runtime settings**: Release/AOT builds (thin LTO and single codegen unit in Rust, static release binary in Go, `Release` with Server GC and Tiered PGO in .NET, `NODE_ENV=production` in Node.js/Bun, `uvloop` and `httptools` in Python), Java 25 virtual threads, `tokio-timer` for `async-graphql`, and `runtime-tokio` for Juniper's `dataloader` crate so neither spawns a second async runtime alongside Tokio.
+- **Development tooling off, introspection consistent**: Request logging, playgrounds/IDEs (GraphiQL, Nitro, Apollo landing page) and startup banners are disabled; introspection is kept enabled consistently across all servers.
+
+**Not allowed (excluded from all servers):**
+
+- Response caching or cross-request resolver/DataLoader caching.
+- Client-dependent protocols such as Automatic Persisted Queries (APQ) or trusted documents.
+- Third-party execution compilers outside the library's standard engine (such as `graphql-jit`).
+- Special-casing the benchmark's queries.
+
+| Server | Document cache | DataLoader | Production settings |
+| :-- | :-- | :-- | :-- |
+| Apollo Server (Node / Bun) | Built-in `documentStore` (default) | Per-request `dataloader`, cached, microtask | `NODE_ENV=production`, landing page off, introspection on |
+| Artemis | Built-in `DocumentCache` (default) | Per-request `BatchLoader`, cached, level-dispatched | Release build (`lto = "thin"`, `codegen-units = 1`) |
+| async-graphql | None built-in (APQ only) | Per-request `DataLoader` (`HashMapCache`), `tokio-timer`, 1 ms delay | Release build (`lto = "thin"`, `codegen-units = 1`) |
+| gqlgen | Built-in LRU (`1,000` entries) | Per-request `dataloadgen`, cached, 1 ms wait | Static release binary (`CGO_ENABLED=0`), introspection on |
+| GraphQL Java (JVM / native) | Caffeine `PreparsedDocumentProvider` (`1,000` entries) | Per-request `DataLoaderRegistry`, cached, auto-dispatched | Virtual threads, `slf4j-nop`, banner off (G1 GC on native Linux) |
+| GraphQL Yoga (Node / Bun) | Built-in `parserAndValidationCache` (default) | Per-request `dataloader`, cached, microtask | `NODE_ENV=production`, GraphiQL/landing page/logging off |
+| Hot Chocolate | Built-in document + operation caches (default) | Per-request `BatchDataLoader`, cached, scheduler-dispatched | Release, Server GC, Tiered PGO, Nitro IDE off, logging off, cost limits off |
+| Juniper | None built-in | Per-request `dataloader::cached::Loader` (`runtime-tokio`), yield-batched | Release build (`lto = "thin"`, `codegen-units = 1`) |
+| Spring for GraphQL | Caffeine `PreparsedDocumentProvider` (`1,000` entries) | Per-request `@BatchMapping` DataLoader, cached | Spring Boot 4.2, virtual threads, banner off, `WARN` logging |
+| Strawberry | Built-in `ParserCache` + `ValidationCache` (bounded LRU) | Per-request `DataLoader`, cached, event-loop tick | `uvicorn[standard]` (`uvloop`, `httptools`), IDE and access log off |
+
 ## Scenarios
 
 | Scenario | What it measures |
@@ -83,8 +114,8 @@ For every server, the runner:
 
 Things to keep in mind when reading the numbers:
 
-- Each server runs as one process with the configuration its documentation recommends. Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
-- Caches that a framework turns on by default, such as parsed-document caches, stay on. Response caching is not allowed. Each server's notes in the report say what applies.
+- Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
+- Bounded parsed-document caches are enabled wherever a framework provides or documents one; response caching and cross-request resolver caching are not allowed. Each server's notes in the report say what applies.
 - The load generator runs on the same machine as the server. On a small machine the fastest servers can be limited by k6 rather than by themselves.
 - Hosted CI runners are noisy. Use them to compare servers within one run, not across runs.
 

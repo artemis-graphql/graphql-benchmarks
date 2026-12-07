@@ -71,6 +71,7 @@ dependencies = [
  "static_assertions_next",
  "tempfile",
  "thiserror",
+ "tokio",
 ]
 
 [[package]]
