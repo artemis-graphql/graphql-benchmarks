@@ -153,6 +153,8 @@ Build and server logs are written to `results/logs/`.
 - **CI** runs on every pull request. It builds each server in Docker and validates its responses.
 - **Benchmark** runs on every pull request that changes a server, the runner or the schema. It runs the whole suite and commits the updated results, report and table above to the pull request's branch, so the new numbers are reviewed with the change. Pull requests that only touch documentation do not start it, nor do pull requests with the `skip-benchmark` label, and pull requests from forks get the results as an artifact instead of a commit. It can also be started by hand from the Actions tab, for example to try a few servers or scenarios.
 
+  It also leaves a comment on the pull request with the change in requests per second against the base branch's results. Two runs rarely get the same machine, so the comment uses the servers the pull request does not change to measure what the runner did on its own, takes that out, and shows how much those servers still moved, which is the noise to read the other changes against. `node bench/cli.ts compare --base <file>` prints the same comparison for any two results files.
+
 ## Adding a server
 
 1. Create `servers/<name>/` with an implementation of [`schema.graphql`](./schema.graphql) that follows [docs/SPEC.md](./docs/SPEC.md).

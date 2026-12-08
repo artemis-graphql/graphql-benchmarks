@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { renderComparison } from "./compare.ts";
 import { writeReport } from "./report.ts";
 import { allPassed, bench, type Results } from "./run.ts";
 import { scenarios as allScenarios } from "./scenarios.ts";
@@ -14,6 +15,8 @@ Commands:
   validate   Build and start each server and check its responses, without load
   run        Validate, then load test every scenario and write the results
   report     Regenerate REPORT.md and the README table from a results file
+  compare    Print the change in requests per second between two results
+             files, as the comment CI leaves on a pull request
   schema     Check that the schema copies under servers/ match schema.graphql
 
 Options:
@@ -35,6 +38,10 @@ Options:
   --port <n>          Port the server listens on (default 8000)
   --out <file>        Results file (default results/latest.json)
   --in <file>         Results file to report on (default results/latest.json)
+  --base <file>       Results file compare measures --in against
+  --changed <file>    For compare: a list of the paths that changed between the
+                      two, one per line (git diff --name-only). Servers under
+                      none of them show how much the two runs differ by chance
 `;
 
 const { positionals, values } = parseArgs({
@@ -56,6 +63,8 @@ const { positionals, values } = parseArgs({
     port: { type: "string", default: "8000" },
     out: { type: "string", default: "results/latest.json" },
     in: { type: "string", default: "results/latest.json" },
+    base: { type: "string" },
+    changed: { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -129,6 +138,14 @@ async function main(): Promise<number> {
     const results: Results = JSON.parse(readFileSync(resolve(ROOT, values.in), "utf8"));
     writeReport(results);
     console.log("Wrote REPORT.md and updated README.md");
+    return 0;
+  }
+
+  if (command === "compare") {
+    if (!values.base) throw new Error("compare needs --base <file>");
+    const read = (file: string): Results => JSON.parse(readFileSync(resolve(ROOT, file), "utf8"));
+    const changed = values.changed === undefined ? undefined : readFileSync(resolve(ROOT, values.changed), "utf8").split("\n").filter(Boolean);
+    process.stdout.write(renderComparison(read(values.base), read(values.in), changed));
     return 0;
   }
 
