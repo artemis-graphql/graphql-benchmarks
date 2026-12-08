@@ -71,7 +71,7 @@ export interface Results {
   servers: ServerResult[];
 }
 
-function round(result: LoadResult): LoadResult {
+export function roundLoad(result: LoadResult): LoadResult {
   const r = (n: number) => Math.round(n * 100) / 100;
   const { avg, p50, p90, p95, p99, max } = result.latency;
   return {
@@ -172,7 +172,7 @@ async function benchServer(server: ServerDef, scenarios: Scenario[], options: Be
       try {
         const load = { url: running.url, vus: options.vus, ...validated };
         runLoad({ ...load, duration: options.warmup });
-        const measured = round(runLoad({ ...load, duration: options.duration }));
+        const measured = roundLoad(runLoad({ ...load, duration: options.duration }));
         const memoryMb = running.memoryMb();
         result.scenarios[scenario.name] = {
           status: "ok",
