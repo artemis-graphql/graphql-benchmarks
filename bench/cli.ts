@@ -34,6 +34,7 @@ Options:
   --warm-duration <time>  Load in each of those runs (default 30s, at least 10s)
   --cold-scenario <name>  Scenario both of them send (default list-100)
   --cpus <n>          CPU limit per server, docker only (default 2)
+  --no-pin            Do not pin the server and k6 to separate CPUs on Linux
   --memory <size>     Memory limit per server, docker only (default 2g)
   --port <n>          Port the server listens on (default 8000)
   --out <file>        Results file (default results/latest.json)
@@ -59,6 +60,7 @@ const { positionals, values } = parseArgs({
     "warm-duration": { type: "string", default: "30s" },
     "cold-scenario": { type: "string", default: "list-100" },
     cpus: { type: "string", default: "2" },
+    "no-pin": { type: "boolean", default: false },
     memory: { type: "string", default: "2g" },
     port: { type: "string", default: "8000" },
     out: { type: "string", default: "results/latest.json" },
@@ -161,6 +163,7 @@ async function main(): Promise<number> {
         port: Number(values.port),
         cpus: values.cpus,
         memory: values.memory,
+        pin: !values["no-pin"],
         vus: Number(values.vus),
         duration: values.duration,
         warmup: values.warmup,

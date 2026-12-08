@@ -144,15 +144,16 @@ export function renderComparison(before: Results, after: Results, changedPaths?:
   if (host(before) !== host(after)) {
     out.push(`> [!WARNING]`, `> The two runs used different machines: ${host(before)} before, ${host(after)} now.`, "");
   }
-  const settings = (["vus", "duration", "warmup", "serverWarmup", "cpus", "memory", "runtime", "k6"] as const).filter(
-    (name) => before.meta[name] !== after.meta[name],
-  );
-  if (settings.length) {
-    out.push(
-      `> [!WARNING]`,
-      `> The two runs used different settings: ${settings.map((name) => `\`${name}\` ${before.meta[name] ?? "unset"} → ${after.meta[name] ?? "unset"}`).join(", ")}.`,
-      "",
-    );
+  const formatCpuset = (results: Results) =>
+    results.meta.cpuset ? `server ${results.meta.cpuset.server}, k6 ${results.meta.cpuset.k6}` : undefined;
+  const diffs = (["vus", "duration", "warmup", "serverWarmup", "cpus", "memory", "runtime", "k6"] as const)
+    .filter((name) => before.meta[name] !== after.meta[name])
+    .map((name) => `\`${name}\` ${before.meta[name] ?? "unset"} → ${after.meta[name] ?? "unset"}`);
+  if (formatCpuset(before) !== formatCpuset(after)) {
+    diffs.push(`\`cpuset\` ${formatCpuset(before) ?? "unset"} → ${formatCpuset(after) ?? "unset"}`);
+  }
+  if (diffs.length) {
+    out.push(`> [!WARNING]`, `> The two runs used different settings: ${diffs.join(", ")}.`, "");
   }
 
   if (adjusted) {

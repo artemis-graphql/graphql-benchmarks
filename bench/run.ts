@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { cpus, totalmem } from "node:os";
 import { benchStartup, benchWarm, type Failed, type StartupResult, type WarmResult } from "./cold.ts";
 import { k6Version, runLoad, type LoadResult } from "./k6.ts";
+import { describePinning, resolvePinning, setActivePin, type CpuPin } from "./pin.ts";
 import type { Scenario } from "./scenarios.ts";
 import { build, ROOT, serverVersion, start, type RunOptions, type ServerDef } from "./servers.ts";
 import { validate, type Validated } from "./validate.ts";
@@ -22,6 +23,8 @@ export interface BenchOptions extends RunOptions {
   coldScenario: Scenario;
   /** Validate responses only; skip the load test. */
   validateOnly: boolean;
+  /** Pin the server and k6 to separate CPUs on Linux when possible. Defaults to true. */
+  pin?: boolean;
 }
 
 export interface ScenarioResult extends Partial<LoadResult> {
@@ -64,6 +67,8 @@ export interface Results {
     warmSeconds?: number;
     cpus: string;
     memory: string;
+    /** CPUs pinned to the server and to k6, when CPU pinning was active. */
+    cpuset?: CpuPin;
     k6?: string;
     host: { platform: string; arch: string; cpu: string; cores: number; memoryGb: number };
   };
@@ -193,36 +198,47 @@ async function benchServer(server: ServerDef, scenarios: Scenario[], options: Be
 }
 
 export async function bench(servers: ServerDef[], scenarios: Scenario[], options: BenchOptions): Promise<Results> {
-  const commit = spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" });
-  const results: Results = {
-    meta: {
-      date: new Date().toISOString(),
-      commit: commit.status === 0 ? commit.stdout.trim() : undefined,
-      runtime: options.runtime,
-      vus: options.vus,
-      duration: options.duration,
-      warmup: options.warmup,
-      serverWarmup: options.serverWarmup,
-      coldScenario: options.coldScenario.name,
-      startupRuns: options.startupRuns,
-      warmRuns: options.warmRuns,
-      warmSeconds: options.warmSeconds,
-      cpus: options.cpus,
-      memory: options.memory,
-      k6: k6Version(),
-      host: {
-        platform: process.platform,
-        arch: process.arch,
-        cpu: cpus()[0]?.model ?? "unknown",
-        cores: cpus().length,
-        memoryGb: Math.round(totalmem() / 2 ** 30),
+  const plan = options.validateOnly
+    ? undefined
+    : resolvePinning({ enabled: options.pin ?? true, runtime: options.runtime, cpus: options.cpus });
+  if (plan) console.log(describePinning(plan));
+  setActivePin(plan?.active ? plan.pin : undefined);
+
+  try {
+    const commit = spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" });
+    const results: Results = {
+      meta: {
+        date: new Date().toISOString(),
+        commit: commit.status === 0 ? commit.stdout.trim() : undefined,
+        runtime: options.runtime,
+        vus: options.vus,
+        duration: options.duration,
+        warmup: options.warmup,
+        serverWarmup: options.serverWarmup,
+        coldScenario: options.coldScenario.name,
+        startupRuns: options.startupRuns,
+        warmRuns: options.warmRuns,
+        warmSeconds: options.warmSeconds,
+        cpus: options.cpus,
+        memory: options.memory,
+        cpuset: plan?.active ? plan.pin : undefined,
+        k6: k6Version(),
+        host: {
+          platform: process.platform,
+          arch: process.arch,
+          cpu: cpus()[0]?.model ?? "unknown",
+          cores: cpus().length,
+          memoryGb: Math.round(totalmem() / 2 ** 30),
+        },
       },
-    },
-    scenarios: scenarios.map(({ name, title, description }) => ({ name, title, description })),
-    servers: [],
-  };
-  for (const server of servers) results.servers.push(await benchServer(server, scenarios, options));
-  return results;
+      scenarios: scenarios.map(({ name, title, description }) => ({ name, title, description })),
+      servers: [],
+    };
+    for (const server of servers) results.servers.push(await benchServer(server, scenarios, options));
+    return results;
+  } finally {
+    setActivePin(undefined);
+  }
 }
 
 /** True when every server built, started and returned valid responses without failed requests. */

@@ -116,7 +116,7 @@ Things to keep in mind when reading the numbers:
 
 - Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
 - Bounded parsed-document caches are enabled wherever a framework provides or documents one; response caching and cross-request resolver caching are not allowed. Each server's notes in the report say what applies.
-- The load generator runs on the same machine as the server. On a small machine the fastest servers can be limited by k6 rather than by themselves.
+- The load generator runs on the same machine as the server. On Linux, when the machine has enough cores, the server and k6 are pinned to separate CPUs (avoiding shared physical cores where possible); on a small machine the fastest servers can still be limited by k6 rather than by themselves.
 - Hosted CI runners are noisy. Use them to compare servers within one run, not across runs.
 
 The full rules are in [docs/SPEC.md](./docs/SPEC.md).
@@ -132,7 +132,7 @@ node bench/cli.ts run                            # the full benchmark, writes re
 node bench/cli.ts report                         # regenerate REPORT.md and the table above
 ```
 
-Narrow a run with `--server` and `--scenario`, and tune it with `--vus`, `--duration`, `--warmup`, `--server-warmup`, `--cpus` and `--memory`:
+Narrow a run with `--server` and `--scenario`, and tune it with `--vus`, `--duration`, `--warmup`, `--server-warmup`, `--cpus`, `--memory` and `--no-pin` (to turn off Linux CPU pinning between the server and k6):
 
 ```bash
 node bench/cli.ts run --server async-graphql,juniper --scenario hello,list-1000 --duration 30s

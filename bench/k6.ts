@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { activePin } from "./pin.ts";
 import { ROOT } from "./servers.ts";
 
 export interface LoadResult {
@@ -31,7 +32,11 @@ function runK6(script: string, options: LoadOptions, env: Record<string, string>
   const dir = mkdtempSync(join(tmpdir(), "graphql-benchmarks-"));
   const summary = join(dir, "summary.json");
   try {
-    const result = spawnSync("k6", ["run", "--quiet", "--no-usage-report", "--log-output=none", join(ROOT, "k6", script)], {
+    const k6Args = ["run", "--quiet", "--no-usage-report", "--log-output=none", join(ROOT, "k6", script)];
+    const k6Cpus = activePin()?.k6;
+    const command = k6Cpus ? "taskset" : "k6";
+    const args = k6Cpus ? ["-c", k6Cpus, "k6", ...k6Args] : k6Args;
+    const result = spawnSync(command, args, {
       env: {
         ...process.env,
         BENCH_URL: options.url,
