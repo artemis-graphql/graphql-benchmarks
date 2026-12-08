@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "artemis-axum"
 version = "0.1.0"
-source = "git+https://github.com/artemis-graphql/graphql?rev=5c1ae40bca5e552b4d1c289c624db7a67c621756#5c1ae40bca5e552b4d1c289c624db7a67c621756"
+source = "git+https://github.com/artemis-graphql/graphql?rev=9b77e6da09d73890b4111a0a6485f2115fd951fc#9b77e6da09d73890b4111a0a6485f2115fd951fc"
 dependencies = [
  "artemis-core",
  "artemis-parser",
@@ -22,7 +22,7 @@ dependencies = [
 [[package]]
 name = "artemis-core"
 version = "0.1.0"
-source = "git+https://github.com/artemis-graphql/graphql?rev=5c1ae40bca5e552b4d1c289c624db7a67c621756#5c1ae40bca5e552b4d1c289c624db7a67c621756"
+source = "git+https://github.com/artemis-graphql/graphql?rev=9b77e6da09d73890b4111a0a6485f2115fd951fc#9b77e6da09d73890b4111a0a6485f2115fd951fc"
 dependencies = [
  "artemis-parser",
  "futures-core",
@@ -31,12 +31,12 @@ dependencies = [
 [[package]]
 name = "artemis-dataloader"
 version = "0.1.0"
-source = "git+https://github.com/artemis-graphql/graphql?rev=5c1ae40bca5e552b4d1c289c624db7a67c621756#5c1ae40bca5e552b4d1c289c624db7a67c621756"
+source = "git+https://github.com/artemis-graphql/graphql?rev=9b77e6da09d73890b4111a0a6485f2115fd951fc#9b77e6da09d73890b4111a0a6485f2115fd951fc"
 
 [[package]]
 name = "artemis-federation"
 version = "0.1.0"
-source = "git+https://github.com/artemis-graphql/graphql?rev=5c1ae40bca5e552b4d1c289c624db7a67c621756#5c1ae40bca5e552b4d1c289c624db7a67c621756"
+source = "git+https://github.com/artemis-graphql/graphql?rev=9b77e6da09d73890b4111a0a6485f2115fd951fc#9b77e6da09d73890b4111a0a6485f2115fd951fc"
 dependencies = [
  "artemis-core",
  "artemis-parser",
@@ -45,17 +45,18 @@ dependencies = [
 [[package]]
 name = "artemis-parser"
 version = "0.1.0"
-source = "git+https://github.com/artemis-graphql/graphql?rev=5c1ae40bca5e552b4d1c289c624db7a67c621756#5c1ae40bca5e552b4d1c289c624db7a67c621756"
+source = "git+https://github.com/artemis-graphql/graphql?rev=9b77e6da09d73890b4111a0a6485f2115fd951fc#9b77e6da09d73890b4111a0a6485f2115fd951fc"
 
 [[package]]
 name = "artemis-server"
 version = "0.1.0"
-source = "git+https://github.com/artemis-graphql/graphql?rev=5c1ae40bca5e552b4d1c289c624db7a67c621756#5c1ae40bca5e552b4d1c289c624db7a67c621756"
+source = "git+https://github.com/artemis-graphql/graphql?rev=9b77e6da09d73890b4111a0a6485f2115fd951fc#9b77e6da09d73890b4111a0a6485f2115fd951fc"
 dependencies = [
  "artemis-core",
  "artemis-dataloader",
  "artemis-federation",
  "artemis-parser",
+ "futures-util",
 ]
 
 [[package]]
@@ -123,6 +124,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
 
 [[package]]
+name = "futures-sink"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
+
+[[package]]
 name = "futures-task"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -135,6 +142,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
 dependencies = [
  "futures-core",
+ "futures-sink",
  "futures-task",
  "pin-project-lite",
  "slab",

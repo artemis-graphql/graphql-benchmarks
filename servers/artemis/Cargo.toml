@@ -6,9 +6,9 @@ publish = false
 
 # Artemis is not on crates.io yet, so it is pinned to a commit.
 [dependencies]
-artemis-axum = { git = "https://github.com/artemis-graphql/graphql", rev = "5c1ae40bca5e552b4d1c289c624db7a67c621756" }
-artemis-dataloader = { git = "https://github.com/artemis-graphql/graphql", rev = "5c1ae40bca5e552b4d1c289c624db7a67c621756" }
-artemis-server = { git = "https://github.com/artemis-graphql/graphql", rev = "5c1ae40bca5e552b4d1c289c624db7a67c621756" }
+artemis-axum = { git = "https://github.com/artemis-graphql/graphql", rev = "9b77e6da09d73890b4111a0a6485f2115fd951fc" }
+artemis-dataloader = { git = "https://github.com/artemis-graphql/graphql", rev = "9b77e6da09d73890b4111a0a6485f2115fd951fc" }
+artemis-server = { git = "https://github.com/artemis-graphql/graphql", rev = "9b77e6da09d73890b4111a0a6485f2115fd951fc" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
 
