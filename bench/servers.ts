@@ -23,6 +23,8 @@ export interface ServerDef {
   native: { build: string; start: string };
   /** Anything a reader needs to know to interpret this server's numbers. */
   notes?: string;
+  /** Optional suffix that separates two instances of the same server (for A/B runs). */
+  tag?: string;
   dir: string;
 }
 
@@ -35,11 +37,11 @@ export interface RunOptions {
   memory: string;
 }
 
-export function loadServers(): ServerDef[] {
-  return readdirSync(SERVERS_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(SERVERS_DIR, entry.name, "server.json")))
+export function loadServers(serversDir = SERVERS_DIR): ServerDef[] {
+  return readdirSync(serversDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(serversDir, entry.name, "server.json")))
     .map((entry) => {
-      const dir = join(SERVERS_DIR, entry.name);
+      const dir = join(serversDir, entry.name);
       const def = JSON.parse(readFileSync(join(dir, "server.json"), "utf8"));
       return { ...def, name: entry.name, dir } as ServerDef;
     })
@@ -56,12 +58,13 @@ export function serverVersion(server: ServerDef): string | undefined {
   }
 }
 
-const image = (server: ServerDef) => `graphql-benchmarks/${server.name}`;
-const container = (server: ServerDef) => `graphql-benchmarks-${server.name}`;
+export const slug = (server: ServerDef) => (server.tag ? `${server.name}-${server.tag}` : server.name);
+const image = (server: ServerDef) => `graphql-benchmarks/${slug(server)}`;
+const container = (server: ServerDef) => `graphql-benchmarks-${slug(server)}`;
 
 function logFile(server: ServerDef, kind: string): number {
   mkdirSync(LOG_DIR, { recursive: true });
-  return openSync(join(LOG_DIR, `${server.name}.${kind}.log`), "w");
+  return openSync(join(LOG_DIR, `${slug(server)}.${kind}.log`), "w");
 }
 
 /** Builds the server. Output goes to results/logs/<server>.build.log. */
@@ -245,5 +248,5 @@ export async function start(server: ServerDef, options: RunOptions, startTimeout
     await sleep(READY_POLL_MS);
   }
   await stop();
-  throw new Error(`did not become ready; see results/logs/${server.name}.run.log`);
+  throw new Error(`did not become ready; see results/logs/${slug(server)}.run.log`);
 }

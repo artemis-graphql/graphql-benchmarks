@@ -129,6 +129,7 @@ Requirements: Node.js 24 or newer, Docker, and [k6](https://grafana.com/docs/k6/
 node bench/cli.ts list                           # servers and scenarios
 node bench/cli.ts validate                       # build, start and check every server, without load
 node bench/cli.ts run                            # the full benchmark, writes results/latest.json
+node bench/cli.ts ab --base <dir> --server <name>  # interleaved A/B against another checkout
 node bench/cli.ts report                         # regenerate REPORT.md and the table above
 ```
 
@@ -153,7 +154,7 @@ Build and server logs are written to `results/logs/`.
 - **CI** runs on every pull request. It builds each server in Docker and validates its responses.
 - **Benchmark** runs on every pull request that changes a server, the runner or the schema. It runs the whole suite and commits the updated results, report and table above to the pull request's branch, so the new numbers are reviewed with the change. Pull requests that only touch documentation do not start it, nor do pull requests with the `skip-benchmark` label, and pull requests from forks get the results as an artifact instead of a commit. It can also be started by hand from the Actions tab, for example to try a few servers or scenarios.
 
-  It also leaves a comment on the pull request with the change in requests per second against the base branch's results. Two runs rarely get the same machine, so the comment uses the servers the pull request does not change to measure what the runner did on its own, takes that out, and shows how much those servers still moved, which is the noise to read the other changes against. `node bench/cli.ts compare --base <file>` prints the same comparison for any two results files.
+  It also leaves a comment on the pull request comparing the results with the base branch. When the pull request only changes servers (not the benchmark harness itself), the job checks out the merge-base in a worktree and runs an interleaved A/B (`node bench/cli.ts ab`) of each changed server against its base version on the same runner, alternating short windows across several rounds with both versions up side by side. Those head-to-head medians and per-round spreads appear at the top of the comment, while servers added or removed by the pull request are skipped and noted there. Below that — and on pull requests that change the harness itself — stays the cross-run table against the base branch's results: because two runs rarely get the same machine, it uses the servers the pull request does not change to measure what the runner did on its own, takes that out, and shows how much those servers still moved as the noise to read the other changes against. `node bench/cli.ts compare --base <file>` (with an optional `--ab <file>`) prints the same comparison locally.
 
 ## Adding a server
 
