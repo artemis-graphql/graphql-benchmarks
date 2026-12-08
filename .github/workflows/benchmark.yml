@@ -85,6 +85,36 @@ jobs:
           node bench/cli.ts report
           cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
 
+      # Fetch the merge-base commit so both the A/B run and the cross-run
+      # comparison measure against the commit the pull request branched off.
+      - name: Fetch base commit
+        id: base
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$(git rev-parse HEAD)" --jq .merge_base_commit.sha)
+          git fetch --quiet --depth=1 origin "$base"
+          git diff --name-only "$base" HEAD > "$RUNNER_TEMP/changed.txt"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      # Interleaved A/B of every server the pull request changes against its
+      # version at the merge-base, on this same runner. Skipped automatically
+      # when the harness itself changed; capped and non-fatal so it never stops
+      # the full run's results from being published.
+      - name: A/B changed servers
+        if: github.event_name == 'pull_request' && steps.base.outputs.sha != ''
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          MERGE_BASE: ${{ steps.base.outputs.sha }}
+        run: |
+          trap 'git worktree remove --force "$RUNNER_TEMP/base" 2>/dev/null || true' EXIT
+          git worktree add --quiet --detach "$RUNNER_TEMP/base" "$MERGE_BASE"
+          node bench/cli.ts ab --base "$RUNNER_TEMP/base" --changed "$RUNNER_TEMP/changed.txt" --vus "$VUS"
+
       - uses: actions/upload-artifact@v7
         with:
           name: benchmark-results
@@ -92,29 +122,33 @@ jobs:
             results/
             REPORT.md
 
-      # A comment on the pull request with the change in requests per second
-      # against the base branch's results, as they were at the commit the pull
-      # request branched off. One comment per pull request, updated by each
-      # run. A fork's token cannot comment, so its comparison only goes to the
-      # run's summary. Nothing here can fail the run.
+      # A comment on the pull request with the A/B results (when available) and
+      # the change in requests per second against the base branch's results, as
+      # they were at the commit the pull request branched off. One comment per
+      # pull request, updated by each run. A fork's token cannot comment, so its
+      # comparison only goes to the run's summary. Nothing here can fail the run.
       - name: Compare with the base branch
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.base.outputs.sha != ''
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MERGE_BASE: ${{ steps.base.outputs.sha }}
           CAN_COMMENT: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           if git diff --quiet -- results/latest.json; then
             echo "::warning::The run wrote no results, so there is nothing to compare."
             exit 0
           fi
-          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$(git rev-parse HEAD)" --jq .merge_base_commit.sha)
-          git fetch --quiet --depth=1 origin "$base"
-          git show "$base:results/latest.json" > "$RUNNER_TEMP/base.json"
-          git diff --name-only "$base" HEAD > "$RUNNER_TEMP/changed.txt"
-          node bench/cli.ts compare --base "$RUNNER_TEMP/base.json" --changed "$RUNNER_TEMP/changed.txt" > "$RUNNER_TEMP/comment.md"
+          git show "$MERGE_BASE:results/latest.json" > "$RUNNER_TEMP/base.json"
+          ab_args=()
+          if [ -f results/ab.json ]; then
+            ab_args=(--ab results/ab.json)
+          fi
+          node bench/cli.ts compare \
+            --base "$RUNNER_TEMP/base.json" \
+            --changed "$RUNNER_TEMP/changed.txt" \
+            "${ab_args[@]}" > "$RUNNER_TEMP/comment.md"
           cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
           [ "$CAN_COMMENT" = true ] || exit 0
           comment=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \

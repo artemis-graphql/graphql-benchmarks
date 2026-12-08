@@ -1,3 +1,4 @@
+import type { AbResults, AbScenarioResult, AbServerResult } from "./ab.ts";
 import type { Results, ServerResult } from "./run.ts";
 
 /** First line of the comment, which is how the workflow finds the one to update. */
@@ -26,6 +27,9 @@ function quantile(sorted: number[], q: number): number {
   const low = Math.floor(at);
   return sorted[low] + (sorted[Math.min(low + 1, sorted.length - 1)] - sorted[low]) * (at - low);
 }
+
+const median = (values: number[]) => quantile([...values].sort((x, y) => x - y), 0.5);
+const geomean = (deltas: number[]) => Math.exp(deltas.reduce((sum, delta) => sum + Math.log(1 + delta), 0) / deltas.length) - 1;
 
 /** What a server did on a scenario when it has no requests per second to show. */
 function unmeasured(server: ServerResult | undefined, scenario: string): string {
@@ -60,13 +64,131 @@ export function touchedServers(paths: string[]): { all: boolean; names: Set<stri
   return { all, names };
 }
 
+interface AbStats {
+  baseMedian: number;
+  headMedian: number;
+  delta: number;
+  spread: number;
+  rounds: number;
+  /** True when base and head sample ranges do not overlap and the change clears the per-round spread. */
+  clear: boolean;
+  failed: boolean;
+}
+
+function abStats(scenario: AbScenarioResult | undefined): AbStats | undefined {
+  if (!scenario || scenario.status !== "ok" || scenario.rounds.length === 0) return undefined;
+  const baseRps = scenario.rounds.map((round) => round.base.rps);
+  const headRps = scenario.rounds.map((round) => round.head.rps);
+  const baseMedian = median(baseRps);
+  const headMedian = median(headRps);
+  if (baseMedian <= 0 || headMedian <= 0 || baseRps.some((rate) => rate <= 0)) return undefined;
+  const delta = headMedian / baseMedian - 1;
+  const spread = Math.max(...scenario.rounds.map((round) => Math.abs(round.head.rps / round.base.rps - 1 - delta)));
+  const nonOverlapping =
+    scenario.rounds.length >= 2 &&
+    (Math.min(...headRps) > Math.max(...baseRps) || Math.max(...headRps) < Math.min(...baseRps));
+  const failed = scenario.rounds.some((round) => round.base.failRate > 0 || round.head.failRate > 0);
+  return {
+    baseMedian,
+    headMedian,
+    delta,
+    spread,
+    rounds: scenario.rounds.length,
+    clear: nonOverlapping && Math.abs(delta) > spread && !failed,
+    failed,
+  };
+}
+
+function abSkipReason(server: AbServerResult): string {
+  if (server.status === "new") return "new in this pull request";
+  if (server.status === "removed") return "removed in this pull request";
+  return `${server.failedSide ? `${server.failedSide} ` : ""}${server.status}`;
+}
+
+function renderAbSection(ab: AbResults): string[] {
+  const { meta } = ab;
+  const commit = (sha: string | undefined) => (sha ? `\`${sha}\`` : "an unknown commit");
+  const limits = meta.runtime === "docker" ? `, ${meta.cpus} CPUs, ${meta.memory}` : `, ${meta.runtime}`;
+  const roundWord = meta.rounds === 1 ? "round" : "rounds";
+  const measured = ab.servers.filter((server) => server.status === "ok");
+  const skipped = ab.servers.filter((server) => server.status !== "ok");
+
+  const out = ["### Head-to-head (A/B)"];
+
+  if (measured.length > 0) {
+    out.push(
+      "",
+      `Interleaved on the same machine: ${meta.rounds} ${roundWord} of ${meta.duration} per scenario, ` +
+        `base ${commit(meta.baseCommit)} against head ${commit(meta.headCommit)} (${meta.vus} VUs${limits}). Positive is faster.`,
+    );
+    if (meta.rounds > 1) {
+      out.push(
+        "",
+        `Each cell is the change between the medians of the ${meta.rounds} rounds, with \`±\` showing the widest per-round deviation from it. ` +
+          `Changes in **bold** exceed that spread and have no overlap between the base and head samples.`,
+      );
+    }
+
+    const deltaRows = measured.map((server) => {
+      const own = ab.scenarios.flatMap(({ name }) => abStats(server.scenarios[name]) ?? []);
+      return [
+        server.displayName,
+        ...ab.scenarios.map(({ name }) => {
+          const result = server.scenarios[name];
+          const stats = abStats(result);
+          if (!stats) return !result ? "—" : result.status === "ok" ? "error" : result.status;
+          const main = stats.clear ? `**${percent(stats.delta)}**` : percent(stats.delta);
+          const spreadText = stats.rounds > 1 ? ` ±${(stats.spread * 100).toFixed(1)}%` : "";
+          return `${main}${spreadText}${stats.failed ? " ⚠️" : ""}`;
+        }),
+        own.length ? percent(geomean(own.map((stats) => stats.delta))) : "—",
+      ];
+    });
+
+    const absoluteRows = measured.map((server) => [
+      server.displayName,
+      ...ab.scenarios.map(({ name }) => {
+        const result = server.scenarios[name];
+        const stats = abStats(result);
+        if (stats) return `${int(stats.baseMedian)} → ${int(stats.headMedian)}`;
+        return !result ? "—" : result.status === "ok" ? "error" : result.status;
+      }),
+    ]);
+
+    out.push(
+      "",
+      table(["Server", ...ab.scenarios.map((scenario) => scenario.title), "Geometric mean"], deltaRows),
+      "",
+      "<details>",
+      "<summary>A/B requests per second, base median → head median</summary>",
+      "",
+      table(["Server", ...ab.scenarios.map((scenario) => scenario.title)], absoluteRows),
+      "",
+      "</details>",
+    );
+  }
+
+  if (skipped.length > 0) {
+    const heading = measured.length > 0 ? "Skipped A/B:" : "No changed servers were measured in A/B:";
+    out.push("", heading, ...skipped.map((server) => `- ${server.displayName}: ${abSkipReason(server)}`));
+  }
+
+  return out;
+}
+
+/** Standalone rendering of an A/B results file, without a cross-run table. */
+export function renderAb(ab: AbResults): string {
+  return [MARKER, "## Benchmark delta", "", ...renderAbSection(ab)].join("\n") + "\n";
+}
+
 /**
  * A pull request comment that sets the results of a run next to those of the
- * base branch. The two were measured by different runs, often on different
- * machines, so the servers the pull request leaves alone are used to measure
- * what the runner did on its own, and that is taken out of the other numbers.
+ * base branch. When interleaved A/B results are provided, they appear first;
+ * below them (and as the fallback) stays the cross-run comparison, where the
+ * servers the pull request leaves alone are used to measure and remove what
+ * the runner did on its own.
  */
-export function renderComparison(before: Results, after: Results, changedPaths?: string[]): string {
+export function renderComparison(before: Results, after: Results, changedPaths?: string[], ab?: AbResults): string {
   const touched = changedPaths ? touchedServers(changedPaths) : undefined;
   const isTouched = (server: ServerResult) => !touched || touched.all || touched.names.has(server.name);
   const baseline = new Map(before.servers.map((server) => [server.name, server]));
@@ -100,7 +222,6 @@ export function renderComparison(before: Results, after: Results, changedPaths?:
 
   const servers = [...after.servers].sort((x, y) => Number(isTouched(y)) - Number(isTouched(x)));
   const mark = (server: ServerResult) => (touched && !touched.all && isTouched(server) ? " ✏️" : "");
-  const geomean = (deltas: number[]) => Math.exp(deltas.reduce((sum, delta) => sum + Math.log(1 + delta), 0) / deltas.length) - 1;
 
   const deltaRows = servers.map((server) => {
     const own = scenarios.flatMap(({ name }) => changes.get(key(server, name)) ?? []);
@@ -130,14 +251,15 @@ export function renderComparison(before: Results, after: Results, changedPaths?:
   ]);
 
   const commit = (results: Results) => (results.meta.commit ? `\`${results.meta.commit}\`` : "an unknown commit");
-  const out = [
-    MARKER,
-    "## Benchmark delta",
-    "",
+  const out = [MARKER, "## Benchmark delta", ""];
+  if (ab && ab.servers.length > 0) {
+    out.push(...renderAbSection(ab), "", "### Full suite against the base branch", "");
+  }
+  out.push(
     `Change in requests per second: this run at ${commit(after)} against the base branch's results, ` +
       `measured ${before.meta.date.slice(0, 10)} at ${commit(before)}. Positive is faster.`,
     "",
-  ];
+  );
 
   // Why the numbers may differ for reasons other than the change.
   const host = (results: Results) => `${results.meta.host.cpu} (${results.meta.host.cores} cores)`;
