@@ -110,11 +110,11 @@ For every server, the runner:
 4. Starts it once more for the scenarios. Sends each scenario once and compares the response with the expected data. A server that returns anything else is reported as `invalid` and is not measured for that scenario.
 5. Puts 5 seconds of discarded load on every scenario, so that runtimes with a JIT compiler reach a steady state before anything is measured.
 6. Warms each scenario up for another 5 seconds, then measures it for 15 seconds with [k6](https://k6.io) using 50 concurrent connections that send requests back to back. Every response is checked during the run.
-7. Records requests per second, latency percentiles, the share of failed requests, and the server's memory use.
+7. Records requests per second, latency percentiles, the share of failed requests, the server's CPU time (CPU milliseconds per request and average cores used over the 15-second window, read from the container's cumulative CPU counter in Docker or the process group natively), and its memory use.
 
 Things to keep in mind when reading the numbers:
 
-- Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
+- Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given. The report includes CPU time per request and average cores used so servers can be compared per core as well as by total throughput.
 - Bounded parsed-document caches are enabled wherever a framework provides or documents one; response caching and cross-request resolver caching are not allowed. Each server's notes in the report say what applies.
 - The load generator runs on the same machine as the server. On a small machine the fastest servers can be limited by k6 rather than by themselves.
 - Hosted CI runners are noisy. Use them to compare servers within one run, not across runs.

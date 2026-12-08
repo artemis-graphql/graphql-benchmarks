@@ -26,7 +26,7 @@ export function k6Version(): string | undefined {
   return result.status === 0 ? /v[\d.]+/.exec(result.stdout)?.[0] : undefined;
 }
 
-/** Runs a k6 script with the given environment and returns the metrics of its summary. */
+/** Runs a k6 script with the given environment and returns its parsed summary. */
 function runK6(script: string, options: LoadOptions, env: Record<string, string>): any {
   const dir = mkdtempSync(join(tmpdir(), "graphql-benchmarks-"));
   const summary = join(dir, "summary.json");
@@ -46,18 +46,32 @@ function runK6(script: string, options: LoadOptions, env: Record<string, string>
     });
     if (result.error) throw new Error(`could not run k6: ${result.error.message}`);
     if (result.status !== 0) throw new Error(`k6 exited with ${result.status}: ${result.stderr.trim().slice(-500)}`);
-    return JSON.parse(readFileSync(summary, "utf8")).metrics;
+    return JSON.parse(readFileSync(summary, "utf8"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
 
-export function runLoad(options: LoadOptions & { duration: string }): LoadResult {
-  const metrics = runK6("bench.js", options, { BENCH_DURATION: options.duration });
+export interface MeasuredLoadResult extends LoadResult {
+  /** Exact wall duration of k6's measured window, ms. */
+  durationMs: number;
+}
+
+export function runLoad(options: LoadOptions & { duration: string }): MeasuredLoadResult {
+  const { metrics, state } = runK6("bench.js", options, { BENCH_DURATION: options.duration });
   const duration = metrics.http_req_duration.values;
+  const requests = metrics.http_reqs.values.count;
+  const rps = metrics.http_reqs.values.rate;
+  const durationMs =
+    typeof state?.testRunDurationMs === "number" && state.testRunDurationMs > 0
+      ? state.testRunDurationMs
+      : rps > 0
+        ? (requests / rps) * 1000
+        : 0;
   return {
-    requests: metrics.http_reqs.values.count,
-    rps: metrics.http_reqs.values.rate,
+    requests,
+    rps,
+    durationMs,
     failRate: 1 - metrics.checks.values.rate,
     latency: {
       avg: duration.avg,
@@ -79,7 +93,7 @@ export interface CurveResult {
 
 /** Puts load on the server for a number of seconds and reports throughput second by second. */
 export function runCurve(options: LoadOptions & { seconds: number }): CurveResult {
-  const metrics = runK6("curve.js", options, { BENCH_SECONDS: String(options.seconds) });
+  const { metrics } = runK6("curve.js", options, { BENCH_SECONDS: String(options.seconds) });
   const perSecond: number[] = [];
   for (let second = 0; second < options.seconds; second++) {
     perSecond.push(metrics[`bench_completed{second:${second}}`]?.values.count ?? 0);
