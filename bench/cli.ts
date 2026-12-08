@@ -27,11 +27,11 @@ Options:
   --scenario <a,b>    Only these scenarios
   --runtime <name>    docker (default) or native
   --vus <n>           Concurrent connections (default 50)
-  --duration <time>   Measured window per scenario (default 15s for run, 10s for ab)
+  --duration <time>   Measured window per scenario (default 15s for run, 6s for ab)
   --warmup <time>     Discarded warm-up before each measurement (default 5s)
   --server-warmup <time>  Discarded load on every scenario right after a server
                       starts, before anything is measured (default 5s, 0 to skip)
-  --rounds <n>        For ab: interleaved rounds per scenario (default 3)
+  --rounds <n>        For ab: interleaved rounds per scenario (default 5)
   --startup-runs <n>  Cold starts timed per server (default 10, 0 to skip)
   --warm-runs <n>     Fresh processes put under load per server to see how
                       long each takes to reach full speed (default 3, 0 to skip)
@@ -63,7 +63,7 @@ const { positionals, values } = parseArgs({
     duration: { type: "string" },
     warmup: { type: "string", default: "5s" },
     "server-warmup": { type: "string", default: "5s" },
-    rounds: { type: "string", default: "3" },
+    rounds: { type: "string", default: "5" },
     "startup-runs": { type: "string", default: "10" },
     "warm-runs": { type: "string", default: "3" },
     "warm-duration": { type: "string", default: "30s" },
@@ -212,8 +212,9 @@ async function main(): Promise<number> {
       cpus: values.cpus,
       memory: values.memory,
       vus: Number(values.vus),
-      duration: values.duration ?? "10s",
+      duration: values.duration ?? "6s",
       rounds,
+      pin: !values["no-pin"],
       serverWarmup: values["server-warmup"],
       onServer: write,
     });

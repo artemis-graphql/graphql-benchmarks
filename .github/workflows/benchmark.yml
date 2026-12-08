@@ -54,7 +54,9 @@ jobs:
       group: ${{ github.event.action == 'labeled' && format('benchmark-unused-{0}', github.run_id) || format('benchmark-{0}', github.event.pull_request.number || github.ref) }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # The full run takes about 80 minutes, and the A/B of the servers a pull
+    # request changes up to 45 more.
+    timeout-minutes: 150
     env:
       SERVERS: ${{ inputs.servers }}
       SCENARIOS: ${{ inputs.scenarios }}
@@ -103,11 +105,12 @@ jobs:
       # Interleaved A/B of every server the pull request changes against its
       # version at the merge-base, on this same runner. Skipped automatically
       # when the harness itself changed; capped and non-fatal so it never stops
-      # the full run's results from being published.
+      # the full run's results from being published. Results are written after
+      # each server, so a run that hits the cap keeps the servers it finished.
       - name: A/B changed servers
         if: github.event_name == 'pull_request' && steps.base.outputs.sha != ''
         continue-on-error: true
-        timeout-minutes: 60
+        timeout-minutes: 45
         env:
           MERGE_BASE: ${{ steps.base.outputs.sha }}
         run: |

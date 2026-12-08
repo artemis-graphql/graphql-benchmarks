@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { cpus, totalmem } from "node:os";
 import { join } from "node:path";
 import { k6Version, runLoad, type LoadResult } from "./k6.ts";
+import { describePinning, resolvePinning, setActivePin, type CpuPin } from "./pin.ts";
 import { roundLoad } from "./run.ts";
 import type { Scenario } from "./scenarios.ts";
 import {
@@ -31,6 +32,8 @@ export interface AbOptions extends RunOptions {
   rounds: number;
   /** Discarded load put on every scenario on both servers right after start. "0" skips it. */
   serverWarmup: string;
+  /** Pin the servers and k6 to separate CPUs on Linux when possible. Defaults to true. */
+  pin?: boolean;
   /** Called after each server finishes so partial results survive a timeout. */
   onServer?: (results: AbResults) => void;
 }
@@ -78,6 +81,8 @@ export interface AbResults {
     serverWarmup?: string;
     cpus: string;
     memory: string;
+    /** CPUs pinned to the servers and to k6, when CPU pinning was active. */
+    cpuset?: CpuPin;
     k6?: string;
     host: { platform: string; arch: string; cpu: string; cores: number; memoryGb: number };
   };
@@ -261,6 +266,11 @@ export async function benchAb(serverNames: string[], scenarios: Scenario[], opti
   const baseMap = new Map(loadServers(baseServersDir).map((server) => [server.name, server]));
   const headMap = new Map(loadServers().map((server) => [server.name, server]));
 
+  // Both versions get the same CPUs. Only one of them is under load at a time,
+  // so they never compete for them, and k6 keeps its own.
+  const plan = resolvePinning({ enabled: options.pin ?? true, runtime: options.runtime, cpus: options.cpus });
+  console.log(describePinning(plan));
+
   const results: AbResults = {
     meta: {
       date: new Date().toISOString(),
@@ -273,6 +283,7 @@ export async function benchAb(serverNames: string[], scenarios: Scenario[], opti
       serverWarmup: options.serverWarmup,
       cpus: options.cpus,
       memory: options.memory,
+      cpuset: plan.active ? plan.pin : undefined,
       k6: k6Version(),
       host: {
         platform: process.platform,
@@ -286,40 +297,45 @@ export async function benchAb(serverNames: string[], scenarios: Scenario[], opti
     servers: [],
   };
 
-  for (const name of serverNames) {
-    const baseDef = baseMap.get(name);
-    const headDef = headMap.get(name);
-    if (!baseDef && !headDef) {
-      throw new Error(`unknown server "${name}"; available: ${[...headMap.keys()].join(", ")}`);
+  setActivePin(plan.active ? plan.pin : undefined);
+  try {
+    for (const name of serverNames) {
+      const baseDef = baseMap.get(name);
+      const headDef = headMap.get(name);
+      if (!baseDef && !headDef) {
+        throw new Error(`unknown server "${name}"; available: ${[...headMap.keys()].join(", ")}`);
+      }
+      if (!baseDef && headDef) {
+        console.log(`\n${headDef.displayName}: skipped A/B (new in this branch)`);
+        results.servers.push({
+          name: headDef.name,
+          displayName: headDef.displayName,
+          language: headDef.language,
+          http: headDef.http,
+          url: headDef.url,
+          headVersion: serverVersion(headDef),
+          status: "new",
+          scenarios: {},
+        });
+      } else if (baseDef && !headDef) {
+        console.log(`\n${baseDef.displayName}: skipped A/B (removed in this branch)`);
+        results.servers.push({
+          name: baseDef.name,
+          displayName: baseDef.displayName,
+          language: baseDef.language,
+          http: baseDef.http,
+          url: baseDef.url,
+          baseVersion: serverVersion(baseDef),
+          status: "removed",
+          scenarios: {},
+        });
+      } else {
+        results.servers.push(await abServer(baseDef!, headDef!, scenarios, options));
+      }
+      options.onServer?.(results);
     }
-    if (!baseDef && headDef) {
-      console.log(`\n${headDef.displayName}: skipped A/B (new in this branch)`);
-      results.servers.push({
-        name: headDef.name,
-        displayName: headDef.displayName,
-        language: headDef.language,
-        http: headDef.http,
-        url: headDef.url,
-        headVersion: serverVersion(headDef),
-        status: "new",
-        scenarios: {},
-      });
-    } else if (baseDef && !headDef) {
-      console.log(`\n${baseDef.displayName}: skipped A/B (removed in this branch)`);
-      results.servers.push({
-        name: baseDef.name,
-        displayName: baseDef.displayName,
-        language: baseDef.language,
-        http: baseDef.http,
-        url: baseDef.url,
-        baseVersion: serverVersion(baseDef),
-        status: "removed",
-        scenarios: {},
-      });
-    } else {
-      results.servers.push(await abServer(baseDef!, headDef!, scenarios, options));
-    }
-    options.onServer?.(results);
+  } finally {
+    setActivePin(undefined);
   }
   return results;
 }
