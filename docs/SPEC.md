@@ -45,15 +45,15 @@ The reference implementation is [`bench/dataset.ts`](../bench/dataset.ts).
 - `book(id)` returns the book, or `null` for an unknown or malformed id.
 - `books(first)` and `authors(first)` return the first `first` items ordered by id. A value above the total returns everything.
 - `addBook(input)` returns a book with id `"1001"` and the fields from the input, with `author` resolved from `authorId`. It stores nothing, so the server's state never changes during a run.
-- `Book.author` must go through the framework's batching mechanism (DataLoader or its equivalent) with an asynchronous batch function, so that the 100 authors of the `dataloader` scenario are loaded in one batch rather than 100 lookups. Follow the framework's documentation for how the loader is created and scoped.
+- `Book.author` must go through the framework's batching mechanism (DataLoader or its equivalent) with an asynchronous batch function, so that the 100 authors of the `dataloader` scenario are loaded in one batch rather than 100 lookups. Create one loader per request with within-request caching enabled, following the framework's documentation.
 - Everything else is read straight from memory.
 
 ## Configuration
 
 - Build in release mode and run as a single process.
-- Use the framework's defaults, or the settings its documentation recommends for production. Mention anything that affects the numbers in the `notes` of `server.json`.
-- Turn off request logging, playgrounds and landing pages.
-- Caches the framework enables by default (parsed documents, validation, compiled operations) may stay on. Caching responses or resolver results across requests is not allowed.
+- Configure each server following its framework's documented production best practices so the implementations are as equivalent as each library allows. Mention anything that affects the numbers in the `notes` of `server.json`.
+- Turn off request logging, playgrounds, IDEs and landing pages. Keep introspection consistent across servers.
+- Enable bounded parsed-and-validated document caching (and compiled-operation caching where built in) wherever the framework provides or officially documents it. Caching responses or resolver/DataLoader results across requests is not allowed, nor are client-dependent protocols (such as Automatic Persisted Queries) or third-party query JIT compilers outside the framework's standard execution engine.
 - Do not special-case the benchmark's queries.
 
 ## `server.json`

@@ -5,7 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-async-graphql = { version = "7.2.1", features = ["dataloader"] }
+async-graphql = { version = "7.2.1", features = ["dataloader", "tokio-timer"] }
 async-graphql-axum = "7.2.1"
 axum = "0.8"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

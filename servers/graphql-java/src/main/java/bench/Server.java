@@ -2,9 +2,13 @@ package bench;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 import graphql.ExecutionInput;
 import graphql.ExecutionResult;
 import graphql.GraphQL;
+import graphql.execution.preparsed.PreparsedDocumentEntry;
+import graphql.execution.preparsed.PreparsedDocumentProvider;
 import graphql.schema.GraphQLSchema;
 import graphql.schema.idl.RuntimeWiring;
 import graphql.schema.idl.SchemaGenerator;
@@ -100,7 +104,18 @@ public final class Server {
                         .dataFetcher("books", env -> BOOKS_BY_AUTHOR.get(env.<Author>getSource().number() - 1)))
                 .build();
         GraphQLSchema schema = new SchemaGenerator().makeExecutableSchema(new SchemaParser().parse(reader), wiring);
-        return GraphQL.newGraphQL(schema).build();
+        Cache<String, PreparsedDocumentEntry> documentCache = Caffeine.newBuilder().maximumSize(1000).build();
+        PreparsedDocumentProvider documentProvider = (executionInput, parseAndValidate) -> {
+            String query = executionInput.getQuery();
+            if (query == null) {
+                return CompletableFuture.completedFuture(parseAndValidate.apply(executionInput));
+            }
+            return CompletableFuture.completedFuture(
+                    documentCache.get(query, key -> parseAndValidate.apply(executionInput)));
+        };
+        return GraphQL.newGraphQL(schema)
+                .preparsedDocumentProvider(documentProvider)
+                .build();
     }
 
     @SuppressWarnings("unchecked")

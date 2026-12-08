@@ -5,5 +5,5 @@
   "url": "https://github.com/ChilliCream/graphql-platform",
   "version": { "file": "Server.csproj", "pattern": "HotChocolate.AspNetCore\" Version=\"([^\"]+)\"" },
   "native": { "build": "dotnet publish -c Release -o bin/publish", "start": "dotnet bin/publish/Server.dll" },
-  "notes": "Document and operation caches on (Hot Chocolate default). Cost limits not enforced."
+  "notes": "Document and operation caches on (Hot Chocolate default). Per-request BatchDataLoader. Nitro IDE disabled; cost limits not enforced."
 }

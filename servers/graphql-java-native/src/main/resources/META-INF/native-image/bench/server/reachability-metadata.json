@@ -1,6 +1,30 @@
 {
   "reflection": [
     { "type": "bench.Server$Book", "allDeclaredMethods": true, "allPublicMethods": true, "allDeclaredFields": true },
-    { "type": "bench.Server$Author", "allDeclaredMethods": true, "allPublicMethods": true, "allDeclaredFields": true }
+    { "type": "bench.Server$Author", "allDeclaredMethods": true, "allPublicMethods": true, "allDeclaredFields": true },
+    { "type": "com.github.benmanes.caffeine.cache.BBHeader$ReadAndWriteCounterRef", "fields": [{ "name": "writeCounter" }] },
+    { "type": "com.github.benmanes.caffeine.cache.BBHeader$ReadCounterRef", "fields": [{ "name": "readCounter" }] },
+    { "type": "com.github.benmanes.caffeine.cache.BLCHeader$DrainStatusRef", "fields": [{ "name": "drainStatus" }] },
+    { "type": "com.github.benmanes.caffeine.cache.BaseMpscLinkedArrayQueueColdProducerFields", "fields": [{ "name": "producerLimit" }] },
+    { "type": "com.github.benmanes.caffeine.cache.BaseMpscLinkedArrayQueueConsumerFields", "fields": [{ "name": "consumerIndex" }] },
+    { "type": "com.github.benmanes.caffeine.cache.BaseMpscLinkedArrayQueueProducerFields", "fields": [{ "name": "producerIndex" }] },
+    { "type": "com.github.benmanes.caffeine.cache.BoundedLocalCache", "fields": [{ "name": "refreshes" }] },
+    { "type": "com.github.benmanes.caffeine.cache.PS", "fields": [{ "name": "key" }, { "name": "value" }] },
+    { "type": "com.github.benmanes.caffeine.cache.PSMS", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    {
+      "type": "com.github.benmanes.caffeine.cache.SSMS",
+      "fields": [{ "name": "FACTORY" }, { "name": "maximum" }, { "name": "weightedSize" }],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "com.github.benmanes.caffeine.cache.Caffeine",
+            "com.github.benmanes.caffeine.cache.AsyncCacheLoader",
+            "boolean"
+          ]
+        }
+      ]
+    },
+    { "type": "com.github.benmanes.caffeine.cache.StripedBuffer", "fields": [{ "name": "tableBusy" }] }
   ]
 }

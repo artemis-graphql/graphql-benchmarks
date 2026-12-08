@@ -8,5 +8,5 @@
     "build": "test -d .venv || python3 -m venv .venv; .venv/bin/python -m pip install -q -r requirements.txt",
     "start": ".venv/bin/python server.py"
   },
-  "notes": "Single process, one event loop."
+  "notes": "Single process, one event loop. Built-in ParserCache and ValidationCache extensions on (bounded LRU). One DataLoader per request."
 }

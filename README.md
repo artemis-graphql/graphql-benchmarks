@@ -10,21 +10,21 @@ Inspired by the [Federation Gateway Audit](https://github.com/graphql-hive/feder
 
 | Server | Language | Hello | Single object | List of 100 | List of 1,000 | Nested lists | DataLoader | Fragments and directives | Mutation |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
-| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 53,945 | 50,915 | 21,444 | 3,628 | 6,564 | 10,380 | 21,835 | 50,480 |
-| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 36,537 | 34,550 | 16,025 | 2,335 | 5,867 | 3,618 | 9,569 | 24,866 |
-| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 35,391 | 27,094 | 8,334 | 1,456 | 3,248 | 6,791 | 8,552 | 23,600 |
-| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 52,404 | 41,215 | 7,151 | 831 | 2,663 | 4,131 | 8,225 | 32,532 |
-| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 47,870 | 41,677 | 6,283 | 772 | 1,925 | 2,190 | 4,158 | 34,928 |
-| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 28,068 | 21,127 | 7,745 | 1,114 | 2,039 | 3,985 | 5,987 | 18,305 |
-| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 27,754 | 18,908 | 5,435 | 886 | 1,930 | 4,382 | 5,526 | 16,060 |
-| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 14,205 | 12,757 | 6,468 | 1,400 | 2,981 | 4,939 | 6,121 | 10,989 |
-| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 12,111 | 11,218 | 5,638 | 1,163 | 2,394 | 4,212 | 5,218 | 9,631 |
-| [gqlgen](https://github.com/99designs/gqlgen) | Go | 42,164 | 35,136 | 3,055 | 307 | 659 | 1,759 | 4,185 | 22,152 |
-| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 15,680 | 12,699 | 2,330 | 294 | 776 | 2,196 | 3,673 | 11,277 |
-| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 15,958 | 12,784 | 2,408 | 305 | 773 | 2,086 | 3,388 | 10,782 |
-| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 1,829 | 881 | 420 | 66 | 154 | 235 | 236 | 745 |
+| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 22,199 | 21,503 | 10,817 | 2,150 | 3,674 | 5,621 | 9,458 | 19,115 |
+| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 15,432 | 14,111 | 7,238 | 1,221 | 2,932 | 2,118 | 4,616 | 10,594 |
+| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 16,468 | 15,186 | 4,325 | 729 | 1,612 | 3,625 | 5,734 | 13,954 |
+| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 19,701 | 16,182 | 4,933 | 528 | 1,881 | 2,192 | 4,086 | 13,358 |
+| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 12,390 | 11,602 | 3,991 | 633 | 1,223 | 2,735 | 4,090 | 9,596 |
+| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 20,510 | 17,284 | 3,648 | 516 | 1,225 | 1,369 | 2,214 | 13,638 |
+| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 12,108 | 10,979 | 2,905 | 461 | 1,072 | 2,430 | 3,847 | 9,533 |
+| [gqlgen](https://github.com/99designs/gqlgen) | Go | 17,067 | 14,212 | 1,679 | 205 | 449 | 1,137 | 2,344 | 12,250 |
+| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 5,153 | 4,713 | 2,585 | 620 | 1,320 | 2,153 | 2,546 | 4,243 |
+| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 4,255 | 4,068 | 2,375 | 558 | 1,095 | 1,874 | 2,298 | 3,622 |
+| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 5,668 | 4,939 | 1,146 | 156 | 398 | 1,119 | 1,738 | 4,510 |
+| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 4,956 | 4,392 | 1,229 | 168 | 431 | 1,077 | 1,641 | 3,960 |
+| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 2,634 | 2,123 | 293 | 35 | 81 | 143 | 270 | 1,533 |
 
-Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Each server first takes 5s of discarded load on every scenario. Measured 2026-12-08 on AMD EPYC 9V45 96-Core Processor (4 cores, 16 GB, linux/x64) at commit `b7235d5`.
+Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Each server first takes 5s of discarded load on every scenario. Measured 2026-12-08 on AMD EPYC 7763 64-Core Processor (4 cores, 16 GB, linux/x64) at commit `1c1ea41`.
 
 [Full report with latency, memory, startup and warm-up](./REPORT.md)
 
@@ -53,6 +53,37 @@ Requests per second, higher is better. 50 concurrent connections for 15s after a
 Some servers are measured on a second runtime as well: Apollo Server and GraphQL Yoga on [Bun](https://bun.sh) next to Node.js, and GraphQL Java compiled ahead of time with [Oracle GraalVM](https://www.graalvm.org) native-image next to the JVM. Each variant is a server of its own with the same schema, data and resolvers as the original, so the two rows can be compared directly.
 
 A benchmark of a GraphQL library is also a benchmark of the HTTP stack it is served with, so the stack is always listed next to the result.
+
+## Best practices
+
+These benchmarks compare each server assuming **production best practices** are followed, with implementations kept as equivalent as each framework allows. Measuring unconfigured defaults would penalize libraries whose production features are opt-in (such as GraphQL Java's `PreparsedDocumentProvider` or Strawberry's cache extensions) against libraries that turn them on automatically.
+
+**Enabled across servers where the framework supports or documents it:**
+
+- **Bounded document caching (parse & validation)**: Avoids re-parsing and re-validating repeated query documents while bounding memory for public endpoints. Enabled by default in Apollo Server, GraphQL Yoga, Artemis, and Hot Chocolate (which also caches compiled operations); explicitly configured in gqlgen, GraphQL Java, GraphQL Java (native), Spring for GraphQL, and Strawberry. Frameworks without a built-in general document cache (`async-graphql` and Juniper) run without one.
+- **Per-request DataLoader with in-request caching**: Every server creates a fresh DataLoader per request with within-request key deduplication enabled (never shared across requests), using each framework's documented batching strategy.
+- **Production builds and runtime settings**: Release/AOT builds (thin LTO and single codegen unit in Rust, static release binary in Go, `Release` with Server GC and Tiered PGO in .NET, `NODE_ENV=production` in Node.js/Bun, `uvloop` and `httptools` in Python), Java 25 virtual threads, `tokio-timer` for `async-graphql`, and `runtime-tokio` for Juniper's `dataloader` crate so neither spawns a second async runtime alongside Tokio.
+- **Development tooling off, introspection consistent**: Request logging, playgrounds/IDEs (GraphiQL, Nitro, Apollo landing page) and startup banners are disabled; introspection is kept enabled consistently across all servers.
+
+**Not allowed (excluded from all servers):**
+
+- Response caching or cross-request resolver/DataLoader caching.
+- Client-dependent protocols such as Automatic Persisted Queries (APQ) or trusted documents.
+- Third-party execution compilers outside the library's standard engine (such as `graphql-jit`).
+- Special-casing the benchmark's queries.
+
+| Server | Document cache | DataLoader | Production settings |
+| :-- | :-- | :-- | :-- |
+| Apollo Server (Node / Bun) | Built-in `documentStore` (default) | Per-request `dataloader`, cached, microtask | `NODE_ENV=production`, landing page off, introspection on |
+| Artemis | Built-in `DocumentCache` (default) | Per-request `BatchLoader`, cached, level-dispatched | Release build (`lto = "thin"`, `codegen-units = 1`) |
+| async-graphql | None built-in (APQ only) | Per-request `DataLoader` (`HashMapCache`), `tokio-timer`, 1 ms delay | Release build (`lto = "thin"`, `codegen-units = 1`) |
+| gqlgen | Built-in LRU (`1,000` entries) | Per-request `dataloadgen`, cached, 1 ms wait | Static release binary (`CGO_ENABLED=0`), introspection on |
+| GraphQL Java (JVM / native) | Caffeine `PreparsedDocumentProvider` (`1,000` entries) | Per-request `DataLoaderRegistry`, cached, auto-dispatched | Virtual threads, `slf4j-nop`, banner off (G1 GC on native Linux) |
+| GraphQL Yoga (Node / Bun) | Built-in `parserAndValidationCache` (default) | Per-request `dataloader`, cached, microtask | `NODE_ENV=production`, GraphiQL/landing page/logging off |
+| Hot Chocolate | Built-in document + operation caches (default) | Per-request `BatchDataLoader`, cached, scheduler-dispatched | Release, Server GC, Tiered PGO, Nitro IDE off, logging off, cost limits off |
+| Juniper | None built-in | Per-request `dataloader::cached::Loader` (`runtime-tokio`), yield-batched | Release build (`lto = "thin"`, `codegen-units = 1`) |
+| Spring for GraphQL | Caffeine `PreparsedDocumentProvider` (`1,000` entries) | Per-request `@BatchMapping` DataLoader, cached | Spring Boot 4.2, virtual threads, banner off, `WARN` logging |
+| Strawberry | Built-in `ParserCache` + `ValidationCache` (bounded LRU) | Per-request `DataLoader`, cached, event-loop tick | `uvicorn[standard]` (`uvloop`, `httptools`), IDE and access log off |
 
 ## Scenarios
 
@@ -83,8 +114,8 @@ For every server, the runner:
 
 Things to keep in mind when reading the numbers:
 
-- Each server runs as one process with the configuration its documentation recommends. Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
-- Caches that a framework turns on by default, such as parsed-document caches, stay on. Response caching is not allowed. Each server's notes in the report say what applies.
+- Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
+- Bounded parsed-document caches are enabled wherever a framework provides or documents one; response caching and cross-request resolver caching are not allowed. Each server's notes in the report say what applies.
 - The load generator runs on the same machine as the server. On a small machine the fastest servers can be limited by k6 rather than by themselves.
 - Hosted CI runners are noisy. Use them to compare servers within one run, not across runs.
 
