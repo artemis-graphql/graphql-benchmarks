@@ -45,8 +45,9 @@ function summaryTable(results: Results): string {
 function settings(results: Results): string {
   const { meta } = results;
   const limits = meta.runtime === "docker" ? `, each server limited to ${meta.cpus} CPUs and ${meta.memory} of memory` : "";
+  const pinning = meta.cpuset ? ` (server on CPUs ${meta.cpuset.server}, k6 on ${meta.cpuset.k6})` : "";
   return (
-    `Requests per second, higher is better. ${meta.vus} concurrent connections for ${meta.duration} after a ${meta.warmup} warm-up${limits}. ${meta.serverWarmup && !/^0+[a-z]*$/.test(meta.serverWarmup) ? `Each server first takes ${meta.serverWarmup} of discarded load on every scenario. ` : ""}` +
+    `Requests per second, higher is better. ${meta.vus} concurrent connections for ${meta.duration} after a ${meta.warmup} warm-up${limits}${pinning}. ${meta.serverWarmup && !/^0+[a-z]*$/.test(meta.serverWarmup) ? `Each server first takes ${meta.serverWarmup} of discarded load on every scenario. ` : ""}` +
     `Measured ${meta.date.slice(0, 10)} on ${meta.host.cpu} (${meta.host.cores} cores, ${meta.host.memoryGb} GB, ${meta.host.platform}/${meta.host.arch})` +
     `${meta.commit ? ` at commit \`${meta.commit}\`` : ""}.`
   );

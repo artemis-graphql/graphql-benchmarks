@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, openSync, readdirSync, readFileSync } from "node
 import { request } from "node:http";
 import { connect } from "node:net";
 import { join, resolve } from "node:path";
+import { activePin } from "./pin.ts";
 
 export const ROOT = resolve(import.meta.dirname, "..");
 export const SERVERS_DIR = join(ROOT, "servers");
@@ -185,9 +186,13 @@ export async function start(server: ServerDef, options: RunOptions, startTimeout
     // It is only reliable on Linux, so other platforms publish the port.
     const network =
       process.platform === "linux" ? ["--network", "host"] : ["--publish", `127.0.0.1:${port}:${port}`];
+    // When pinned, --cpuset-cpus replaces --cpus so the container gets dedicated
+    // CPUs without CFS quota bursts.
+    const serverCpus = activePin()?.server;
+    const cpuLimit = serverCpus ? ["--cpuset-cpus", serverCpus] : ["--cpus", options.cpus];
     const args = [
       "run", "--detach", "--name", container(server), ...network,
-      "--cpus", options.cpus, "--memory", options.memory,
+      ...cpuLimit, "--memory", options.memory,
       "--env", `PORT=${port}`, image(server),
     ];
     const result = spawnSync("docker", args, { stdio: ["ignore", log, log] });

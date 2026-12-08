@@ -25,6 +25,7 @@ jobs:
           node-version-file: .node-version
       - run: node bench/cli.ts schema
       - run: node bench/cli.ts list
+      - run: node --test bench/
       - id: servers
         run: echo "servers=$(ls servers | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
 
