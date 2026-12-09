@@ -10,21 +10,21 @@ Inspired by the [Federation Gateway Audit](https://github.com/graphql-hive/feder
 
 | Server | Language | Hello | Single object | List of 100 | List of 1,000 | Nested lists | DataLoader | Fragments and directives | Mutation |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
-| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 22,199 | 21,503 | 10,817 | 2,150 | 3,674 | 5,621 | 9,458 | 19,115 |
-| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 15,432 | 14,111 | 7,238 | 1,221 | 2,932 | 2,118 | 4,616 | 10,594 |
-| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 16,468 | 15,186 | 4,325 | 729 | 1,612 | 3,625 | 5,734 | 13,954 |
-| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 19,701 | 16,182 | 4,933 | 528 | 1,881 | 2,192 | 4,086 | 13,358 |
-| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 12,390 | 11,602 | 3,991 | 633 | 1,223 | 2,735 | 4,090 | 9,596 |
-| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 20,510 | 17,284 | 3,648 | 516 | 1,225 | 1,369 | 2,214 | 13,638 |
-| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 12,108 | 10,979 | 2,905 | 461 | 1,072 | 2,430 | 3,847 | 9,533 |
-| [gqlgen](https://github.com/99designs/gqlgen) | Go | 17,067 | 14,212 | 1,679 | 205 | 449 | 1,137 | 2,344 | 12,250 |
-| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 5,153 | 4,713 | 2,585 | 620 | 1,320 | 2,153 | 2,546 | 4,243 |
-| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 4,255 | 4,068 | 2,375 | 558 | 1,095 | 1,874 | 2,298 | 3,622 |
-| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 5,668 | 4,939 | 1,146 | 156 | 398 | 1,119 | 1,738 | 4,510 |
-| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 4,956 | 4,392 | 1,229 | 168 | 431 | 1,077 | 1,641 | 3,960 |
-| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 2,634 | 2,123 | 293 | 35 | 81 | 143 | 270 | 1,533 |
+| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 33,960 | 33,874 | 20,411 | 2,415 | 4,718 | 9,002 | 19,362 | 34,324 |
+| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 32,048 | 32,480 | 13,685 | 1,605 | 4,315 | 2,925 | 7,710 | 29,280 |
+| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 33,064 | 32,721 | 7,728 | 857 | 2,169 | 5,336 | 10,850 | 32,439 |
+| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 35,086 | 35,293 | 7,112 | 741 | 1,989 | 2,991 | 6,864 | 19,421 |
+| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 31,783 | 29,069 | 6,693 | 775 | 1,648 | 3,577 | 6,180 | 20,903 |
+| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 15,313 | 14,138 | 6,053 | 1,073 | 2,402 | 4,289 | 5,307 | 11,935 |
+| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 30,625 | 27,417 | 4,131 | 482 | 1,192 | 2,978 | 5,866 | 23,788 |
+| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 33,800 | 34,176 | 4,660 | 490 | 1,265 | 1,460 | 2,515 | 29,666 |
+| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 14,318 | 12,803 | 5,022 | 815 | 1,856 | 3,666 | 4,467 | 10,786 |
+| [gqlgen](https://github.com/99designs/gqlgen) | Go | 33,465 | 32,277 | 2,392 | 222 | 504 | 1,370 | 3,446 | 24,328 |
+| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 24,311 | 21,539 | 2,123 | 266 | 673 | 2,006 | 3,520 | 19,147 |
+| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 22,721 | 18,378 | 2,300 | 321 | 788 | 1,937 | 3,152 | 14,842 |
+| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 6,478 | 4,598 | 471 | 53 | 130 | 204 | 457 | 2,854 |
 
-Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory. Each server first takes 5s of discarded load on every scenario. Measured 2026-12-08 on AMD EPYC 7763 64-Core Processor (4 cores, 16 GB, linux/x64) at commit `1c1ea41`.
+Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory (server on CPUs 0,2, k6 on 1,3). Each server first takes 5s of discarded load on every scenario. Measured 2026-12-08 on Intel(R) Xeon(R) 6975P-C (4 cores, 15 GB, linux/x64) at commit `080947c`.
 
 [Full report with latency, memory, startup and warm-up](./REPORT.md)
 
@@ -116,7 +116,7 @@ Things to keep in mind when reading the numbers:
 
 - Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given. The report includes CPU time per request and average cores used so servers can be compared per core as well as by total throughput.
 - Bounded parsed-document caches are enabled wherever a framework provides or documents one; response caching and cross-request resolver caching are not allowed. Each server's notes in the report say what applies.
-- The load generator runs on the same machine as the server. On a small machine the fastest servers can be limited by k6 rather than by themselves.
+- The load generator runs on the same machine as the server. On Linux, when the machine has enough cores, the server and k6 are pinned to separate CPUs (avoiding shared physical cores where possible); on a small machine the fastest servers can still be limited by k6 rather than by themselves.
 - Hosted CI runners are noisy. Use them to compare servers within one run, not across runs.
 
 The full rules are in [docs/SPEC.md](./docs/SPEC.md).
@@ -132,7 +132,7 @@ node bench/cli.ts run                            # the full benchmark, writes re
 node bench/cli.ts report                         # regenerate REPORT.md and the table above
 ```
 
-Narrow a run with `--server` and `--scenario`, and tune it with `--vus`, `--duration`, `--warmup`, `--server-warmup`, `--cpus` and `--memory`:
+Narrow a run with `--server` and `--scenario`, and tune it with `--vus`, `--duration`, `--warmup`, `--server-warmup`, `--cpus`, `--memory` and `--no-pin` (to turn off Linux CPU pinning between the server and k6):
 
 ```bash
 node bench/cli.ts run --server async-graphql,juniper --scenario hello,list-1000 --duration 30s
