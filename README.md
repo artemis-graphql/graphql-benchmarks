@@ -10,21 +10,21 @@ Inspired by the [Federation Gateway Audit](https://github.com/graphql-hive/feder
 
 | Server | Language | Hello | Single object | List of 100 | List of 1,000 | Nested lists | DataLoader | Fragments and directives | Mutation |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: |
-| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 33,770 | 33,571 | 22,620 | 3,094 | 5,904 | 10,898 | 22,599 | 33,677 |
-| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 33,264 | 34,755 | 16,015 | 1,839 | 5,059 | 3,009 | 8,759 | 31,633 |
-| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 35,306 | 34,627 | 9,073 | 1,083 | 2,763 | 6,488 | 12,439 | 33,484 |
-| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 32,750 | 32,626 | 8,033 | 985 | 2,641 | 3,515 | 7,804 | 18,802 |
-| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 32,832 | 31,519 | 8,356 | 871 | 1,826 | 4,061 | 7,783 | 24,778 |
-| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 19,568 | 18,406 | 7,596 | 1,441 | 3,275 | 5,192 | 7,143 | 15,165 |
-| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 34,746 | 33,926 | 5,526 | 591 | 1,574 | 4,272 | 8,248 | 29,581 |
-| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 17,165 | 15,733 | 7,045 | 1,244 | 2,877 | 5,102 | 5,958 | 13,151 |
-| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 35,014 | 34,674 | 5,846 | 618 | 1,576 | 2,162 | 3,856 | 34,458 |
-| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 24,662 | 20,768 | 2,432 | 275 | 747 | 2,160 | 3,770 | 17,130 |
-| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 23,416 | 17,934 | 2,367 | 272 | 692 | 2,420 | 4,114 | 17,055 |
-| [gqlgen](https://github.com/99designs/gqlgen) | Go | 33,696 | 29,156 | 2,014 | 191 | 453 | 1,271 | 3,053 | 23,191 |
-| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 7,706 | 5,708 | 595 | 65 | 166 | 238 | 589 | 3,672 |
+| [Artemis](https://github.com/artemis-graphql/graphql) | Rust | 33,960 | 33,874 | 20,411 | 2,415 | 4,718 | 9,002 | 19,362 | 34,324 |
+| [Hot Chocolate](https://github.com/ChilliCream/graphql-platform) | C# | 32,048 | 32,480 | 13,685 | 1,605 | 4,315 | 2,925 | 7,710 | 29,280 |
+| [GraphQL Java](https://github.com/graphql-java/graphql-java) | Java | 33,064 | 32,721 | 7,728 | 857 | 2,169 | 5,336 | 10,850 | 32,439 |
+| [async-graphql](https://github.com/async-graphql/async-graphql) | Rust | 35,086 | 35,293 | 7,112 | 741 | 1,989 | 2,991 | 6,864 | 19,421 |
+| [Spring for GraphQL](https://github.com/spring-projects/spring-graphql) | Java | 31,783 | 29,069 | 6,693 | 775 | 1,648 | 3,577 | 6,180 | 20,903 |
+| [GraphQL Yoga (Bun)](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 15,313 | 14,138 | 6,053 | 1,073 | 2,402 | 4,289 | 5,307 | 11,935 |
+| [GraphQL Java (GraalVM native image)](https://github.com/graphql-java/graphql-java) | Java | 30,625 | 27,417 | 4,131 | 482 | 1,192 | 2,978 | 5,866 | 23,788 |
+| [Juniper](https://github.com/graphql-rust/juniper) | Rust | 33,800 | 34,176 | 4,660 | 490 | 1,265 | 1,460 | 2,515 | 29,666 |
+| [GraphQL Yoga](https://github.com/graphql-hive/graphql-yoga) | JavaScript | 14,318 | 12,803 | 5,022 | 815 | 1,856 | 3,666 | 4,467 | 10,786 |
+| [gqlgen](https://github.com/99designs/gqlgen) | Go | 33,465 | 32,277 | 2,392 | 222 | 504 | 1,370 | 3,446 | 24,328 |
+| [Apollo Server (Bun)](https://github.com/apollographql/apollo-server) | JavaScript | 24,311 | 21,539 | 2,123 | 266 | 673 | 2,006 | 3,520 | 19,147 |
+| [Apollo Server](https://github.com/apollographql/apollo-server) | JavaScript | 22,721 | 18,378 | 2,300 | 321 | 788 | 1,937 | 3,152 | 14,842 |
+| [Strawberry](https://github.com/strawberry-graphql/strawberry) | Python | 6,478 | 4,598 | 471 | 53 | 130 | 204 | 457 | 2,854 |
 
-Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory (server on CPUs 0-1, k6 on 2-3). Each server first takes 5s of discarded load on every scenario. Measured 2026-12-08 on AMD EPYC 9V45 96-Core Processor (4 cores, 16 GB, linux/x64) at commit `39af753`.
+Requests per second, higher is better. 50 concurrent connections for 15s after a 5s warm-up, each server limited to 2 CPUs and 2g of memory (server on CPUs 0,2, k6 on 1,3). Each server first takes 5s of discarded load on every scenario. Measured 2026-12-08 on Intel(R) Xeon(R) 6975P-C (4 cores, 15 GB, linux/x64) at commit `080947c`.
 
 [Full report with latency, memory, startup and warm-up](./REPORT.md)
 
@@ -110,11 +110,11 @@ For every server, the runner:
 4. Starts it once more for the scenarios. Sends each scenario once and compares the response with the expected data. A server that returns anything else is reported as `invalid` and is not measured for that scenario.
 5. Puts 5 seconds of discarded load on every scenario, so that runtimes with a JIT compiler reach a steady state before anything is measured.
 6. Warms each scenario up for another 5 seconds, then measures it for 15 seconds with [k6](https://k6.io) using 50 concurrent connections that send requests back to back. Every response is checked during the run.
-7. Records requests per second, latency percentiles, the share of failed requests, and the server's memory use.
+7. Records requests per second, latency percentiles, the share of failed requests, the server's CPU time (CPU milliseconds per request and average cores used over the 15-second window, read from the container's cumulative CPU counter in Docker or the process group natively), and its memory use.
 
 Things to keep in mind when reading the numbers:
 
-- Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given.
+- Each server runs as one process configured with its framework's documented production best practices (see [Best practices](#best-practices)). Node.js, Bun and Python servers therefore use a single core, while the Rust, Go, JVM and .NET servers use every core they are given. The report includes CPU time per request and average cores used so servers can be compared per core as well as by total throughput.
 - Bounded parsed-document caches are enabled wherever a framework provides or documents one; response caching and cross-request resolver caching are not allowed. Each server's notes in the report say what applies.
 - The load generator runs on the same machine as the server. On Linux, when the machine has enough cores, the server and k6 are pinned to separate CPUs (avoiding shared physical cores where possible); on a small machine the fastest servers can still be limited by k6 rather than by themselves.
 - Hosted CI runners are noisy. Use them to compare servers within one run, not across runs.

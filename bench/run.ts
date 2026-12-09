@@ -32,6 +32,10 @@ export interface ScenarioResult extends Partial<LoadResult> {
   error?: string;
   /** Server memory right after the measured window, MiB. */
   memoryMb?: number;
+  /** Server CPU time per request over the measured window, ms. */
+  cpuMsPerRequest?: number;
+  /** Average server CPU cores used over the measured window. */
+  cpuCores?: number;
 }
 
 export interface ServerResult {
@@ -177,15 +181,30 @@ async function benchServer(server: ServerDef, scenarios: Scenario[], options: Be
       try {
         const load = { url: running.url, vus: options.vus, ...validated };
         runLoad({ ...load, duration: options.warmup });
-        const measured = roundLoad(runLoad({ ...load, duration: options.duration }));
+        const cpuBefore = await running.cpuMs();
+        const raw = runLoad({ ...load, duration: options.duration });
+        const cpuAfter = await running.cpuMs();
+        const measured = roundLoad(raw);
         const memoryMb = running.memoryMb();
+        const cpuDeltaMs =
+          cpuBefore !== undefined && cpuAfter !== undefined && cpuAfter >= cpuBefore ? cpuAfter - cpuBefore : undefined;
+        const cpuMsPerRequest =
+          cpuDeltaMs !== undefined && raw.requests > 0 ? Math.round((cpuDeltaMs / raw.requests) * 1e4) / 1e4 : undefined;
+        const cpuCores =
+          cpuDeltaMs !== undefined && raw.durationMs > 0 ? Math.round((cpuDeltaMs / raw.durationMs) * 1e3) / 1e3 : undefined;
         result.scenarios[scenario.name] = {
           status: "ok",
           ...measured,
           memoryMb: memoryMb === undefined ? undefined : Math.round(memoryMb),
+          cpuMsPerRequest,
+          cpuCores,
         };
         const failures = measured.failRate > 0 ? `  ${(measured.failRate * 100).toFixed(2)}% failed` : "";
-        console.log(`${Math.round(measured.rps).toLocaleString("en-US").padStart(9)} req/s  p99 ${measured.latency.p99} ms${failures}`);
+        const cpu =
+          cpuMsPerRequest !== undefined && cpuCores !== undefined
+            ? `  ${cpuMsPerRequest.toFixed(cpuMsPerRequest < 1 ? 3 : 2)} ms CPU/req (${cpuCores.toFixed(2)} cores)`
+            : "";
+        console.log(`${Math.round(measured.rps).toLocaleString("en-US").padStart(9)} req/s  p99 ${measured.latency.p99} ms${cpu}${failures}`);
       } catch (error) {
         result.scenarios[scenario.name] = { status: "error", error: (error as Error).message };
         console.log(`ERROR  ${(error as Error).message}`);

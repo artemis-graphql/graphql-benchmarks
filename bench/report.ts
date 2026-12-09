@@ -9,6 +9,13 @@ const END = "<!-- results:end -->";
 
 const int = (n: number) => Math.round(n).toLocaleString("en-US");
 const ms = (n: number) => (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2));
+const cpuMs = (n: number) => (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n >= 1 ? n.toFixed(2) : n.toFixed(3));
+const cores = (n: number) => n.toFixed(2);
+
+const hasCpuData = (results: Results) =>
+  results.servers.some((server) =>
+    Object.values(server.scenarios).some((s) => s.cpuMsPerRequest !== undefined || s.cpuCores !== undefined),
+  );
 
 function table(header: string[], rows: string[][], align: string[]): string {
   const line = (cells: string[]) => `| ${cells.join(" | ")} |`;
@@ -53,9 +60,73 @@ function settings(results: Results): string {
   );
 }
 
+function cpuCell(server: ServerResult, scenario: ScenarioResult | undefined): string {
+  if (server.status !== "ok" || !scenario) return "—";
+  if (scenario.status === "invalid") return "invalid";
+  if (scenario.status === "error" || scenario.rps === undefined) return "error";
+  if (scenario.cpuMsPerRequest === undefined) return "—";
+  return cpuMs(scenario.cpuMsPerRequest) + (scenario.failRate ? " ⚠️" : "");
+}
+
+function coresCell(server: ServerResult, scenario: ScenarioResult | undefined): string {
+  if (server.status !== "ok" || !scenario) return "—";
+  if (scenario.status === "invalid") return "invalid";
+  if (scenario.status === "error" || scenario.rps === undefined) return "error";
+  if (scenario.cpuCores === undefined) return "—";
+  return cores(scenario.cpuCores);
+}
+
+/** Geometric mean of CPU ms per request over the scenarios a server completed (lower is better). */
+function cpuScore(server: ServerResult, scenarioNames: string[]): number {
+  const costs = scenarioNames.map((name) => server.scenarios[name]?.cpuMsPerRequest ?? 0);
+  if (costs.some((cost) => cost <= 0)) return Infinity;
+  return Math.exp(costs.reduce((sum, cost) => sum + Math.log(cost), 0) / costs.length);
+}
+
+function cpuSection(results: Results): string[] {
+  if (!hasCpuData(results)) return [];
+  const names = results.scenarios.map((scenario) => scenario.name);
+  const titles = results.scenarios.map((scenario) => scenario.title);
+  const align = [":--", ":--", ...names.map(() => "--:")];
+  const servers = [...results.servers].sort(
+    (a, b) => cpuScore(a, names) - cpuScore(b, names) || score(b, names) - score(a, names),
+  );
+  const limit = results.meta.runtime === "docker" ? ` Each container is limited to ${results.meta.cpus} CPUs.` : "";
+  return [
+    "",
+    "## CPU time",
+    "",
+    table(
+      ["Server", "Language", ...titles],
+      servers.map((server) => [link(server), server.language, ...names.map((name) => cpuCell(server, server.scenarios[name]))]),
+      align,
+    ),
+    "",
+    "Server CPU milliseconds per request over the measured window, lower is better. " +
+      "Servers are ordered by the geometric mean of their CPU time per request across all scenarios. " +
+      "Unlike throughput, CPU time per request stays comparable across single-core and multi-core servers and when the load generator is the bottleneck.",
+    "",
+    "### Cores used",
+    "",
+    table(
+      ["Server", "Language", ...titles],
+      servers.map((server) => [link(server), server.language, ...names.map((name) => coresCell(server, server.scenarios[name]))]),
+      align,
+    ),
+    "",
+    `Average CPU cores used by each server during each scenario's measured window (CPU time divided by window duration).${limit}`,
+  ];
+}
+
 export function readmeBlock(results: Results): string {
-  const cold = results.servers.some((server) => server.startup || server.warm) ? ", startup and warm-up" : " and memory";
-  return `${summaryTable(results)}\n\n${settings(results)}\n\n[Full report with latency${cold === " and memory" ? cold : `, memory${cold}`}](./REPORT.md)`;
+  const parts = [
+    ...(hasCpuData(results) ? ["CPU time"] : []),
+    "latency",
+    "memory",
+    ...(results.servers.some((server) => server.startup || server.warm) ? ["startup", "warm-up"] : []),
+  ];
+  const list = `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+  return `${summaryTable(results)}\n\n${settings(results)}\n\n[Full report with ${list}](./REPORT.md)`;
 }
 
 const measured = <T extends object>(value: T | { error: string } | undefined): T | undefined =>
@@ -210,6 +281,7 @@ export function renderReport(results: Results): string {
     "",
     "Servers are ordered by the geometric mean of their requests per second across all scenarios. " +
       "`invalid` means the server returned a wrong response and was not measured; ⚠️ means some requests failed under load.",
+    ...cpuSection(results),
     "",
     "## Servers",
     "",
@@ -229,9 +301,14 @@ export function renderReport(results: Results): string {
 
     out.push("", `### ${scenario.title}`, "", scenario.description, "");
     if (measured.length) {
+      const showCpu = measured.some(
+        (server) =>
+          server.scenarios[scenario.name].cpuMsPerRequest !== undefined ||
+          server.scenarios[scenario.name].cpuCores !== undefined,
+      );
       out.push(
         table(
-          ["Server", "Requests/s", "Relative", "p50", "p95", "p99", "Max", "Failed", "Memory"],
+          ["Server", "Requests/s", "Relative", "p50", "p95", "p99", "Max", "Failed", ...(showCpu ? ["CPU/req", "Cores"] : []), "Memory"],
           measured.map((server) => {
             const s = server.scenarios[scenario.name];
             const latency = s.latency!;
@@ -244,10 +321,16 @@ export function renderReport(results: Results): string {
               `${ms(latency.p99)} ms`,
               `${ms(latency.max)} ms`,
               s.failRate ? `${(s.failRate * 100).toFixed(2)}%` : "0",
+              ...(showCpu
+                ? [
+                    s.cpuMsPerRequest === undefined ? "" : `${cpuMs(s.cpuMsPerRequest)} ms`,
+                    s.cpuCores === undefined ? "" : cores(s.cpuCores),
+                  ]
+                : []),
               s.memoryMb === undefined ? "" : `${int(s.memoryMb)} MiB`,
             ];
           }),
-          [":--", "--:", "--:", "--:", "--:", "--:", "--:", "--:", "--:"],
+          [":--", "--:", "--:", "--:", "--:", "--:", "--:", "--:", ...(showCpu ? ["--:", "--:"] : []), "--:"],
         ),
       );
     }
