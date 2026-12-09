@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { renderComparison } from "./compare.ts";
 import {
   buildTopology,
   describePinning,
@@ -225,7 +226,7 @@ test("planPinning handles every fallback reason and active output", () => {
   );
 });
 
-test("report renders cpuset when present and stay unchanged when absent", () => {
+test("report and compare render cpuset when present and stay unchanged when absent", () => {
   const sample: Results = {
     meta: {
       date: "2026-12-08T00:00:00.000Z",
@@ -269,4 +270,7 @@ test("report renders cpuset when present and stay unchanged when absent", () => 
   const withPin = readmeBlock(pinned);
   assert.ok(withPin.includes("each server limited to 2 CPUs and 2g of memory (server on CPUs 0,2, k6 on 1,3)."));
   assert.ok(renderReport(pinned).includes("(server on CPUs 0,2, k6 on 1,3)"));
+
+  assert.ok(!renderComparison(sample, sample).includes("different settings"));
+  assert.ok(renderComparison(sample, pinned).includes("`cpuset` unset → server 0,2, k6 1,3"));
 });

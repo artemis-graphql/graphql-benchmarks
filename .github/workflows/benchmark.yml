@@ -39,6 +39,8 @@ on:
 
 permissions:
   contents: write
+  # For the comment that compares the results with the base branch.
+  pull-requests: write
 
 jobs:
   benchmark:
@@ -52,7 +54,9 @@ jobs:
       group: ${{ github.event.action == 'labeled' && format('benchmark-unused-{0}', github.run_id) || format('benchmark-{0}', github.event.pull_request.number || github.ref) }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # The full run takes about 80 minutes, and the A/B of the servers a pull
+    # request changes up to 45 more.
+    timeout-minutes: 150
     env:
       SERVERS: ${{ inputs.servers }}
       SCENARIOS: ${{ inputs.scenarios }}
@@ -83,12 +87,80 @@ jobs:
           node bench/cli.ts report
           cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
 
+      # Fetch the merge-base commit so both the A/B run and the cross-run
+      # comparison measure against the commit the pull request branched off.
+      - name: Fetch base commit
+        id: base
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$(git rev-parse HEAD)" --jq .merge_base_commit.sha)
+          git fetch --quiet --depth=1 origin "$base"
+          git diff --name-only "$base" HEAD > "$RUNNER_TEMP/changed.txt"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      # Interleaved A/B of every server the pull request changes against its
+      # version at the merge-base, on this same runner. Skipped automatically
+      # when the harness itself changed; capped and non-fatal so it never stops
+      # the full run's results from being published. Results are written after
+      # each server, so a run that hits the cap keeps the servers it finished.
+      - name: A/B changed servers
+        if: github.event_name == 'pull_request' && steps.base.outputs.sha != ''
+        continue-on-error: true
+        timeout-minutes: 45
+        env:
+          MERGE_BASE: ${{ steps.base.outputs.sha }}
+        run: |
+          trap 'git worktree remove --force "$RUNNER_TEMP/base" 2>/dev/null || true' EXIT
+          git worktree add --quiet --detach "$RUNNER_TEMP/base" "$MERGE_BASE"
+          node bench/cli.ts ab --base "$RUNNER_TEMP/base" --changed "$RUNNER_TEMP/changed.txt" --vus "$VUS"
+
       - uses: actions/upload-artifact@v7
         with:
           name: benchmark-results
           path: |
             results/
             REPORT.md
+
+      # A comment on the pull request with the A/B results (when available) and
+      # the change in requests per second against the base branch's results, as
+      # they were at the commit the pull request branched off. One comment per
+      # pull request, updated by each run. A fork's token cannot comment, so its
+      # comparison only goes to the run's summary. Nothing here can fail the run.
+      - name: Compare with the base branch
+        if: github.event_name == 'pull_request' && steps.base.outputs.sha != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          MERGE_BASE: ${{ steps.base.outputs.sha }}
+          CAN_COMMENT: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if git diff --quiet -- results/latest.json; then
+            echo "::warning::The run wrote no results, so there is nothing to compare."
+            exit 0
+          fi
+          git show "$MERGE_BASE:results/latest.json" > "$RUNNER_TEMP/base.json"
+          ab_args=()
+          if [ -f results/ab.json ]; then
+            ab_args=(--ab results/ab.json)
+          fi
+          node bench/cli.ts compare \
+            --base "$RUNNER_TEMP/base.json" \
+            --changed "$RUNNER_TEMP/changed.txt" \
+            "${ab_args[@]}" > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+          [ "$CAN_COMMENT" = true ] || exit 0
+          comment=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- benchmark-delta -->"))) | .id' | head -n 1)
+          if [ -n "$comment" ]; then
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment" -F body=@"$RUNNER_TEMP/comment.md"
+          else
+            gh api --silent "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/comment.md"
+          fi
 
       # Pull requests publish on their own, unless they come from a fork, whose
       # branch this workflow cannot push to. A run narrowed to some servers or

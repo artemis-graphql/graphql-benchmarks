@@ -80,7 +80,7 @@ export interface Results {
   servers: ServerResult[];
 }
 
-function round(result: LoadResult): LoadResult {
+export function roundLoad(result: LoadResult): LoadResult {
   const r = (n: number) => Math.round(n * 100) / 100;
   const { avg, p50, p90, p95, p99, max } = result.latency;
   return {
@@ -184,7 +184,7 @@ async function benchServer(server: ServerDef, scenarios: Scenario[], options: Be
         const cpuBefore = await running.cpuMs();
         const raw = runLoad({ ...load, duration: options.duration });
         const cpuAfter = await running.cpuMs();
-        const measured = round(raw);
+        const measured = roundLoad(raw);
         const memoryMb = running.memoryMb();
         const cpuDeltaMs =
           cpuBefore !== undefined && cpuAfter !== undefined && cpuAfter >= cpuBefore ? cpuAfter - cpuBefore : undefined;
